@@ -15,6 +15,17 @@ const { siteName, title, description, themeColor, jsonLd, noindex = false } = As
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
 const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+// En la portada de cada web, el nombre que Google muestra encima del enlace en los resultados.
+if (Astro.url.pathname === '/' && !noindex && !ld.some((o: any) => o?.['@type'] === 'WebSite')) {
+  ld.unshift({
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: siteName,
+    alternateName: Astro.site?.hostname,
+    url: Astro.site?.href,
+    inLanguage: 'es-ES',
+  });
+}
 ---
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
