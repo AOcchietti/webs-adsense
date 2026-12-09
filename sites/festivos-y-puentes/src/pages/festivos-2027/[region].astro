@@ -1,0 +1,149 @@
+---
+import Base from '../../layouts/Base.astro';
+import YearStrip from '../../components/YearStrip.astro';
+import MonthGrid from '../../components/MonthGrid.astro';
+import BridgeList from '../../components/BridgeList.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { buildYear, yearStats } from '../../lib/calendar.js';
+import { puentesClasicos } from '../../lib/puentes.js';
+import { REGIONES, YEAR, FUENTE, holidayMap, listaFestivos, conArticulo } from '../../lib/regiones.js';
+import { formatLong, formatShort, formatDayMonth, DIAS, parseISO, weekday } from '../../lib/dates.js';
+
+export function getStaticPaths() {
+  return REGIONES.map((region) => ({ params: { region: region.slug }, props: { region } }));
+}
+
+const { region } = Astro.props;
+const days = buildYear(YEAR, holidayMap(region));
+const stats = yearStats(days);
+const festivos = listaFestivos(region);
+const propios = festivos.filter((f) => !f.comun);
+const puentes = puentesClasicos(days, 2);
+const deUnDia = puentes.filter((p) => p.cost === 1);
+const mejor = [...puentes].sort((a, b) => b.ratio - a.ratio || b.length - a.length)[0];
+const esCanarias = region.slug === 'canarias';
+const total = festivos.length + (esCanarias ? 1 : 0);
+
+const variantes = (region.variantes ?? []).map((v) => {
+  const vd = buildYear(YEAR, holidayMap(region, v));
+  const fecha = v.extras[0].date;
+  const dow = weekday(parseISO(fecha));
+  const puente = puentesClasicos(vd, 1).find((p) => p.holidays.some((h) => h.iso === fecha));
+  return { ...v, fecha, dow, puente, laborables: yearStats(vd).laborables };
+});
+
+const en = conArticulo(region);
+const En = en.charAt(0).toUpperCase() + en.slice(1);
+const title = `Festivos ${YEAR} en ${en}: calendario laboral y puentes`;
+const description = `Los ${total} festivos de ${en} en ${YEAR}, con día de la semana, los puentes que salen pidiendo uno o dos días y los ${stats.laborables} días laborables del año.`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: new URL('/', Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: `Festivos ${YEAR}`, item: new URL(`/festivos-${YEAR}/`, Astro.site).href },
+    { '@type': 'ListItem', position: 3, name: region.nombre, item: new URL(Astro.url.pathname, Astro.site).href },
+  ],
+};
+---
+<Base title={title} description={description} jsonLd={jsonLd}>
+  <nav class="breadcrumb" aria-label="Migas de pan">
+    <a href="/">Inicio</a> / <a href={`/festivos-${YEAR}/`}>Festivos {YEAR}</a> / {region.nombre}
+  </nav>
+
+  <h1>Festivos {YEAR} en {en}</h1>
+  <p class="lead">
+    {En} tiene {esCanarias ? '11 festivos regionales más uno propio de cada isla' : `${festivos.length} festivos`} en {YEAR}:
+    los 9 comunes a toda España y {propios.length} propios
+    ({propios.map((f) => `${f.name}, ${formatDayMonth(f.date)}`).join('; ')}).
+    A eso se suman las dos fiestas locales de tu municipio.
+  </p>
+
+  <YearStrip days={days} caption={`Año ${YEAR} en ${en} con sus festivos marcados`} />
+
+  <div class="facts">
+    <div><strong>{stats.holidaysOnWeekdays}</strong><span>festivos caen entre semana</span></div>
+    <div><strong>{stats.laborables}</strong><span>días laborables sin contar fiestas locales{esCanarias ? ' ni la insular' : ''}</span></div>
+    <div><strong>{deUnDia.length}</strong><span>puentes pidiendo un solo día</span></div>
+    {mejor && <div><strong>{mejor.length} días</strong><span>el mejor puente, pidiendo {mejor.cost === 1 ? 'un día' : `${mejor.cost} días`}</span></div>}
+  </div>
+
+  <h2>Lista de festivos</h2>
+  <ul class="dated">
+    {festivos.map((f) => (
+      <li>
+        <time datetime={f.date}>{formatShort(f.date)}</time>
+        <span>{f.name}<span class={f.comun ? 'tag' : 'tag own'}>{f.comun ? 'toda España' : 'solo en ' + en}</span></span>
+      </li>
+    ))}
+  </ul>
+  {stats.holidaysOnWeekend.length > 0 && (
+    <p>
+      Caen en fin de semana: {stats.holidaysOnWeekend.map((d) => `${d.holiday} (${formatLong(d.iso)})`).join(', ')}.
+      Esos días no restan jornada laboral.
+    </p>
+  )}
+
+  {esCanarias && (
+    <>
+      <h2>Festivo de cada isla</h2>
+      <p>El Gobierno de Canarias fija además una fiesta propia en cada isla:</p>
+      <div class="table-scroll">
+        <table class="data">
+          <thead><tr><th>Isla</th><th>Festivo</th><th>Fecha</th><th>¿Da puente?</th></tr></thead>
+          <tbody>
+            {variantes.map((v) => (
+              <tr>
+                <td>{v.nombre}</td>
+                <td>{v.extras[0].name}</td>
+                <td>{formatShort(v.fecha)}</td>
+                <td>{v.puente ? `Sí: ${v.puente.length} días pidiendo ${formatShort(v.puente.vacation[0])}` : v.dow === 0 || v.dow === 6 ? 'Cae en fin de semana' : 'No'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )}
+
+  {region.slug === 'cataluna' && (
+    <p class="note">
+      En el Arán, el Lunes de Pascua (29 de marzo) se sustituye por la Fiesta de Arán, el jueves 17 de junio.
+      El <a href="/planificador-vacaciones/?region=cataluna/aran">planificador</a> tiene una opción específica para el Arán.
+    </p>
+  )}
+
+  <AdSlot posicion="contenido" />
+
+  <h2>Puentes en {en}</h2>
+  <p>Combinaciones que salen pidiendo uno o dos días laborables entre festivos y fines de semana.</p>
+  <BridgeList windows={puentes} />
+  <p>
+    ¿Tienes más días? <a href={`/planificador-vacaciones/?region=${region.slug}${esCanarias ? '/tenerife' : ''}`}>Reparte tus vacaciones en {en}</a> y añade las fiestas de tu municipio.
+  </p>
+
+  <h2>Calendario {YEAR} de {en}</h2>
+  <MonthGrid days={days} />
+
+  <h2>Preguntas frecuentes</h2>
+  <h3>¿Cuántos festivos hay en {en} en {YEAR}?</h3>
+  <p>
+    {esCanarias
+      ? `Once regionales, uno insular y dos locales: catorce en total, el máximo que permite la ley.`
+      : `${festivos.length} entre nacionales y autonómicos, más dos locales: ${festivos.length + 2} en total.`}
+  </p>
+  <h3>¿Cuál es el primer festivo de {YEAR}?</h3>
+  <p>El {formatLong(festivos[0].date)}, {festivos[0].name}. Al caer en viernes, el año empieza con un fin de semana de tres días.</p>
+  <h3>¿Dónde consulto las fiestas locales de mi municipio?</h3>
+  <p>
+    Cada comunidad publica las dos fiestas locales de sus municipios en su boletín oficial o en el de cada provincia.
+    También suelen aparecer en la web de tu ayuntamiento.
+  </p>
+
+  <p class="note small">
+    Fuente: <a href={FUENTE.url} rel="nofollow">{FUENTE.titulo}</a>. Si tu empresa tiene un convenio con días propios, prevalece lo que diga ese convenio.
+  </p>
+
+  <AdSlot posicion="final" />
+</Base>

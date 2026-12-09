@@ -1,0 +1,89 @@
+---
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { REGIONES, FUENTE, YEAR, holidayMap } from '../../lib/regiones.js';
+import { buildYear } from '../../lib/calendar.js';
+import { findWindows } from '../../lib/puentes.js';
+import { formatShort } from '../../lib/dates.js';
+
+const JUEVES = '2027-03-25';
+const LUNES = '2027-03-29';
+const SANJOSE = '2027-03-19';
+
+const filas = REGIONES.map((r) => {
+  const map = holidayMap(r);
+  const days = buildYear(YEAR, map);
+  // Ventana libre que contiene el Viernes Santo (sin pedir días)
+  const vs = days.findIndex((d) => d.iso === '2027-03-26');
+  let a = vs, b = vs;
+  while (a > 0 && days[a - 1].free) a--;
+  while (b < days.length - 1 && days[b + 1].free) b++;
+  // Mejor ampliación pidiendo hasta 4 días que incluya la Semana Santa
+  const amp = findWindows(days, 4)
+    .filter((w) => w.start <= vs && w.end >= vs)
+    .sort((x, y) => y.ratio - x.ratio || y.length - x.length)[0];
+  return {
+    r,
+    jueves: map.has(JUEVES),
+    lunes: map.has(LUNES),
+    sanJose: map.has(SANJOSE),
+    libres: b - a + 1,
+    desde: days[a].iso,
+    hasta: days[b].iso,
+    amp,
+  };
+});
+---
+<Base
+  title="Semana Santa 2027: festivos por comunidad y cómo alargarla"
+  description="Jueves Santo, Viernes Santo y Lunes de Pascua de 2027 en cada comunidad, cuántos días seguidos libres salen y qué días pedir para alargarlos."
+>
+  <article class="prose">
+    <nav class="breadcrumb" aria-label="Migas de pan"><a href="/">Inicio</a> / <a href="/guias/">Guías</a></nav>
+    <h1>Semana Santa 2027: qué días son festivos en cada comunidad</h1>
+    <p class="lead">
+      En 2027 el Domingo de Resurrección es el 28 de marzo. El Viernes Santo (26 de marzo) es festivo en toda España;
+      el Jueves Santo y el Lunes de Pascua dependen de tu comunidad.
+    </p>
+    <p>
+      Además, el viernes 19 de marzo es San José en varias comunidades, una semana antes: si lo tienes,
+      pidiendo los días de en medio encadenas dos fines de semana largos.
+    </p>
+
+    <div class="table-scroll">
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Comunidad</th><th>Jueves Santo</th><th>Lunes de Pascua</th><th>San José</th>
+            <th class="num">Días libres seguidos</th><th>Mejor forma de alargarla</th>
+          </tr>
+        </thead>
+        <tbody>
+          {filas.map((f) => (
+            <tr>
+              <td><a href={`/festivos-${YEAR}/${f.r.slug}/`}>{f.r.nombre}</a></td>
+              <td>{f.jueves ? 'Sí' : 'No'}</td>
+              <td>{f.lunes ? 'Sí' : 'No'}</td>
+              <td>{f.sanJose ? 'Sí' : 'No'}</td>
+              <td class="num">{f.libres}</td>
+              <td>{f.amp ? `${f.amp.length} días (${formatShort(f.amp.startISO)} – ${formatShort(f.amp.endISO)}) pidiendo ${f.amp.cost}` : '—'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">
+      «Días libres seguidos» cuenta el bloque que contiene el Viernes Santo sin pedir ningún día. La última columna
+      muestra la ampliación que da más días por cada día pedido, con un máximo de cuatro.
+    </p>
+
+    <AdSlot posicion="contenido" />
+
+    <h2>Antes de pedir los días</h2>
+    <p>
+      Comprueba si tu municipio tiene alguna fiesta local en esas semanas: puede ahorrarte un día de vacaciones.
+      El <a href="/planificador-vacaciones/">planificador</a> te deja añadir tus dos fiestas locales.
+    </p>
+    <p class="note small">Fuente: <a href={FUENTE.url} rel="nofollow">{FUENTE.titulo}</a>.</p>
+  </article>
+</Base>

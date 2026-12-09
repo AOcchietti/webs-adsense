@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site.config.js';
+const dominio = Astro.site?.host ?? '';
+---
+<Base title="Aviso legal" description={`Aviso legal de ${SITE.name}.`}>
+  <article class="prose">
+    <h1>Aviso legal</h1>
+    <p class="note small">Plantilla orientativa. Revísala con un profesional antes de publicar el sitio.</p>
+
+    <h2>Titular del sitio</h2>
+    <p>
+      En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE),
+      se informa de que el sitio web {dominio} es titularidad de:
+    </p>
+    <ul>
+      <li>Titular: {SITE.titular}</li>
+      <li>NIF: {SITE.nif}</li>
+      <li>Domicilio: {SITE.domicilio}</li>
+      <li>Correo electrónico: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+    </ul>
+
+    <h2>Objeto</h2>
+    <p>
+      {SITE.name} ofrece información sobre el calendario de festivos laborales y herramientas de cálculo de uso gratuito.
+      La información tiene carácter orientativo; la referencia válida son las publicaciones oficiales (BOE y boletines autonómicos y provinciales)
+      y, en su caso, el convenio colectivo aplicable.
+    </p>
+
+    <h2>Responsabilidad</h2>
+    <p>
+      El titular revisa los datos con diligencia, pero no garantiza la ausencia de errores ni se responsabiliza de las decisiones tomadas
+      exclusivamente a partir de esta información. Los enlaces a sitios de terceros se ofrecen como referencia; el titular no controla su contenido.
+    </p>
+
+    <h2>Propiedad intelectual</h2>
+    <p>
+      El diseño, los textos propios y el código del sitio pertenecen a su titular. Los datos de los calendarios oficiales proceden de
+      publicaciones oficiales de libre acceso.
+    </p>
+
+    <h2>Publicidad</h2>
+    <p>
+      El sitio muestra anuncios de Google AdSense. Consulta la <a href="/privacidad/">política de privacidad</a> y la
+      <a href="/cookies/">política de cookies</a>.
+    </p>
+
+    <h2>Legislación aplicable</h2>
+    <p>Este aviso se rige por la legislación española.</p>
+  </article>
+</Base>

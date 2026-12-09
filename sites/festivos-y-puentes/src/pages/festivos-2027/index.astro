@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { buildYear, yearStats } from '../../lib/calendar.js';
+import { puentesClasicos } from '../../lib/puentes.js';
+import { REGIONES, YEAR, holidayMap } from '../../lib/regiones.js';
+import { formatShort } from '../../lib/dates.js';
+
+const filas = REGIONES.map((r) => {
+  const days = buildYear(YEAR, holidayMap(r));
+  const s = yearStats(days);
+  const p = puentesClasicos(days, 1);
+  const mejor = [...p].sort((a, b) => b.length - a.length || a.start - b.start)[0];
+  return { r, entreSemana: s.holidaysOnWeekdays, laborables: s.laborables, puentes: p.length, mejor };
+}).sort((a, b) => a.laborables - b.laborables || a.r.nombre.localeCompare(b.r.nombre, 'es'));
+---
+<Base
+  title={`Festivos ${YEAR} por comunidad autónoma: comparativa`}
+  description={`Compara los festivos de ${YEAR} en las 17 comunidades, Ceuta y Melilla: cuántos caen entre semana, días laborables y puentes de un solo día.`}
+>
+  <h1>Festivos {YEAR} por comunidad autónoma</h1>
+  <p class="lead">
+    Todas las comunidades tienen 12 festivos (Canarias, 11 más uno por isla), pero no rinden igual:
+    depende de cuántos caen entre semana y de si dejan puentes.
+  </p>
+
+  <div class="table-scroll">
+    <table class="data">
+      <thead>
+        <tr>
+          <th>Comunidad</th>
+          <th class="num">Festivos entre semana</th>
+          <th class="num">Días laborables</th>
+          <th class="num">Puentes de 1 día</th>
+          <th>Puente más largo pidiendo 1 día</th>
+        </tr>
+      </thead>
+      <tbody>
+        {filas.map((f) => (
+          <tr>
+            <td><a href={`/festivos-${YEAR}/${f.r.slug}/`}>{f.r.nombre}</a></td>
+            <td class="num">{f.entreSemana}</td>
+            <td class="num">{f.laborables}</td>
+            <td class="num">{f.puentes}</td>
+            <td>{f.mejor ? `${f.mejor.length} días, pidiendo el ${formatShort(f.mejor.vacation[0])}` : '—'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">
+    Ordenado de menos a más días laborables. Los días laborables no incluyen las dos fiestas locales de cada municipio
+    (ni, en Canarias, la fiesta insular).
+  </p>
+
+  <AdSlot posicion="contenido" />
+</Base>

@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { REGIONES, YEAR } from '../lib/regiones.js';
+---
+<Base title="Página no encontrada" description="Esta página no existe." noindex>
+  <h1>Esta página no existe</h1>
+  <p class="lead">Puede que el enlace sea antiguo. Elige tu comunidad para ver sus festivos de {YEAR}:</p>
+  <ul class="regions">
+    {REGIONES.map((r) => <li><a href={`/festivos-${YEAR}/${r.slug}/`}>{r.nombre}</a></li>)}
+  </ul>
+</Base>

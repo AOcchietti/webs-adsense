@@ -1,0 +1,27 @@
+---
+import { formatShort } from '../lib/dates.js';
+
+interface Props {
+  windows: {
+    startISO: string; endISO: string; cost: number; length: number;
+    vacation: string[]; holidays: { iso: string; name: string }[];
+  }[];
+}
+
+const { windows } = Astro.props;
+const dias = (n) => (n === 1 ? '1 día' : `${n} días`);
+---
+{windows.length === 0 ? (
+  <p class="muted">No hay combinaciones de este tipo en el año.</p>
+) : (
+  <ul class="bridges">
+    {windows.map((w) => (
+      <li>
+        <span class="gain">{w.length} días seguidos</span>, del {formatShort(w.startISO)} al {formatShort(w.endISO)}.
+        <br />
+        Pides {dias(w.cost)}: <span class="ask">{w.vacation.map(formatShort).join(', ')}</span>.
+        <span class="muted">Coincide con {w.holidays.map((h) => h.name).join(' y ')}.</span>
+      </li>
+    ))}
+  </ul>
+)}

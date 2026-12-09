@@ -1,0 +1,54 @@
+---
+// Doce meses en cuadrícula, semana empezando en lunes.
+import { MESES } from '../lib/dates.js';
+
+interface Props {
+  days: { iso: string; dow: number; weekend: boolean; holiday: string | null }[];
+  vacation?: string[];
+}
+
+const { days, vacation = [] } = Astro.props;
+const va = new Set(vacation);
+const year = days[0].iso.slice(0, 4);
+
+const months = MESES.map((name, m) => {
+  const md = days.filter((d) => Number(d.iso.slice(5, 7)) === m + 1);
+  const offset = (md[0].dow + 6) % 7; // lunes = 0
+  const cells = [...Array(offset).fill(null), ...md];
+  while (cells.length % 7) cells.push(null);
+  const weeks = [];
+  for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7));
+  return { name, weeks };
+});
+
+const cls = (d) => (!d ? '' : va.has(d.iso) ? 'va' : d.holiday ? 'ho' : d.weekend ? 'we' : '');
+---
+<div class="months">
+  {months.map((m) => (
+    <table class="month">
+      <caption>{m.name} {year}</caption>
+      <thead>
+        <tr>
+          <th scope="col" abbr="lunes">L</th>
+          <th scope="col" abbr="martes">M</th>
+          <th scope="col" abbr="miércoles">X</th>
+          <th scope="col" abbr="jueves">J</th>
+          <th scope="col" abbr="viernes">V</th>
+          <th scope="col" abbr="sábado">S</th>
+          <th scope="col" abbr="domingo">D</th>
+        </tr>
+      </thead>
+      <tbody>
+        {m.weeks.map((w) => (
+          <tr>
+            {w.map((d) => (
+              <td class={cls(d)} title={d?.holiday ?? undefined}>
+                {d && <span>{Number(d.iso.slice(8, 10))}{d.holiday && <span class="sr-only">, {d.holiday}</span>}</span>}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  ))}
+</div>

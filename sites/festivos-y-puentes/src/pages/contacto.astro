@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site.config.js';
+---
+<Base title="Contacto" description={`Cómo contactar con ${SITE.name} para avisar de un error o hacer una consulta.`}>
+  <article class="prose">
+    <h1>Contacto</h1>
+    <p>
+      Para avisar de un error en los festivos, proponer una mejora o cualquier consulta, escribe a
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+    </p>
+    <p>
+      Si es una corrección, incluye la comunidad o el municipio y el enlace al boletín oficial donde aparece el dato correcto.
+      Respondemos en unos días laborables.
+    </p>
+    <p class="muted">No damos asesoramiento laboral individual. Para dudas sobre tu caso concreto, consulta tu convenio o a un profesional.</p>
+  </article>
+</Base>

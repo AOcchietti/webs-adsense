@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import BridgeList from '../components/BridgeList.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { buildYear } from '../lib/calendar.js';
+import { puentesClasicos } from '../lib/puentes.js';
+import { COMUNES, REGIONES, YEAR, holidayMap } from '../lib/regiones.js';
+import { formatShort } from '../lib/dates.js';
+
+const nacional = buildYear(YEAR, new Map(COMUNES.map((h) => [h.date, h.name])));
+const puentesNac = puentesClasicos(nacional, 2);
+const clavesNac = new Set(puentesNac.map((p) => p.vacation.join()));
+
+const propios = REGIONES.map((r) => {
+  const p = puentesClasicos(buildYear(YEAR, holidayMap(r)), 1).filter((w) => !clavesNac.has(w.vacation.join()));
+  return { r, p };
+});
+---
+<Base
+  title={`Puentes ${YEAR} en España: cuáles salen y cuántos días pedir`}
+  description={`Todos los puentes de ${YEAR}: los que tiene toda España y los propios de cada comunidad, con los días exactos que hay que pedir.`}
+>
+  <h1>Puentes de {YEAR}</h1>
+  <p class="lead">
+    Un puente sale cuando un festivo queda a uno o dos días laborables de un fin de semana o de otro festivo.
+    Aquí están calculados día a día con el calendario oficial.
+  </p>
+
+  <h2>En toda España</h2>
+  <BridgeList windows={puentesNac} />
+
+  <AdSlot posicion="contenido" />
+
+  <h2>Puentes propios de cada comunidad</h2>
+  <p>Los que salen pidiendo un solo día gracias a los festivos autonómicos, además de los anteriores.</p>
+  <div class="table-scroll">
+    <table class="data">
+      <thead><tr><th>Comunidad</th><th>Puentes propios pidiendo 1 día</th></tr></thead>
+      <tbody>
+        {propios.map(({ r, p }) => (
+          <tr>
+            <td><a href={`/festivos-${YEAR}/${r.slug}/`}>{r.nombre}</a></td>
+            <td>
+              {p.length === 0
+                ? 'Ninguno adicional'
+                : p.map((w) => `${w.length} días (${formatShort(w.startISO)} – ${formatShort(w.endISO)}), pidiendo el ${formatShort(w.vacation[0])}`).join('; ')}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    Si quieres juntar varios puentes con tus días de vacaciones, usa el <a href="/planificador-vacaciones/">planificador</a>.
+  </p>
+
+  <AdSlot posicion="final" />
+</Base>
