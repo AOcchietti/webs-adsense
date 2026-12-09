@@ -1,0 +1,40 @@
+---
+// Tira de 365 marcas: una por día. Los festivos sobresalen.
+import { MESES } from '@shared/lib/dates.js';
+
+interface Props {
+  days: { iso: string; weekend: boolean; holiday: string | null }[];
+  vacation?: string[];
+  caption: string;
+  dark?: boolean;
+  grow?: boolean;
+}
+
+const { days, vacation = [], caption, dark = false, grow = false } = Astro.props;
+const va = new Set(vacation);
+
+const monthSpans = MESES.map((name, m) => {
+  const first = days.findIndex((d) => Number(d.iso.slice(5, 7)) === m + 1);
+  const len = days.filter((d) => Number(d.iso.slice(5, 7)) === m + 1).length;
+  return { name, start: first + 1, len };
+});
+
+const cls = (d) => (va.has(d.iso) ? 'va' : d.holiday ? 'ho' : d.weekend ? 'we' : '');
+---
+<figure class:list={['year', { 'on-dark': dark, grow }]}>
+  <figcaption class="sr-only">{caption}</figcaption>
+  <div class="strip-scroll">
+    <div class="strip" style={`--n:${days.length}`} aria-hidden="true">
+      {days.map((d, i) => <span class={cls(d)} style={grow ? `--i:${i}` : undefined} title={d.holiday ? `${d.iso}: ${d.holiday}` : undefined}></span>)}
+    </div>
+    <div class="strip-months" style={`--n:${days.length}`} aria-hidden="true">
+      {monthSpans.map((m) => <span style={`grid-column:${m.start} / span ${m.len}`}>{m.name.slice(0, 3)}</span>)}
+    </div>
+  </div>
+  <ul class="legend">
+    <li><span class="swatch ho"></span>Festivo</li>
+    <li><span class="swatch we"></span>Fin de semana</li>
+    <li><span class="swatch wd"></span>Laborable</li>
+    {vacation.length > 0 && <li><span class="swatch va"></span>Día a pedir</li>}
+  </ul>
+</figure>

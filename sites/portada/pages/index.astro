@@ -1,0 +1,98 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import AdSlot from '@shared/components/AdSlot.astro';
+import { EVENTOS } from '../lib/eventos.js';
+import { SITES, linkTo, getSite } from '@shared/network.js';
+const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const corta = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MES[m - 1]} ${y}`; };
+const herramientas = SITES.filter((s) => s.id !== 'portada');
+const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Cuándo toca', url: Astro.site?.href, inLanguage: 'es-ES' };
+---
+<Layout title="Cuándo toca: cuenta atrás para las fechas que importan" description="Cuánto falta para la Lotería de Navidad, Reyes, Semana Santa, el cambio de hora, el eclipse de 2027 y los puentes. Con herramientas para cada fecha." jsonLd={jsonLd}>
+  <section class="board" data-board>
+    <div class="wrap">
+      <h1>¿Cuándo toca?</h1>
+      <p class="lead">Las fechas que todo el mundo busca, con la cuenta atrás y una herramienta para cada una.</p>
+      <p class="next-label">Próximo</p>
+      <p class="next-name" data-next-name><a href={linkTo(EVENTOS[0].web, EVENTOS[0].ruta)}>{EVENTOS[0].que}</a></p>
+      <div class="flaps" aria-live="off">
+        <div class="unit"><div class="tiles" data-u="d"><span class="tile">0</span><span class="tile">0</span><span class="tile">0</span></div><span>días</span></div>
+        <div class="unit"><div class="tiles" data-u="h"><span class="tile">0</span><span class="tile">0</span></div><span>horas</span></div>
+        <div class="unit"><div class="tiles" data-u="m"><span class="tile">0</span><span class="tile">0</span></div><span>minutos</span></div>
+      </div>
+      <p class="sr-only" data-sr></p>
+
+      <table class="departures">
+        <caption class="sr-only">Próximas fechas</caption>
+        <thead><tr><th>Fecha</th><th>Qué</th><th>Faltan</th><th class="col-web">Herramienta</th></tr></thead>
+        <tbody data-rows>
+          {EVENTOS.map((e) => (
+            <tr data-fecha={e.fecha}>
+              <td>{corta(e.fecha)}</td>
+              <td>{e.web ? <a href={linkTo(e.web, e.ruta)}>{e.que}</a> : e.que}<span class="nota">{e.nota}</span></td>
+              <td class="faltan" data-faltan>—</td>
+              <td class="col-web">{e.web ? <a href={linkTo(e.web, e.ruta)}>{getSite(e.web).name}</a> : ''}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="wrap content">
+    <h2>Herramientas</h2>
+    <ul class="tools">
+      {herramientas.map((s) => <li><a href={linkTo(s.id)}><b>{s.name}</b><span>{s.pitch}</span></a></li>)}
+    </ul>
+
+    <AdSlot posicion="contenido" />
+
+    <h2>Por qué esta web</h2>
+    <p>
+      Cada año millones de personas buscan las mismas fechas: cuándo es festivo, cuándo cambia la hora, cuánto deja un premio
+      de lotería, cuándo toca la ITV. Aquí están con la cuenta atrás y una calculadora para cada caso, con datos del BOE,
+      el Instituto Geográfico Nacional, la Agencia Tributaria y otras fuentes oficiales enlazadas en cada herramienta.
+    </p>
+    <p><a href="/fechas-2027/">Todas las fechas clave de 2027, mes a mes</a>.</p>
+  </div>
+
+  <script>
+    import { EVENTOS, medianoche } from '../lib/eventos.js';
+    const board = document.querySelector('[data-board]');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pad = (n, l) => String(Math.max(0, n)).padStart(l, '0');
+    function setTiles(unit, str) {
+      const tiles = board.querySelectorAll(`[data-u="${unit}"] .tile`);
+      [...str].forEach((ch, i) => {
+        const t = tiles[i];
+        if (t && t.textContent !== ch) {
+          t.textContent = ch;
+          if (!reduce) { t.classList.remove('flip'); void t.offsetWidth; t.classList.add('flip'); }
+        }
+      });
+    }
+    function tick() {
+      const now = Date.now();
+      const next = EVENTOS.find((e) => medianoche(e.fecha) > now);
+      if (!next) return;
+      const diff = medianoche(next.fecha) - now;
+      const d = Math.floor(diff / 86400000), h = Math.floor((diff % 86400000) / 3600000), m = Math.floor((diff % 3600000) / 60000);
+      setTiles('d', pad(Math.min(d, 999), 3));
+      setTiles('h', pad(h, 2));
+      setTiles('m', pad(m, 2));
+      const name = board.querySelector('[data-next-name] a') || board.querySelector('[data-next-name]');
+      const row = board.querySelector(`[data-fecha="${next.fecha}"] a`);
+      if (row && name.tagName === 'A') { name.textContent = next.que; name.href = row.href; } else if (name) name.textContent = next.que;
+      board.querySelector('[data-sr]').textContent = `Faltan ${d} días, ${h} horas y ${m} minutos para ${next.que}.`;
+      board.querySelectorAll('[data-fecha]').forEach((tr) => {
+        const ms = medianoche(tr.dataset.fecha);
+        const left = Math.ceil((ms - now) / 86400000);
+        const cell = tr.querySelector('[data-faltan]');
+        if (ms + 86400000 <= now) tr.hidden = true;
+        else cell.textContent = left <= 0 ? 'Hoy' : left === 1 ? 'Mañana' : `${left} días`;
+      });
+    }
+    tick();
+    setInterval(tick, 30000);
+  </script>
+</Layout>

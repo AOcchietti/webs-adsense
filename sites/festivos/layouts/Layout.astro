@@ -1,0 +1,53 @@
+---
+import '@fontsource-variable/big-shoulders-display';
+import '@fontsource-variable/instrument-sans';
+import '@shared/styles/base.css';
+import '../styles/theme.css';
+import Seo from '@shared/components/Seo.astro';
+import NetworkFooter from '@shared/components/NetworkFooter.astro';
+import { SITE } from '../site.config.js';
+
+interface Props {
+  title: string;
+  description: string;
+  jsonLd?: object | object[];
+  noindex?: boolean;
+  /** La portada pinta su propia cabecera a sangre */
+  bleed?: boolean;
+}
+const { title, description, jsonLd, noindex, bleed = false } = Astro.props;
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <Seo siteName={SITE.name} title={title} description={description} themeColor={SITE.themeColor} jsonLd={jsonLd} noindex={noindex} />
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <header class:list={['top', { bleed }]}>
+      <div class="wrap top-row">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          {SITE.name}
+        </a>
+        <nav aria-label="Principal">
+          <ul class="nav">
+            {SITE.nav.map((item) => (
+              <li><a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+      <slot name="hero" />
+    </header>
+    <main class="wrap" id="contenido">
+      <slot />
+    </main>
+    <footer class="foot">
+      <div class="wrap">
+        <NetworkFooter note="Datos de la Resolución de 8 de octubre de 2026 de la Dirección General de Trabajo (BOE de 13 de octubre de 2026). Las dos fiestas locales de cada municipio no están incluidas." />
+      </div>
+    </footer>
+  </body>
+</html>

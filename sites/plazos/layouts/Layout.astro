@@ -1,0 +1,26 @@
+---
+import '@fontsource-variable/literata';
+import '@shared/styles/base.css';
+import '../styles/theme.css';
+import Seo from '@shared/components/Seo.astro';
+import NetworkFooter from '@shared/components/NetworkFooter.astro';
+import { SITE } from '../site.config.js';
+interface Props { title: string; description: string; jsonLd?: object | object[]; noindex?: boolean; }
+const { title, description, jsonLd, noindex } = Astro.props;
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="es">
+  <head><Seo siteName={SITE.name} title={title} description={description} themeColor={SITE.themeColor} jsonLd={jsonLd} noindex={noindex} /></head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <header class="top">
+      <div class="wrap top-row">
+        <a class="brand" href="/"><span class="seal" aria-hidden="true">30</span>{SITE.name}</a>
+        <nav aria-label="Principal"><ul class="nav">{SITE.nav.map((i) => <li><a href={i.href} aria-current={path.startsWith(i.href) ? 'page' : undefined}>{i.label}</a></li>)}</ul></nav>
+      </div>
+    </header>
+    <main class="wrap" id="contenido"><slot /></main>
+    <footer class="foot"><div class="wrap"><NetworkFooter note="Reglas del artículo 30 de la Ley 39/2015. Festivos: calendario laboral de 2027 (BOE de 13 de octubre de 2026) y calendario de días inhábiles de la Administración General del Estado." /></div></footer>
+  </body>
+</html>

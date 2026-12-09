@@ -1,0 +1,17 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import { OWNER } from '@shared/owner.js';
+---
+<Layout title="Cómo calculamos" description="Método y datos de la calculadora de plazos administrativos.">
+  <article class="prose">
+    <h1>Cómo calculamos</h1>
+    <ul>
+      <li>Reglas del artículo 30 de la Ley 39/2015 (días hábiles, naturales y meses; prórroga si el último día es inhábil).</li>
+      <li>Festivos nacionales y autonómicos de 2027 del calendario laboral (BOE de 13 de octubre de 2026), cotejados con el calendario de días inhábiles de la Administración General del Estado.</li>
+      <li>Diciembre de 2026: días inhábiles de la Resolución de 18 de noviembre de 2025 (8 y 25 en toda España; 7 en varias comunidades).</li>
+      <li>Fiestas locales: las que indiques tú.</li>
+    </ul>
+    <p class="tpl">Herramienta orientativa. No sustituye el asesoramiento de un profesional ni la información del organismo que tramita tu expediente.</p>
+    <p>¿Un error? Escríbenos a <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a>.</p>
+  </article>
+</Layout>

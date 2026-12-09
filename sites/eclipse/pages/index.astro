@@ -1,0 +1,108 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import Simulador from '../components/Simulador.astro';
+import AdSlot from '@shared/components/AdSlot.astro';
+import { TOTALES, CAPITALES } from '../lib/datos.js';
+import { horaOficial, formatDuracion } from '../lib/eclipse.js';
+import { formatPct } from '../lib/format.js';
+
+const maxDur = TOTALES[0].lc.duration;
+const top = TOTALES.slice(0, 12);
+const capitalesTotales = CAPITALES.filter((c) => c.lc.type === 'total').map((c) => c.nombre);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: 'Eclipse total de Sol del 2 de agosto de 2027',
+  startDate: '2027-08-02T09:30:00+02:00',
+  endDate: '2027-08-02T12:06:00+02:00',
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: { '@type': 'Place', name: 'Sur de España (Cádiz, Málaga, Ceuta y Melilla)', address: { '@type': 'PostalAddress', addressCountry: 'ES' } },
+  description: 'Eclipse total de Sol visible en el sur de España y parcial en el resto del país.',
+};
+---
+<Layout
+  title="Eclipse total del 2 de agosto de 2027: hora y duración en tu ciudad"
+  description="Simula el eclipse total de 2027 desde tu ciudad: a qué hora empieza, cuánto dura la totalidad y qué parte del Sol se tapa. Totalidad de hasta 4 min 48 s en España."
+  jsonLd={jsonLd}
+>
+  <section class="stage">
+    <div class="wrap stage-grid">
+      <div class="intro">
+        <h1>El 2 de agosto de 2027 se hace de noche a las once de la mañana</h1>
+        <p class="lead">
+          Eclipse total en las ciudades de {capitalesTotales.join(', ').replace(/, ([^,]*)$/, ' y $1')} y en casi toda la costa del Estrecho.
+          En el resto de España, parcial. Elige tu ciudad y mueve el deslizador para verlo minuto a minuto.
+        </p>
+        <p class="countdown" data-countdown hidden><b data-dias></b> días para el eclipse</p>
+      </div>
+      <Simulador ciudad="tarifa" />
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="facts">
+      <div><strong>{formatDuracion(maxDur)}</strong><span>la totalidad más larga de España, en {TOTALES[0].nombre}</span></div>
+      <div><strong>{horaOficial(TOTALES[0].lc.c2).hm}</strong><span>empieza la noche en {TOTALES[0].nombre} (hora peninsular)</span></div>
+      <div><strong>Lunes</strong><span>2 de agosto de 2027, a media mañana y con el Sol alto</span></div>
+      <div><strong>2053</strong><span>el próximo eclipse total visible desde España después de este ciclo, según el IGN</span></div>
+    </div>
+
+    <h2>Dónde dura más la totalidad</h2>
+    <p>Las localidades más cercanas al centro de la franja tienen más tiempo de noche. Duración calculada para el casco urbano.</p>
+    <ol class="rank">
+      {top.map((t) => (
+        <li>
+          <a href={`/ciudad/${t.slug}/`}>{t.nombre}</a>
+          <span class="bar" aria-hidden="true"><i style={`width:${((t.lc.duration / maxDur) * 100).toFixed(1)}%`}></i></span>
+          <span class="val">{formatDuracion(t.lc.duration)}</span>
+        </li>
+      ))}
+    </ol>
+    <p><a href="/donde-verlo/">Ver todas las localidades con eclipse total</a></p>
+
+    <AdSlot posicion="contenido" />
+
+    <h2>A qué hora en cada capital</h2>
+    <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>Ciudad</th><th>Empieza</th><th>Máximo</th><th>Termina</th><th class="num">Sol tapado</th></tr></thead>
+        <tbody>
+          {CAPITALES.map((c) => (
+            <tr class={c.lc.type === 'total' ? 'is-total' : ''}>
+              <td><a href={`/ciudad/${c.slug}/`}>{c.nombre}</a></td>
+              <td>{c.lc.c1 ? horaOficial(c.lc.c1, c.zona).hm : '—'}</td>
+              <td>{horaOficial(c.lc.max, c.zona).hm}</td>
+              <td>{c.lc.c4 ? horaOficial(c.lc.c4, c.zona).hm : '—'}</td>
+              <td class="num">{c.lc.type === 'total' ? `Total, ${formatDuracion(c.lc.duration)}` : formatPct(c.lc.obscuration)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Hora oficial peninsular (en Canarias, hora canaria). El punto dorado marca eclipse total.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <h3>¿Se verá en toda España?</h3>
+    <p>Sí. Total en la franja del sur y parcial en el resto: en todas las capitales peninsulares se tapa al menos el 70 % del Sol.</p>
+    <h3>¿Qué necesito para verlo?</h3>
+    <p>Gafas de eclipse con la norma EN ISO 12312-2:2015 para todas las fases parciales. Las gafas de sol normales no protegen. <a href="/como-verlo-seguro/">Cómo verlo con seguridad</a>.</p>
+    <h3>¿Y si está nublado?</h3>
+    <p>La nubosidad matinal en el Estrecho en agosto es el gran riesgo. Si puedes moverte, ten pensada una alternativa a pocos kilómetros dentro de la franja.</p>
+    <h3>¿Cuál es el siguiente?</h3>
+    <p>El 26 de enero de 2028 hay un eclipse anular visible desde media España, al atardecer. <a href="/eclipses-en-espana/">Los tres eclipses de 2026, 2027 y 2028</a>.</p>
+
+    <AdSlot posicion="final" />
+  </div>
+
+  <script>
+    import { diasHasta } from '../lib/datos.js';
+    const el = document.querySelector('[data-countdown]');
+    const n = diasHasta('2027-08-02');
+    if (el && n > 0) {
+      el.querySelector('[data-dias]').textContent = String(n);
+      el.hidden = false;
+    }
+  </script>
+</Layout>

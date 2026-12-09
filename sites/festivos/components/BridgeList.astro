@@ -1,0 +1,50 @@
+---
+// Cada puente se dibuja día a día: festivos en cobalto, días a pedir en amarillo.
+import { formatShort, parseISO, toISO, DAY, DIAS_CORTOS, weekday } from '@shared/lib/dates.js';
+
+interface Props {
+  windows: {
+    startISO: string; endISO: string; cost: number; length: number;
+    vacation: string[]; holidays: { iso: string; name: string }[];
+  }[];
+}
+
+const { windows } = Astro.props;
+const dias = (n) => (n === 1 ? '1 día' : `${n} días`);
+
+function cells(w) {
+  const va = new Set(w.vacation);
+  const ho = new Set(w.holidays.map((h) => h.iso));
+  const out = [];
+  for (let ms = parseISO(w.startISO); ms <= parseISO(w.endISO); ms += DAY) {
+    const iso = toISO(ms);
+    const dow = weekday(ms);
+    const cls = va.has(iso) ? 'va' : ho.has(iso) ? 'ho' : dow === 0 || dow === 6 ? 'we' : '';
+    out.push({ iso, cls, dow, d: Number(iso.slice(8, 10)) });
+  }
+  return out;
+}
+---
+{windows.length === 0 ? (
+  <p class="muted">No hay combinaciones de este tipo en el año.</p>
+) : (
+  <ul class="bridges">
+    {windows.map((w) => (
+      <li class="bridge">
+        <div class="bridge-gain">
+          {w.length} días
+          <small>pidiendo {dias(w.cost)}</small>
+        </div>
+        <div>
+          <div class="bridge-days" aria-hidden="true">
+            {cells(w).map((c) => <span class={c.cls}><b>{c.d}</b>{DIAS_CORTOS[c.dow]}</span>)}
+          </div>
+          <p>
+            Del {formatShort(w.startISO)} al {formatShort(w.endISO)}. Pide <span class="ask">{w.vacation.map(formatShort).join(', ')}</span>.
+            <span class="muted">Coincide con {w.holidays.map((h) => h.name).join(' y ')}.</span>
+          </p>
+        </div>
+      </li>
+    ))}
+  </ul>
+)}

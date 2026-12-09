@@ -1,0 +1,32 @@
+---
+// Pie común: enlaces legales y a las demás webs de la red.
+import { SITES, urlOf } from '../network.js';
+import { SITE } from '@site/site.config.js';
+
+interface Props {
+  note?: string;
+}
+const { note } = Astro.props;
+const otras = SITES.filter((s) => s.id !== SITE.id);
+---
+<div class="net-footer">
+  {note && <p class="net-note">{note}</p>}
+  <nav aria-label="Información legal">
+    <ul class="net-legal">
+      {SITE.about && <li><a href={SITE.about.href}>{SITE.about.label}</a></li>}
+      <li><a href="/contacto/">Contacto</a></li>
+      <li><a href="/aviso-legal/">Aviso legal</a></li>
+      <li><a href="/privacidad/">Privacidad</a></li>
+      <li><a href="/cookies/">Cookies</a></li>
+    </ul>
+  </nav>
+  <nav aria-label="Otras webs de la red">
+    <p class="net-title">Otras herramientas</p>
+    <ul class="net-sites">
+      {otras.map((s) => (
+        <li><a href={urlOf(s)}>{s.name}</a><span>{s.pitch}</span></li>
+      ))}
+    </ul>
+  </nav>
+  <p class="net-updated">Datos revisados el {SITE.updated}.</p>
+</div>

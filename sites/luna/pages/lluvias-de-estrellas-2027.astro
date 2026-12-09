@@ -1,0 +1,24 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import AdSlot from '@shared/components/AdSlot.astro';
+import { LLUVIAS } from '../lib/luna.js';
+---
+<Layout title="Lluvias de estrellas 2027: calendario y cuáles se verán mejor" description="Las siete grandes lluvias de estrellas de 2027 con su máximo en hora peninsular y cómo estará la Luna: Cuadrántidas, Perseidas, Gemínidas y más.">
+  <h1>Lluvias de estrellas de 2027</h1>
+  <p class="lead">Dos con el cielo oscuro y cinco con la Luna en contra. Las Perseidas, la noche del 12 al 13 de agosto.</p>
+  <div class="table-scroll">
+    <table class="data">
+      <thead><tr><th>Lluvia</th><th>Máximo (hora peninsular)</th><th>Meteoros por hora en el máximo</th><th>La Luna</th></tr></thead>
+      <tbody>{LLUVIAS.map((l) => <tr><td><strong>{l.nombre}</strong></td><td>{l.max}</td><td>{l.zhr}</td><td>{l.luna}</td></tr>)}</tbody>
+    </table>
+  </div>
+  <p class="small muted">La tasa por hora es la teórica con el radiante en el cenit y cielo perfecto; en la práctica se ven bastantes menos.</p>
+  <AdSlot posicion="contenido" />
+  <h2>Cómo verlas</h2>
+  <ul>
+    <li>Aléjate de la contaminación lumínica y deja que la vista se adapte a la oscuridad unos 20 minutos.</li>
+    <li>No hace falta telescopio: mira a una zona amplia del cielo.</li>
+    <li>Las horas antes del amanecer suelen ser las mejores.</li>
+  </ul>
+  <p class="note small">Fuente: calendario 2027 de la Organización Internacional de Meteoros (IMO), con horas convertidas a hora peninsular por Ecoticias.</p>
+</Layout>

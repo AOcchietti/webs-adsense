@@ -1,168 +1,84 @@
-# Plan del proyecto: webs monetizadas con Google AdSense
+# Plan: red «Cuándo toca» (10 webs con AdSense)
 
-Última actualización: 9 de diciembre de 2026.
+Actualizado el 9 de diciembre de 2026.
 
-## 1. El enfoque, en una frase
+## Enfoque
 
-Webs de **herramientas y datos oficiales** sobre lo que la gente busca de forma recurrente, con cálculos propios que no
-existen en otro sitio, en vez de webs que resumen noticias o tendencias del día.
+Herramientas con datos oficiales y cálculos propios sobre preguntas que se repiten cada año, no resúmenes de
+noticias. AdSense rechaza el contenido copiado o generado en serie sin aportar valor, y Google penaliza las
+páginas hechas en masa para posicionar. Las tendencias sirven de radar para elegir temas.
 
-### Por qué no «webs que recopilan lo más buscado de cada día»
+## Las 10 webs
 
-Es la idea intuitiva, pero hoy es la forma más rápida de que AdSense te rechace y de que Google no te posicione:
+| Web | Cuándo se busca | Por qué | Dato verificado contra |
+|-----|----------------|---------|------------------------|
+| Cuándo toca (portada) | Todo el año | Engancha todas las fechas; es la que revisa AdSense | Fechas de cada web |
+| Festivos y Puentes | Ahora (pico oct–ene) | «calendario 2027» en tendencias hoy | BOE y calendario de inhábiles de la AGE |
+| Eclipse 2027 | Futuro: 2 ago 2027 | El mayor evento astronómico en España en décadas | IGN (duraciones al segundo) |
+| Lotería neta | Ahora: 22 dic y 6 ene | Pico masivo cada diciembre y enero | Agencia Tributaria y SELAE |
+| Cambio de hora | 28 mar y 31 oct, y debate de eliminarlo | Búsqueda recurrente dos veces al año | IGN y Comisión Europea |
+| Plazo o cuota | Últimos meses: top 2025 | «Amortizar plazo o cuota» fue de lo más buscado en 2025; nicho financiero que paga bien | Fórmula verificada con ejemplos |
+| Kit 72 horas | Últimos meses: apagón y DANA | «Apagón», «alerta lluvias» e «incendios» fueron el top 3 de 2025 | Protección Civil |
+| Cuándo toca la ITV | Todo el año | Pregunta perenne de conductores | Real Decreto 920/2017 |
+| Luna 2027 | Recurrente (cada luna llena) | «Luna llena enero», «calendario lunar» | Agenda astronómica del IGN e IMO |
+| Días hábiles | Todo el año | Abogados, gestorías y particulares; publicidad legal bien pagada | Ley 39/2015 y BOE |
 
-- **AdSense rechaza el contenido replicado o automático.** Su política de inventario prohíbe anuncios en pantallas con
-  contenido copiado, reescrito o recopilado de otras fuentes sin aportar valor, y en contenido generado automáticamente
-  sin revisión humana.
-- **Google Search penaliza el «scaled content abuse»**: muchas páginas creadas en serie (con IA, plantillas o redactores)
-  para posicionar sin ayudar al lector. La política se revisó por última vez en agosto de 2026.
-- **Las noticias del día ya las cubren los medios grandes**, que posicionan en minutos. Un dominio nuevo no compite ahí.
+Candidatas para ampliar: calendario escolar 2026-27 por comunidad (mucho volumen; 19 calendarios que
+recopilar), renta 2026 (abril 2027) y sueldo neto 2027 (cuando se publiquen las tablas de retención).
 
-Lo que sí funciona con tendencias: usarlas como **radar de ideas** para detectar necesidades recurrentes (cada año se busca
-«calendario laboral», «declaración de la renta», «puentes») y construir para eso una herramienta mejor que lo que hay.
+## Arquitectura
 
-## 2. Qué se busca en España (investigación del 9/12/2026)
+- Un repositorio y un proyecto Astro; `SITE_ID` elige qué web se compila.
+- Núcleo común en `shared/`: páginas legales, AdSense, SEO, ads.txt, pie con enlaces entre webs.
+- Cada web tiene su identidad: tipografía, paleta y un elemento protagonista propio.
+- GitHub Actions publica en Cloudflare Pages: un proyecto por web, cada uno en su subdominio.
 
-**Tendencias de las últimas 24 horas** (Google Trends, España): fútbol (Barcelona–Manchester City, 500 mil+), política,
-«ola de frío», «inflación», «Renfe», «huelga», **«calendario 2027»** (5 mil+) y «bono». Casi todo es noticia efímera; lo
-estacional y repetible es «calendario 2027».
+## Coste
 
-**Patrones del Año en Búsquedas 2025 (España):**
+| Concepto | Coste |
+|----------|-------|
+| Dominio `.com` en Cloudflare | ~10 € al año (uno para las 10 webs) |
+| Cloudflare Pages, GitHub y GitHub Actions | 0 € |
+| Semrush (opcional) | Desde ~140 $/mes; no hace falta para empezar |
 
-- Emergencias e información en tiempo real (apagón, alertas de lluvia, incendios). Alto volumen, pero es terreno de
-  medios y organismos oficiales.
-- Preguntas «cómo…» y comparativas «¿X o Y?»: «desayunar antes o después de entrenar», «retinol o retinal»,
-  «creatina o proteína», «amortizar plazo o cuota», «comprar o alquilar».
-- Uso práctico de IA: «cómo hacer fotos con IA».
+## Hoja de ruta
 
-**Qué nichos pagan más:** finanzas, seguros, legal y educación tienen CPC altos. El tráfico de España paga bastante menos
-por visita que el de EE. UU. o Reino Unido, así que en castellano hace falta más volumen para el mismo ingreso.
-
-## 3. Cartera de sitios propuesta
-
-Prioridad = demanda recurrente + fuente oficial fiable + posibilidad de herramienta propia + riesgo bajo.
-
-| # | Sitio | Por qué | Fuentes | Herramienta propia | Riesgo | Mantenimiento |
-|---|-------|---------|---------|--------------------|--------|---------------|
-| 1 | **Festivos y Puentes** (hecho) | Pico anual oct–ene, búsqueda todo el año por puentes y festivos | BOE y boletines autonómicos | Planificador de vacaciones, puentes calculados | Bajo | 1 actualización al año (octubre) |
-| 2 | **Calculadoras de hipoteca y vivienda** | «Amortizar plazo o cuota» y «comprar o alquilar» fueron top 2025; nicho financiero de CPC alto | Banco de España (Euríbor), Notariado, INE | Simulador de amortización, comprar vs alquilar | Medio (temática YMYL: exige rigor) | Euríbor mensual |
-| 3 | **Fechas y plazos oficiales** (renta, DGT, becas, oposiciones) | Búsquedas estacionales masivas y repetibles | AEAT, BOE, Ministerios | Calendarios y cuentas atrás por trámite | Bajo | Trimestral |
-| 4 | **Comparativas «¿X o Y?» de producto o tecnología** | Formato con mucha demanda | Fichas técnicas oficiales | Tablas comparativas filtrables | Medio (requiere criterio propio) | Mensual |
-| 5 | **Ayudas y bonos por comunidad** | «Bono» es tendencia recurrente | BOE, BDNS, webs autonómicas | Buscador de ayudas por perfil | Alto (cambia a menudo, YMYL) | Semanal |
-
-Descartados por ahora: noticias del día, salud y suplementos (YMYL de alto riesgo sin un profesional que firme) y tutoriales
-de IA (se quedan obsoletos en semanas).
-
-## 4. Arquitectura técnica
-
-```
-webs-adsense/                     ← un único repositorio en GitHub
-├── docs/                         ← este plan, AdSense, despliegue
-├── tools/fetch-trends.mjs        ← radar diario de tendencias (no publica nada)
-├── .github/workflows/trends.yml  ← lo ejecuta cada mañana
-└── sites/
-    ├── festivos-y-puentes/       ← sitio 1 (Astro, estático)
-    └── <siguiente-sitio>/        ← cada sitio, su carpeta, su proyecto de Cloudflare y su dominio
-```
-
-- **Astro** genera HTML estático: muy rápido, buen SEO, cero servidores que mantener.
-- **Cloudflare Pages** compila cada carpeta al hacer `git push` y la sirve gratis con ancho de banda ilimitado y HTTPS.
-- **Un dominio propio por sitio.** Cada sitio es temático; mezclar temas en un mismo dominio diluye la relevancia.
-
-Para crear un sitio nuevo: copiar `sites/festivos-y-puentes` como plantilla, cambiar datos, páginas y `site.config.js`, y
-crear su proyecto en Cloudflare Pages apuntando a la nueva carpeta.
-
-## 5. Hosting y dominio
-
-| Opción | Coste | ¿Sirve para AdSense? | Veredicto |
-|--------|-------|----------------------|-----------|
-| GitHub Pages (`usuario.github.io`) | 0 € | Arriesgado: dominio ajeno y sus normas prohíben usarlo para un negocio | Solo para pruebas |
-| Vercel / Netlify (`*.vercel.app`) | 0 € | Hay rechazos documentados en `*.vercel.app` por no ser dominio propio | Solo para pruebas |
-| **Cloudflare Pages + dominio propio** | **≈ 10 €/año por dominio** | Sí | **Recomendado** |
-
-No existe hoy un dominio propio gratuito y fiable. Lo más barato y estable es comprarlo **a precio de coste en Cloudflare
-Registrar** (un `.com` ronda 10,46 US$ al año, sin subida en la renovación). Si quieres `.es` y Cloudflare no lo ofrece,
-cómpralo en otro registrador y apunta sus DNS a Cloudflare.
-
-Ideas de dominio para el sitio 1 (comprueba disponibilidad): `festivosypuentes.es`, `puentesyfestivos.com`,
-`calendariopuentes.es`. Evita el año en el dominio: el sitio se reutiliza cada año.
-
-## 6. Hoja de ruta
-
-| Semana | Qué | Quién |
+| Cuándo | Qué | Quién |
 |--------|-----|-------|
-| 0 (hoy) | Sitio 1 construido, probado y documentado | Claude (hecho) |
-| 0 | Crear repo en GitHub, comprar dominio, conectar Cloudflare Pages | Tú (15 min) + Claude sube el código |
-| 0 | **Cotejar la tabla autonómica con el anexo del BOE** | Tú o Claude con el PDF del BOE |
-| 1 | Search Console, enviar sitemap, rellenar datos legales | Tú + Claude |
-| 1–2 | 5–8 guías más (fiestas locales de capitales, «¿es festivo hoy?», días laborables por mes) | Claude redacta, tú revisas |
-| 2 | Solicitar AdSense | Tú (requiere tus datos personales y fiscales) |
-| 2–6 | Revisión de AdSense (de días a 2–4 semanas); mientras, empezar el sitio 2 | Claude |
-| Oct 2027 | Actualizar a 2028 cuando salga el BOE | Claude |
+| Hoy | 10 webs construidas, 69 tests, 255 páginas | Claude (hecho) |
+| Hoy | Instalar la app de Claude en GitHub, comprar dominio, token de Cloudflare | Tú (20 min) |
+| Al tener acceso | Subir el código y lanzar la publicación | Claude |
+| Semana 1 | Search Console, sitemaps, datos del aviso legal | Tú + Claude |
+| Semanas 1–2 | Más guías en las webs con menos páginas | Claude |
+| Semana 2–3 | Solicitar AdSense | Tú |
+| Enero 2027 | Calendario escolar o renta como web 11 | Claude |
 
-**Urgente:** «calendario laboral 2027» está ahora en su pico (octubre a enero). Cuanto antes esté publicado, más de
-este pico se aprovecha, aunque un dominio nuevo tardará semanas o meses en posicionar.
+**Urgente:** la lotería (22 de diciembre) y los festivos están en su pico ahora. Un dominio nuevo tarda semanas
+en posicionar, así que este año se aprovechará sobre todo la cola del pico (enero). El eclipse, la Luna y el
+cambio de hora tienen meses por delante.
 
-## 7. Expectativas realistas
+## Expectativas
 
-- AdSense tarda **de unos días a 2–4 semanas** en revisar, y no garantiza la aprobación.
-- Un dominio nuevo tarda **meses** en posicionar para términos competidos como «calendario laboral 2027», donde compiten
-  medios y organismos públicos. Las búsquedas largas («puente diciembre 2027 Madrid cuántos días pedir»,
-  «planificador vacaciones 2027») son las primeras en llegar.
-- Ingresos: con tráfico español, piensa en céntimos por cada 1.000 visitas al principio y en euros cuando haya volumen.
-  Es un ingreso acumulativo de largo plazo, no inmediato.
+- AdSense revisa en días o hasta 2–4 semanas y puede rechazar.
+- Un dominio nuevo tarda meses en posicionar en términos competidos; llegan antes las búsquedas largas
+  («a qué hora es el eclipse en Tarifa», «10 días hábiles desde el 19 de marzo»).
+- Con tráfico español, los ingresos son de céntimos por cada 1.000 visitas al principio.
 
-## 8. Qué puedo hacer yo (Claude) y qué necesitas hacer tú
+## Qué hace Claude y qué haces tú
 
-**Puedo hacer directamente:**
+**Claude:** programar y mejorar webs, investigar datos oficiales, escribir guías, subir el código, preparar la
+publicación, revisar tendencias cada semana con una tarea programada.
 
-- Programar sitios nuevos, herramientas y páginas, con tests y capturas para revisar el diseño.
-- Investigar nichos, palabras clave y fuentes oficiales; redactar guías con datos verificados y enlazados.
-- Subir el código a GitHub en cuanto el repositorio exista y me des acceso (ya veo tus repos de `AOcchietti`).
-- Gestionar despliegues en Vercel con el conector que ya tienes, si prefieres Vercel a Cloudflare.
-- Programar una tarea semanal que revise las tendencias recogidas y te proponga contenidos o sitios nuevos.
-- Con Claude en Chrome y tu sesión abierta: configurar Cloudflare Pages, DNS y Search Console contigo delante.
+**Tú:** acceso a GitHub, compra del dominio, token de Cloudflare, alta en AdSense (datos personales y bancarios),
+datos del aviso legal, no hacer clic en tus anuncios, consultar a un gestor cómo declarar los ingresos.
 
-**Necesitas hacer tú** (piden identidad, pagos o aceptar condiciones legales):
+## Fuentes principales
 
-- Crear el repositorio vacío en GitHub (o darme un token).
-- Comprar el dominio.
-- Darte de alta en AdSense: datos personales, fiscales, cuenta bancaria y verificación de identidad y dirección.
-- Rellenar titular, NIF, domicilio y email del aviso legal (variables de entorno en Cloudflare).
-- No hacer nunca clic en tus propios anuncios ni pedir a nadie que lo haga: es causa de cierre de cuenta.
-- Consultar con un gestor cómo declarar los ingresos.
-
-## 9. Conectores y herramientas que me ayudarían
-
-| Conector | Para qué | Estado |
-|----------|----------|--------|
-| **Cloudflare Developer Platform** | Crear proyectos de Pages, DNS y analítica sin pasar por el panel | Disponible para conectar |
-| **GitHub** (token o permisos de la app) | Crear repos y hacer push sin que intervengas | Ahora mismo no puedo crear repos |
-| **Claude en Chrome** | Hacer contigo los pasos de paneles web (Cloudflare, Search Console, AdSense) | Disponible |
-| **Semrush** u **OpenSEO** | Volumen de búsqueda y dificultad de palabras clave reales para elegir nichos | Disponible para conectar (Semrush es de pago) |
-| **Vercel** | Alternativa de despliegue | Ya conectado |
-| **Gmail** | Avisarte de revisiones de AdSense o de errores | Ya conectado |
-
-## 10. Riesgos y cómo se cubren
-
-| Riesgo | Mitigación |
-|--------|------------|
-| Dato erróneo de un festivo | Fuente enlazada en cada página, tests automáticos, revisión contra BOE, email de correcciones |
-| Rechazo de AdSense por poco contenido | Herramienta propia + 19 páginas con datos calculados + guías; añadir más guías antes de solicitar |
-| «Scaled content abuse» | Cada página tiene cálculos propios distintos; nada se copia ni se genera sin revisión |
-| Consentimiento (RGPD) | CMP certificada de Google, obligatoria para mostrar anuncios en el EEE |
-| Dependencia de un solo sitio estacional | Cartera de 3–5 sitios en 6 meses |
-
-## Fuentes
-
-- AdSense, contenido de calidad: https://support.google.com/adsense/answer/10015918?hl=es
-- Política de contenido replicado: https://support.google.com/publisherpolicies/answer/11190248
-- CMP certificada obligatoria en EEE/Reino Unido: https://support.google.com/adsense/answer/13554116?hl=es
-- Altas en AdSense de dominios y subdominios: https://support.google.com/adsense/answer/12170421
+- Año en Búsquedas 2025 (Google España): https://blog.google/intl/es-es/productos/2025-en-busquedas-de-google-espana-busca-respuestas-entre-el-apagon-la-ia-consultas-financieras-y-muchas-mas-preguntas/
 - Google Trends España: https://trends.google.com/trending?geo=ES&hl=es
-- Año en Búsquedas 2025 España: https://blog.google/intl/es-es/productos/2025-en-busquedas-de-google-espana-busca-respuestas-entre-el-apagon-la-ia-consultas-financieras-y-muchas-mas-preguntas/
-- Cloudflare Pages vs. otros hosts: https://www.itechguides.com/10-best-static-site-hosting-free-low-cost-options-in-2026/
-- Normas de GitHub Pages sobre uso comercial: https://avada.io/blog/host-static-website-for-free/
-- Rechazo de AdSense en `*.vercel.app`: https://dev.to/morinaga/why-google-adsense-will-not-approve-a-vercelapp-site-110b
-- Precios de dominio: https://instantdomainsearch.com/es/herramientas/comparador-precios-tld
-- Calendario laboral 2027: https://laadministracionaldia.inap.es/noticia.asp?id=1270086
+- AdSense, contenido replicado: https://support.google.com/publisherpolicies/answer/11190248
+- AdSense, clics no válidos: https://support.google.com/adsense/answer/48182?hl=es
+- AdSense, gestión de sitios y subdominios: https://support.google.com/adsense/answer/12170421
+- CMP obligatoria en el EEE: https://support.google.com/adsense/answer/13554116?hl=es
+- Semrush MCP: https://developer.semrush.com/api/introduction/semrush-mcp
+- Cloudflare Registrar (TLD admitidos): https://www.cloudflare.com/tld-policies

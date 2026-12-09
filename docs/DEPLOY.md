@@ -1,56 +1,78 @@
-# Despliegue: GitHub + Cloudflare Pages + dominio propio
+# Publicar las 10 webs
 
-Tiempo estimado: 20–30 minutos la primera vez.
+Una vez configurado, cada `git push` a `main` compila, prueba y publica todo. También se recompila cada día.
 
-## 1. Repositorio en GitHub
+## 1. Dar acceso a Claude al repositorio (para que suba el código)
 
-1. Crea un repositorio vacío (puede ser privado): por ejemplo `AOcchietti/webs-adsense`, sin README.
-2. Avisa a Claude: con acceso al repo, sube el código. O súbelo tú desde esta carpeta:
-   ```bash
-   git remote add origin https://github.com/AOcchietti/webs-adsense.git
-   git push -u origin main
-   ```
+Instala la app de Claude en GitHub: https://github.com/apps/claude/installations/select_target → cuenta
+**AOcchietti** → repositorio `webs-adsense`.
 
-## 2. Dominio
+## 2. Comprar el dominio
 
-1. Cloudflare → Domain Registration → Register Domains. Busca el nombre y cómpralo (precio de coste, ~10 €/año para `.com`).
-2. Si lo compras en otro registrador, añade el dominio en Cloudflare (Add a site, plan Free) y cambia los nameservers
-   en tu registrador por los que te indique Cloudflare.
+Cloudflare → Domain Registration → Register Domains → `cuandotoca.com` (o el nombre que elijas).
+Cloudflare vende al precio de coste y deja el dominio ya listo para usar. Si eliges otro nombre, cámbialo
+solo en la variable `ROOT_DOMAIN` (paso 4).
 
-## 3. Cloudflare Pages
+## 3. Crear el token de Cloudflare
 
-1. Cloudflare → Workers & Pages → Create → Pages → Connect to Git → elige el repositorio.
-2. Configuración de compilación:
-   - Framework preset: **Astro**
-   - Build command: `npm run build`
-   - Build output directory: `dist`
-   - Root directory: `sites/festivos-y-puentes`
-3. Variables de entorno: las de la tabla de `docs/ADSENSE.md` (como mínimo `SITE_URL` y `NODE_VERSION=22`).
-4. Save and Deploy. Tendrás una URL `*.pages.dev` para revisar.
-5. Custom domains → Set up a custom domain → tu dominio. Cloudflare crea el registro DNS y el certificado HTTPS.
-6. Añade también `www` y redirígelo al dominio principal (Rules → Redirect Rules).
+Cloudflare → My Profile → API Tokens → Create Token → Custom token, con estos permisos:
 
-Cada `git push` a `main` vuelve a desplegar automáticamente.
+- Account → **Cloudflare Pages** → Edit
+- Zone → **DNS** → Edit (zona: tu dominio)
+- Zone → **Zone** → Read (zona: tu dominio)
 
-## 4. Google Search Console
+Copia también tu **Account ID** (aparece en la portada del panel de Cloudflare, a la derecha).
 
-1. https://search.google.com/search-console → Añadir propiedad → **Dominio**.
-2. Copia el registro TXT y añádelo en Cloudflare → DNS. Verifica.
-3. Sitemaps → envía `sitemap-index.xml`.
+## 4. Guardar la configuración en GitHub
 
-## 5. Comprobar antes de solicitar AdSense
+Repositorio → Settings → Secrets and variables → Actions.
+
+**Secrets** (pestaña Secrets):
+
+| Nombre | Valor |
+|--------|-------|
+| `CLOUDFLARE_API_TOKEN` | el token del paso 3 |
+| `CLOUDFLARE_ACCOUNT_ID` | tu Account ID |
+
+**Variables** (pestaña Variables):
+
+| Nombre | Ejemplo | Obligatoria |
+|--------|---------|-------------|
+| `ROOT_DOMAIN` | `cuandotoca.com` | Sí |
+| `PUBLIC_TITULAR` | Nombre y apellidos o empresa | Sí |
+| `PUBLIC_NIF` | 12345678Z | Sí |
+| `PUBLIC_DOMICILIO` | Calle, ciudad | Sí |
+| `PUBLIC_CONTACT_EMAIL` | hola@cuandotoca.com | Sí |
+| `PUBLIC_ADSENSE_CLIENT` | `ca-pub-0000000000000000` | Cuando AdSense te lo dé |
+| `PUBLIC_CF_ANALYTICS_TOKEN` | token de Web Analytics | Opcional |
+| `PAGES_PREFIX` | `ct` | Opcional (prefijo de los proyectos) |
+
+## 5. Lanzar
+
+GitHub → Actions → «Publicar webs» → Run workflow. El flujo:
+
+1. Instala, pasa los 69 tests y compila las 10 webs.
+2. `scripts/cf-setup.mjs` crea en Cloudflare los proyectos de Pages (`ct-portada`, `ct-festivos`…), les asigna
+   el dominio o subdominio y crea los registros DNS. Si algo ya existe, no lo toca.
+3. `scripts/deploy.mjs` sube cada web a su proyecto.
+
+Los certificados HTTPS tardan unos minutos en activarse la primera vez.
+
+## 6. Google Search Console
+
+https://search.google.com/search-console → Añadir propiedad → **Dominio** → `cuandotoca.com`. Añade el registro
+TXT en Cloudflare → DNS. Una propiedad de dominio cubre todos los subdominios. Envía el sitemap de cada web:
+`https://cuandotoca.com/sitemap-index.xml`, `https://eclipse.cuandotoca.com/sitemap-index.xml`, etc.
+
+## Comprobaciones
 
 ```bash
-cd sites/festivos-y-puentes
-npm install
-npm test
-SITE_URL=https://tudominio.es PUBLIC_TITULAR="..." PUBLIC_NIF="..." PUBLIC_DOMICILIO="..." PUBLIC_CONTACT_EMAIL="..." npm run build
-SITE_URL=https://tudominio.es PUBLIC_TITULAR="..." PUBLIC_NIF="..." PUBLIC_DOMICILIO="..." PUBLIC_CONTACT_EMAIL="..." npm run check:launch
+ROOT_DOMAIN=cuandotoca.com PUBLIC_TITULAR=... PUBLIC_NIF=... PUBLIC_DOMICILIO=... PUBLIC_CONTACT_EMAIL=... npm run build
+ROOT_DOMAIN=cuandotoca.com PUBLIC_TITULAR=... PUBLIC_NIF=... PUBLIC_DOMICILIO=... PUBLIC_CONTACT_EMAIL=... npm run check:launch
+CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... ROOT_DOMAIN=cuandotoca.com node scripts/cf-setup.mjs --dry-run
 ```
 
-## Trabajar en local (Windows + VS Code)
+## En Windows con VS Code
 
-1. Instala Node.js 22 LTS desde https://nodejs.org.
-2. Clona el repo con GitKraken y ábrelo en VS Code.
-3. Terminal en `sites/festivos-y-puentes`: `npm install` y luego `npm run dev`. Abre http://localhost:4321.
-   En desarrollo verás recuadros punteados donde irán los anuncios.
+Instala Node.js 22 LTS, clona el repo con GitKraken, abre la carpeta en VS Code y en la terminal:
+`npm install` y luego `$env:SITE_ID="eclipse"; npx astro dev` (PowerShell).

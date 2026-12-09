@@ -1,0 +1,31 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import { SITE } from '@site/site.config.js';
+import { OWNER } from '@shared/owner.js';
+---
+<Layout title="Política de privacidad" description={`Cómo trata ${SITE.name} los datos personales.`}>
+  <article class="prose">
+    <h1>Política de privacidad</h1>
+    <p class="tpl">Plantilla orientativa. Revísala con un profesional antes de publicar.</p>
+    <h2>Responsable</h2>
+    <p>{OWNER.titular}, NIF {OWNER.nif}, {OWNER.domicilio}. Contacto: <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a>.</p>
+    <h2>Qué datos tratamos y para qué</h2>
+    <ul>
+      <li><strong>Correos que nos envías.</strong> Solo para responderte. Base legal: tu consentimiento al escribirnos. Se conservan lo necesario para atender la consulta.</li>
+      <li>
+        <strong>Publicidad.</strong> Google puede usar cookies e identificadores para mostrar anuncios, medir su rendimiento y,
+        si lo aceptas, personalizarlos. Base legal: tu consentimiento, recogido con la plataforma de consentimiento certificada de Google.
+        Más información en <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow">cómo usa Google la información de los sitios que usan sus servicios</a>.
+      </li>
+      <li><strong>Estadísticas.</strong> {OWNER.cfAnalyticsToken ? 'Usamos Cloudflare Web Analytics, que no instala cookies ni identifica a los visitantes.' : 'Si activamos estadísticas, será con un sistema sin cookies que no identifica a los visitantes.'}</li>
+      <li><strong>Calculadoras.</strong> Los cálculos se hacen en tu navegador. No guardamos lo que introduces.</li>
+    </ul>
+    <h2>Destinatarios</h2>
+    <p>Google Ireland Limited (publicidad) y Cloudflare, Inc. (alojamiento). Algunos pueden tratar datos fuera del Espacio Económico Europeo con las garantías del RGPD.</p>
+    <h2>Tus derechos</h2>
+    <p>
+      Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad en <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a>.
+      Si no te atendemos bien, puedes reclamar ante la <a href="https://www.aepd.es" rel="nofollow">Agencia Española de Protección de Datos</a>.
+    </p>
+  </article>
+</Layout>

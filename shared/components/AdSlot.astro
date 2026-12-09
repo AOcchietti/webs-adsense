@@ -1,0 +1,36 @@
+---
+// Bloque de AdSense. No pinta nada hasta que existan el ID de editor
+// (PUBLIC_ADSENSE_CLIENT) y el ID de bloque en site.config.js.
+// En desarrollo muestra un hueco punteado para ver la maquetación.
+// No usar la prop «slot»: es un atributo reservado de Astro.
+import { OWNER } from '../owner.js';
+import { SITE } from '@site/site.config.js';
+
+interface Props {
+  posicion: 'contenido' | 'final';
+}
+
+const { posicion } = Astro.props;
+const slotId = SITE.adSlots?.[posicion] ?? '';
+const live = Boolean(OWNER.adsenseClient && slotId);
+const preview = !live && import.meta.env.DEV;
+---
+{live && (
+  <aside class="ad" aria-label="Publicidad">
+    <div class="ad-label">Publicidad</div>
+    <ins
+      class="adsbygoogle"
+      style="display:block"
+      data-ad-client={OWNER.adsenseClient}
+      data-ad-slot={slotId}
+      data-ad-format="auto"
+      data-full-width-responsive="true"
+    ></ins>
+    <script is:inline>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </aside>
+)}
+{preview && (
+  <aside class="ad" aria-hidden="true">
+    <div class="ad-preview">Hueco de anuncio «{posicion}» (solo en desarrollo)</div>
+  </aside>
+)}

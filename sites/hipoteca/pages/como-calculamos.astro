@@ -1,0 +1,17 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import { OWNER } from '@shared/owner.js';
+---
+<Layout title="Cómo calculamos" description="Método de la calculadora de amortización: sistema francés, interés constante y simulación mes a mes.">
+  <article class="prose">
+    <h1>Cómo calculamos</h1>
+    <ul>
+      <li>Cuota con el sistema de amortización francés: cuota constante con interés mensual igual al anual dividido entre 12.</li>
+      <li>La amortización se aplica hoy, antes del siguiente recibo.</li>
+      <li>Reducir cuota: se recalcula la cuota para el mismo plazo con el capital nuevo. Reducir plazo: se mantiene la cuota y se simula mes a mes hasta liquidar.</li>
+      <li>El ahorro es la diferencia de intereses totales menos la comisión por amortización.</li>
+    </ul>
+    <p class="tpl">Simulación orientativa, no asesoramiento financiero. Tu banco puede redondear o aplicar condiciones distintas.</p>
+    <p>¿Un error? Escríbenos a <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a>.</p>
+  </article>
+</Layout>

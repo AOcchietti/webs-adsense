@@ -1,0 +1,46 @@
+name: Publicar webs
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['data/tendencias/**', 'docs/**', '**/*.md']
+  schedule:
+    - cron: '41 3 * * *' # cada día: refresca cuentas atrás y textos con la fecha
+  workflow_dispatch: {}
+
+concurrency:
+  group: publicar
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      ROOT_DOMAIN: ${{ vars.ROOT_DOMAIN }}
+      PAGES_PREFIX: ${{ vars.PAGES_PREFIX }}
+      PUBLIC_TITULAR: ${{ vars.PUBLIC_TITULAR }}
+      PUBLIC_NIF: ${{ vars.PUBLIC_NIF }}
+      PUBLIC_DOMICILIO: ${{ vars.PUBLIC_DOMICILIO }}
+      PUBLIC_CONTACT_EMAIL: ${{ vars.PUBLIC_CONTACT_EMAIL }}
+      PUBLIC_ADSENSE_CLIENT: ${{ vars.PUBLIC_ADSENSE_CLIENT }}
+      PUBLIC_CF_ANALYTICS_TOKEN: ${{ vars.PUBLIC_CF_ANALYTICS_TOKEN }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Avisar si falta configuración
+        if: env.CLOUDFLARE_API_TOKEN == '' || env.ROOT_DOMAIN == ''
+        run: echo "::notice::Compilado y probado, pero sin publicar. Falta CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID o ROOT_DOMAIN (ver docs/DEPLOY.md)."
+      - name: Preparar Cloudflare (proyectos, dominios y DNS)
+        if: env.CLOUDFLARE_API_TOKEN != '' && env.ROOT_DOMAIN != ''
+        run: node scripts/cf-setup.mjs
+      - name: Publicar las 10 webs
+        if: env.CLOUDFLARE_API_TOKEN != '' && env.ROOT_DOMAIN != ''
+        run: node scripts/deploy.mjs

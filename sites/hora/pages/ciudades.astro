@@ -1,0 +1,23 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import { CIUDADES } from '@shared/data/ciudades.js';
+import { solarDay, hhmm } from '@shared/lib/sol.js';
+const cs = CIUDADES.filter((c) => c.capital).map((c) => {
+  const z = c.zona ?? 'peninsula';
+  const j = solarDay(2027, 6, 21, c.lat, c.lon);
+  const d = solarDay(2027, 12, 21, c.lat, c.lon);
+  return { ...c, jset: hhmm(2027, 6, 21, j.set, z), drise: hhmm(2027, 12, 21, d.rise, z) };
+}).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+---
+<Layout title="Amanecer y atardecer en las capitales de España en 2027" description="Hora de la puesta de Sol en el solsticio de verano y de la salida en el de invierno en las 52 capitales de provincia.">
+  <div class="wrap">
+    <h1>Tu ciudad</h1>
+    <p class="lead">Atardecer más tardío (21 de junio) y amanecer más tardío de invierno (21 de diciembre) en cada capital.</p>
+    <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>Ciudad</th><th>Anochece el 21 de junio</th><th>Amanece el 21 de diciembre</th></tr></thead>
+        <tbody>{cs.map((c) => <tr><td><a href={`/ciudad/${c.slug}/`}>{c.nombre}</a></td><td>{c.jset}</td><td>{c.drise}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </div>
+</Layout>

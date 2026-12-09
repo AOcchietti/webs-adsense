@@ -1,0 +1,24 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import { OWNER } from '@shared/owner.js';
+---
+<Layout title="Cómo calculamos las horas del eclipse" description="Método y precisión de las horas del eclipse de 2027: elementos besselianos de F. Espenak y comparación con el IGN.">
+  <article class="prose">
+    <h1>Cómo calculamos las horas</h1>
+    <p>
+      Usamos los elementos besselianos del eclipse publicados por Fred Espenak (NASA, EclipseWise) y el método clásico de
+      circunstancias locales: para cada punto se calcula cuándo el borde de la sombra de la Luna lo alcanza y lo abandona.
+      El cálculo se hace en tu navegador cuando usas tu ubicación; no la guardamos.
+    </p>
+    <h2>Precisión</h2>
+    <p>
+      Comparado con las cifras oficiales del Instituto Geográfico Nacional, las duraciones de la totalidad coinciden con un
+      margen de pocos segundos (por ejemplo, Cádiz 2 min 54 s, Ceuta 4 min 48 s, Tarifa 4 min 38 s). No tenemos en cuenta el
+      relieve del borde lunar ni la altitud del observador, que pueden mover las horas uno o dos segundos.
+    </p>
+    <h2>Horas</h2>
+    <p>Hora oficial peninsular de verano (UTC+2). En Canarias, hora canaria de verano (UTC+1).</p>
+    <h2>Errores</h2>
+    <p>Si ves una diferencia con el IGN, escríbenos a <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a>.</p>
+  </article>
+</Layout>

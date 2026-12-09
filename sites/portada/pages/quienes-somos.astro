@@ -1,0 +1,19 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import { OWNER } from '@shared/owner.js';
+---
+<Layout title="Quiénes somos" description="Quién está detrás de Cuándo toca y cómo se elaboran sus herramientas.">
+  <article class="prose">
+    <h1>Quiénes somos</h1>
+    <p>Cuándo toca es un proyecto de {OWNER.titular}. Hacemos herramientas gratuitas para responder preguntas que se repiten cada año en España sobre fechas, calendarios y cálculos sencillos.</p>
+    <h2>Cómo trabajamos</h2>
+    <ul>
+      <li>Partimos de fuentes oficiales (BOE, Instituto Geográfico Nacional, Agencia Tributaria, Loterías y Apuestas del Estado) y las enlazamos en cada herramienta.</li>
+      <li>Los cálculos están programados y probados contra cifras publicadas antes de ponerlos en línea.</li>
+      <li>Si encontramos un error, lo corregimos y actualizamos la fecha de revisión.</li>
+    </ul>
+    <h2>Financiación</h2>
+    <p>Las webs se financian con publicidad de Google. Los anuncios no influyen en los datos.</p>
+    <p>Contacto: <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a>.</p>
+  </article>
+</Layout>

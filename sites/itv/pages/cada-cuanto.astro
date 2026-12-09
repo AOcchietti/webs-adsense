@@ -1,0 +1,25 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import AdSlot from '@shared/components/AdSlot.astro';
+import { calendario } from '../lib/itv.js';
+const ej = calendario('turismo', '2016-03-10', { n: 8 });
+---
+<Layout title="Cada cuánto se pasa la ITV: turismos, motos, ciclomotores y furgonetas" description="Periodicidad de la ITV según el Real Decreto 920/2017: turismos a los 4 años y luego cada 2 hasta los 10, motos cada 2 años, furgonetas y ciclomotores.">
+  <article class="prose">
+    <h1>Cada cuánto se pasa la ITV</h1>
+    <p class="lead">La frecuencia depende del tipo de vehículo y de su antigüedad desde la primera matriculación.</p>
+    <h2>Turismos y autocaravanas</h2>
+    <p>Exentos los cuatro primeros años. Después, cada dos años hasta que cumplen diez, y a partir de ahí cada año.</p>
+    <p>Ejemplo: un coche matriculado el 10 de marzo de 2016 pasa la ITV en {ej.map((f) => f.slice(0, 4)).join(', ')}…</p>
+    <h2>Motocicletas, quads y cuadriciclos</h2>
+    <p>Exentos los cuatro primeros años y, desde entonces, cada dos años.</p>
+    <h2>Ciclomotores</h2>
+    <p>Exentos los tres primeros años y, desde entonces, cada dos años.</p>
+    <h2>Furgonetas de mercancías de hasta 3.500 kg</h2>
+    <p>Primera ITV a los dos años; cada dos años hasta los seis; cada año hasta los diez, y cada seis meses a partir de ahí. Si tu furgoneta está matriculada como turismo, sigue el calendario de los turismos.</p>
+    <AdSlot posicion="contenido" />
+    <h2>Otros vehículos</h2>
+    <p>Taxis, ambulancias, autobuses y vehículos pesados tienen plazos más cortos. Consulta el artículo 6 del Real Decreto 920/2017 o tu estación ITV.</p>
+    <p class="note small">Fuentes: Real Decreto 920/2017; administracion.gob.es; RACE.</p>
+  </article>
+</Layout>

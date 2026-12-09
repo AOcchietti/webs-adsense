@@ -1,0 +1,39 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import { SITE } from '@site/site.config.js';
+import { OWNER } from '@shared/owner.js';
+const dominio = Astro.site?.host ?? '';
+---
+<Layout title="Aviso legal" description={`Aviso legal de ${SITE.name}.`}>
+  <article class="prose">
+    <h1>Aviso legal</h1>
+    <p class="tpl">Plantilla orientativa. Revísala con un profesional antes de publicar.</p>
+    <h2>Titular</h2>
+    <p>
+      En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio
+      electrónico (LSSI-CE), se informa de que {dominio} es titularidad de:
+    </p>
+    <ul>
+      <li>Titular: {OWNER.titular}</li>
+      <li>NIF: {OWNER.nif}</li>
+      <li>Domicilio: {OWNER.domicilio}</li>
+      <li>Correo electrónico: <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a></li>
+    </ul>
+    <h2>Objeto</h2>
+    <p>
+      {SITE.name} ofrece información y herramientas de cálculo gratuitas. La información es orientativa: la referencia válida
+      son las fuentes oficiales que se enlazan en cada página.
+    </p>
+    <h2>Responsabilidad</h2>
+    <p>
+      El titular revisa los datos con diligencia, pero no garantiza la ausencia de errores ni responde de decisiones tomadas
+      solo a partir de esta información. Los enlaces a terceros se ofrecen como referencia.
+    </p>
+    <h2>Propiedad intelectual</h2>
+    <p>El diseño, los textos propios y el código pertenecen a su titular. Los datos oficiales proceden de publicaciones de libre acceso.</p>
+    <h2>Publicidad</h2>
+    <p>El sitio muestra anuncios de Google AdSense. Consulta la <a href="/privacidad/">política de privacidad</a> y la <a href="/cookies/">de cookies</a>.</p>
+    <h2>Legislación aplicable</h2>
+    <p>Este aviso se rige por la legislación española.</p>
+  </article>
+</Layout>

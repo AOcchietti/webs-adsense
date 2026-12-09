@@ -1,0 +1,34 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import AdSlot from '@shared/components/AdSlot.astro';
+import { neto, eur } from '../lib/premios.js';
+const ej = [
+  { t: 'Décimo entero', f: 1 },
+  { t: 'Medio décimo', f: 0.5 },
+  { t: 'Participación de 5 €', f: 0.25 },
+  { t: 'Participación de 2 €', f: 0.1 },
+];
+---
+<Layout title="Participaciones de lotería: cuánto paga cada una a Hacienda" description="Cómo se reparten los 40.000 € exentos cuando un décimo premiado se comparte en participaciones, con ejemplos para el Gordo de Navidad.">
+  <h1>Participaciones: cómo se reparte el impuesto</h1>
+  <p class="lead">Cuando un décimo premiado se comparte, la parte exenta de 40.000 € se reparte en proporción a lo que juega cada persona.</p>
+  <h2>Ejemplo: el Gordo de Navidad (400.000 € por décimo)</h2>
+  <div class="table-scroll">
+    <table class="data">
+      <thead><tr><th>Lo que juegas</th><th class="num">Bruto</th><th class="num">Exento</th><th class="num">Hacienda</th><th class="num">Neto</th></tr></thead>
+      <tbody>
+        {ej.map((e) => {
+          const x = neto(400000, { fraccion: e.f });
+          return <tr class="taxed"><td>{e.t}</td><td class="num">{eur(x.bruto)}</td><td class="num">{eur(x.exento)}</td><td class="num">{eur(x.hacienda)}</td><td class="num">{eur(x.neto)}</td></tr>;
+        })}
+      </tbody>
+    </table>
+  </div>
+  <AdSlot posicion="contenido" />
+  <h2>Qué hacer para cobrar</h2>
+  <p>
+    Loterías y Apuestas del Estado debe identificar a cada ganador de un premio sujeto al gravamen y su porcentaje. Si compartís
+    un décimo, conviene dejar constancia de quién juega cuánto antes del sorteo, para que cada uno tribute solo por su parte.
+  </p>
+  <p class="note small">Fuente: Agencia Tributaria, información sobre el gravamen especial de los premios del Sorteo de Navidad.</p>
+</Layout>

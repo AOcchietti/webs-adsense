@@ -1,0 +1,13 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import { OWNER } from '@shared/owner.js';
+---
+<Layout title="Cómo calculamos las horas de luz" description="Método de cálculo de la salida y puesta del Sol y de los cambios de hora.">
+  <article class="prose">
+    <h1>Cómo calculamos</h1>
+    <p>La salida y la puesta del Sol se calculan con el algoritmo de la NOAA (Administración Nacional Oceánica y Atmosférica de EE. UU.), con una precisión de alrededor de un minuto, para el borde superior del Sol y la refracción atmosférica habitual.</p>
+    <p>Los cambios de hora siguen la Directiva 2000/84/CE: último domingo de marzo y de octubre, a la 1:00 UTC.</p>
+    <p>El cálculo supone horizonte plano. En valles o con edificios altos, el Sol aparece unos minutos más tarde.</p>
+    <p>¿Un error? Escríbenos a <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a>.</p>
+  </article>
+</Layout>

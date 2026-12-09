@@ -1,0 +1,17 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import { OWNER } from '@shared/owner.js';
+---
+<Layout title="Cómo calculamos la fecha de la ITV" description="Reglas que usa la calculadora de ITV.">
+  <article class="prose">
+    <h1>Cómo calculamos</h1>
+    <ul>
+      <li>La primera ITV se fija al cumplirse el periodo de exención desde la primera matriculación.</li>
+      <li>Cada vencimiento siguiente suma la frecuencia que corresponde a la antigüedad del vehículo en esa fecha.</li>
+      <li>Si indicas el vencimiento actual, partimos de él, porque una ITV pasada fuera de plazo cambia el calendario.</li>
+      <li>La ventana sin perder días son los 30 días naturales anteriores al vencimiento (artículo 6.5 del Real Decreto 920/2017).</li>
+    </ul>
+    <p class="tpl">Calculadora orientativa. La fecha válida es la de tu último informe de inspección.</p>
+    <p>¿Un error? Escríbenos a <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a>.</p>
+  </article>
+</Layout>

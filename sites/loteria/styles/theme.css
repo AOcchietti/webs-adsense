@@ -1,0 +1,99 @@
+/* Lotería neta — el décimo y el bombo. Granate de sorteo, oro de bola, papel de décimo. */
+:root {
+  --crimson: #8f1d2c;
+  --crimson-deep: #6b1220;
+  --gold: #f2c14e;
+  --wood: #e8c38e;
+  --ticket: #fffaf2;
+  --paper: #fbf3f1;
+  --surface: #ffffff;
+  --ink: #2a0f14;
+  --muted: #6e4a50;
+  --rule: #ead6d2;
+  --green: #2f7d4f;
+
+  --bg: var(--paper);
+  --accent: var(--crimson);
+  --font-display: 'Rubik Mono One', 'Courier New', monospace;
+  --font-body: 'Rubik Variable', system-ui, sans-serif;
+  --measure: 64ch;
+}
+body { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.wrap { max-width: 70rem; margin: 0 auto; padding: 0 clamp(1rem, 3vw, 2rem); }
+main.wrap { padding-top: 2.5rem; }
+h1, h2, h3 { font-family: var(--font-body); font-weight: 800; line-height: 1.1; margin: 0 0 0.5em; text-wrap: balance; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2rem, 4.4vw, 3.2rem); }
+h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-top: 2em; }
+h3 { font-size: 1.15rem; margin-top: 1.5em; }
+p, ul { margin: 0 0 1em; }
+a { color: var(--crimson); text-underline-offset: 0.18em; }
+.lead { font-size: 1.18rem; color: var(--muted); }
+.muted { color: var(--muted); }
+.small { font-size: 0.9rem; }
+
+.top { background: var(--crimson); color: #fff; }
+.top a { color: #fff; }
+.top-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 2rem; padding-top: 0.9rem; padding-bottom: 0.9rem; }
+.brand { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 800; font-size: 1.2rem; text-decoration: none; }
+.ball { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3d0, var(--wood) 55%, #b8875a); color: var(--ink); font-family: var(--font-display); font-size: 0.7rem; box-shadow: inset -2px -3px 4px rgba(0,0,0,0.18); }
+.nav { display: flex; flex-wrap: wrap; gap: 0.2rem 1.4rem; list-style: none; margin: 0; padding: 0; }
+.nav a { text-decoration: none; border-bottom: 2px solid transparent; padding: 0.3rem 0; }
+.nav a:hover, .nav a[aria-current='page'] { border-bottom-color: var(--gold); }
+.top :focus-visible { outline-color: var(--gold); }
+
+/* ---------- Hero: el décimo ---------- */
+.hero { padding: 1rem 0 3rem; }
+.hero h1 { color: #fff; max-width: 22ch; }
+.hero .lead { color: rgba(255,255,255,0.85); max-width: 46rem; }
+.ticket {
+  position: relative; margin-top: 1.6rem; background: var(--ticket); color: var(--ink); border-radius: 18px;
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  background-image: repeating-radial-gradient(circle at 0 0, transparent 0 18px, rgba(143,29,44,0.035) 18px 19px);
+  box-shadow: 0 18px 40px rgba(40, 6, 12, 0.35);
+}
+.ticket::before { content: ''; position: absolute; top: 18px; bottom: 18px; left: calc(55% - 1px); border-left: 2px dashed var(--rule); }
+@media (max-width: 52rem) { .ticket { grid-template-columns: minmax(0, 1fr); } .ticket::before { display: none; } }
+.ticket-in, .ticket-out { padding: clamp(1.2rem, 3vw, 2rem); }
+.field { margin-bottom: 1.1rem; }
+.field > label, .field > span { display: block; font-weight: 700; font-size: 0.92rem; margin-bottom: 0.4rem; }
+.field .hint { display: block; font-weight: 400; color: var(--muted); font-size: 0.82rem; }
+.money { display: flex; align-items: center; border: 2px solid var(--ink); border-radius: 12px; background: #fff; }
+.money input { flex: 1; min-width: 0; border: 0; background: transparent; font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 2.4rem); padding: 0.5rem 0.8rem; }
+.money span { padding: 0 1rem; font-family: var(--font-display); font-size: 1.4rem; color: var(--muted); }
+.balls { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+.balls button {
+  border: 0; cursor: pointer; border-radius: 999px; padding: 0.5rem 0.9rem; font-weight: 700; font-size: 0.86rem;
+  background: radial-gradient(circle at 30% 25%, #fff6dc, var(--wood) 60%, #c9935f); color: var(--ink);
+  box-shadow: inset -2px -3px 5px rgba(0,0,0,0.16);
+}
+.balls button[aria-pressed='true'] { outline: 3px solid var(--crimson); outline-offset: 2px; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.8rem; }
+@media (max-width: 26rem) { .row { grid-template-columns: minmax(0, 1fr); } }
+.row select, .row input { width: 100%; padding: 0.6rem 0.65rem; border: 1px solid var(--rule); border-radius: 10px; background: #fff; }
+
+.out-label { font-weight: 700; color: var(--muted); margin: 0; }
+.out-big { font-family: var(--font-display); font-size: clamp(1.5rem, 7.5vw, 2.9rem); line-height: 1; margin: 0.3rem 0 1rem; color: var(--green); white-space: nowrap; }
+.split { display: flex; height: 22px; border-radius: 11px; overflow: hidden; background: var(--rule); margin-bottom: 0.8rem; }
+.split i { display: block; height: 100%; }
+.split .keep { background: var(--green); }
+.split .tax { background: var(--crimson); }
+.breakdown { list-style: none; padding: 0; margin: 0; }
+.breakdown li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.45rem 0; border-bottom: 1px dashed var(--rule); max-width: none; }
+.breakdown li b { font-variant-numeric: tabular-nums; }
+.breakdown .tax b { color: var(--crimson); }
+
+/* ---------- Tablas ---------- */
+.table-scroll { overflow-x: auto; }
+table.data { border-collapse: collapse; width: 100%; font-size: 0.97rem; }
+table.data th, table.data td { text-align: left; padding: 0.6rem 0.8rem 0.6rem 0; border-bottom: 1px solid var(--rule); }
+table.data th { font-size: 0.84rem; color: var(--muted); }
+table.data .num { text-align: right; }
+table.data tr.taxed td:last-child { color: var(--crimson); font-weight: 700; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; margin: 2rem 0; }
+.facts div { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 1rem 1.1rem; }
+.facts strong { display: block; font-family: var(--font-display); font-size: 1.6rem; line-height: 1.1; margin-bottom: 0.35rem; }
+.facts span { color: var(--muted); font-size: 0.92rem; }
+.note { border-left: 4px solid var(--gold); padding: 0.2rem 0 0.2rem 1rem; color: var(--muted); max-width: var(--measure); margin: 1.5rem 0; }
+.button { background: var(--crimson); color: #fff; border: 0; border-radius: 10px; padding: 0.7rem 1.1rem; font-weight: 700; cursor: pointer; }
+.foot { margin-top: 5rem; border-top: 1px solid var(--rule); background: var(--surface); padding: 2.5rem 0 3rem; }

@@ -1,0 +1,31 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import AdSlot from '@shared/components/AdSlot.astro';
+import { FILAS } from '../lib/datos.js';
+import { horaOficial, formatDuracion } from '../lib/eclipse.js';
+import { formatPct } from '../lib/format.js';
+
+const porProvincia = Object.entries(
+  FILAS.reduce((acc, c) => ((acc[c.provincia] ??= []).push(c), acc), {}),
+).sort(([a], [b]) => a.localeCompare(b, 'es'));
+---
+<Layout title="Eclipse 2027 por ciudades: horario en toda España" description="Horario del eclipse del 2 de agosto de 2027 en las 52 capitales de provincia y en las localidades de la franja de totalidad.">
+  <div class="wrap" style="padding-top:2.5rem">
+    <h1>El eclipse ciudad por ciudad</h1>
+    <p class="lead">Capitales de provincia y localidades de la franja de totalidad, ordenadas por provincia.</p>
+    {porProvincia.map(([prov, cs]) => (
+      <>
+        <h2>{prov}</h2>
+        <ul class="columns">
+          {cs.map((c) => (
+            <li>
+              <a href={`/ciudad/${c.slug}/`}>{c.nombre}</a>:{' '}
+              {c.lc.type === 'total' ? `total, ${formatDuracion(c.lc.duration)}` : `${formatPct(c.lc.obscuration)} a las ${horaOficial(c.lc.max, c.zona).hm}`}
+            </li>
+          ))}
+        </ul>
+      </>
+    ))}
+    <AdSlot posicion="contenido" />
+  </div>
+</Layout>

@@ -1,0 +1,132 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import AdSlot from '@shared/components/AdSlot.astro';
+import { neto, NAVIDAD_2026, NINO_2027, eur } from '../lib/premios.js';
+
+const bolas = [
+  { label: 'Gordo de Navidad', v: 400000 },
+  { label: 'Segundo de Navidad', v: 125000 },
+  { label: 'Tercero de Navidad', v: 50000 },
+  { label: 'Primero del Niño', v: 200000 },
+  { label: 'Segundo del Niño', v: 75000 },
+  { label: 'Cuarto de Navidad', v: 20000 },
+];
+const r = neto(400000);
+---
+<Layout
+  title="¿Cuánto me queda del premio? Calculadora de lotería y Hacienda"
+  description="Calcula el premio neto de tu décimo o participación tras el 20 % de Hacienda. El Gordo de Navidad deja 328.000 € de 400.000 €. Navidad 2026 y Niño 2027."
+>
+  <section class="hero" slot="hero">
+    <div class="wrap">
+      <h1>¿Cuánto te queda si te toca?</h1>
+      <p class="lead">Hacienda se queda el 20 % de lo que pasa de 40.000 € en cada décimo. Escribe el premio y la parte que juegas.</p>
+
+      <form class="ticket" data-calc onsubmit="return false">
+        <div class="ticket-in">
+          <div class="field">
+            <label for="premio">Premio por décimo <span class="hint">Lo que paga un décimo entero de 20 €</span></label>
+            <div class="money"><input id="premio" inputmode="decimal" autocomplete="off" value="400000" data-premio /><span>€</span></div>
+          </div>
+          <div class="field">
+            <span>O elige un premio</span>
+            <div class="balls" role="group" aria-label="Premios habituales">
+              {bolas.map((b) => <button type="button" data-v={b.v} aria-pressed={b.v === 400000 ? 'true' : 'false'}>{b.label}</button>)}
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="decimos">Décimos</label>
+              <input id="decimos" type="number" min="1" max="1000" value="1" inputmode="numeric" data-decimos />
+            </div>
+            <div class="field">
+              <label for="parte">Tu parte de cada décimo</label>
+              <select id="parte" data-parte>
+                <option value="1">Décimo entero (20 €)</option>
+                <option value="0.5">Mitad (10 €)</option>
+                <option value="0.25">Participación de 5 €</option>
+                <option value="0.2">Participación de 4 €</option>
+                <option value="0.15">Participación de 3 €</option>
+                <option value="0.1">Participación de 2 €</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="ticket-out" aria-live="polite">
+          <p class="out-label">Te quedan</p>
+          <p class="out-big" data-neto>{eur(r.neto)}</p>
+          <div class="split" aria-hidden="true"><i class="keep" data-keep style={`width:${(r.neto / r.bruto) * 100}%`}></i><i class="tax" data-tax style={`width:${(r.hacienda / r.bruto) * 100}%`}></i></div>
+          <ul class="breakdown">
+            <li><span>Premio bruto</span><b data-bruto>{eur(r.bruto)}</b></li>
+            <li><span>Exento</span><b data-exento>{eur(r.exento)}</b></li>
+            <li><span>Tributa al 20 %</span><b data-base>{eur(r.base)}</b></li>
+            <li class="tax"><span>Se queda Hacienda</span><b data-hacienda>{eur(r.hacienda)}</b></li>
+          </ul>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <div class="facts">
+    <div><strong>328.000 €</strong><span>netos por décimo del Gordo de Navidad</span></div>
+    <div><strong>40.000 €</strong><span>exentos en cada décimo, sin pagar nada</span></div>
+    <div><strong>20 %</strong><span>sobre lo que pasa de 40.000 €, retenido al cobrar</span></div>
+    <div><strong>22 dic</strong><span>sorteo de Navidad; el Niño, el 6 de enero</span></div>
+  </div>
+
+  <h2>Lotería de Navidad 2026: lo que cobra cada décimo</h2>
+  <div class="table-scroll">
+    <table class="data">
+      <thead><tr><th>Premio</th><th class="num">Bruto</th><th class="num">Hacienda</th><th class="num">Neto</th></tr></thead>
+      <tbody>
+        {NAVIDAD_2026.slice(0, 8).map((p) => {
+          const x = neto(p.decimo);
+          return <tr class={x.hacienda ? 'taxed' : ''}><td>{p.nombre}</td><td class="num">{eur(x.bruto)}</td><td class="num">{eur(x.hacienda)}</td><td class="num">{eur(x.neto)}</td></tr>;
+        })}
+      </tbody>
+    </table>
+  </div>
+  <p><a href="/navidad-2026/">Todos los premios de Navidad 2026</a> · <a href="/nino-2027/">Premios del Niño 2027</a></p>
+
+  <AdSlot posicion="contenido" />
+
+  <h2>Preguntas frecuentes</h2>
+  <h3>¿Tengo que declararlo en la renta?</h3>
+  <p>No. La retención del 20 % es el impuesto completo: se descuenta al cobrar y el premio no se incluye en la declaración.</p>
+  <h3>¿Y si comparto el décimo?</h3>
+  <p>Los 40.000 € exentos se reparten en proporción a lo que juega cada uno. <a href="/participaciones/">Cómo se calcula con participaciones</a>.</p>
+  <h3>¿Hasta cuándo puedo cobrar?</h3>
+  <p>Tres meses desde el día siguiente al sorteo. Para Navidad 2026, hasta el 22 de marzo de 2027.</p>
+  <h3>¿Tributan la pedrea y el reintegro?</h3>
+  <p>No: cualquier premio de 40.000 € o menos por décimo está exento.</p>
+
+  <AdSlot posicion="final" />
+
+  <script>
+    import { neto, eur } from '../lib/premios.js';
+    const form = document.querySelector('[data-calc]');
+    const $ = (s) => form.querySelector(s);
+    const premio = $('[data-premio]');
+    const decimos = $('[data-decimos]');
+    const parte = $('[data-parte]');
+    const balls = [...form.querySelectorAll('[data-v]')];
+
+    const parse = (v) => Number(String(v).replace(/\./g, '').replace(',', '.').replace(/[^\d.]/g, '')) || 0;
+
+    function run() {
+      const r = neto(parse(premio.value), { decimos: Number(decimos.value) || 1, fraccion: Number(parte.value) });
+      $('[data-neto]').textContent = eur(r.neto, r.neto % 1 ? 2 : 0);
+      $('[data-bruto]').textContent = eur(r.bruto, r.bruto % 1 ? 2 : 0);
+      $('[data-exento]').textContent = eur(r.exento, r.exento % 1 ? 2 : 0);
+      $('[data-base]').textContent = eur(r.base, r.base % 1 ? 2 : 0);
+      $('[data-hacienda]').textContent = eur(r.hacienda, r.hacienda % 1 ? 2 : 0);
+      const tot = r.bruto || 1;
+      $('[data-keep]').style.width = `${(r.neto / tot) * 100}%`;
+      $('[data-tax]').style.width = `${(r.hacienda / tot) * 100}%`;
+      balls.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.v) === parse(premio.value))));
+    }
+    balls.forEach((b) => b.addEventListener('click', () => { premio.value = b.dataset.v; run(); }));
+    [premio, decimos, parte].forEach((el) => el.addEventListener('input', run));
+    run();
+  </script>
+</Layout>

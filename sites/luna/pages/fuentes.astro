@@ -1,0 +1,16 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import { OWNER } from '@shared/owner.js';
+---
+<Layout title="Fuentes" description="De dónde salen los datos del calendario lunar 2027.">
+  <article class="prose">
+    <h1>Fuentes</h1>
+    <ul>
+      <li>Fases de la Luna, equinoccios y solsticios: Agenda Astronómica 2027 del Instituto Geográfico Nacional (Observatorio Astronómico Nacional), en hora oficial.</li>
+      <li>Superlunas, distancias y eclipses de Luna: calendario lunar 2027 publicado por Ecoticias con datos del IGN y el criterio de F. Espenak.</li>
+      <li>Lluvias de estrellas: calendario 2027 de la Organización Internacional de Meteoros.</li>
+    </ul>
+    <p>El aspecto de la Luna en los días intermedios se interpola entre lunas nuevas; es una ilustración, no una efeméride.</p>
+    <p>¿Un error? Escríbenos a <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a>.</p>
+  </article>
+</Layout>

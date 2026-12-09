@@ -1,0 +1,92 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import Simulador from '../../components/Simulador.astro';
+import AdSlot from '@shared/components/AdSlot.astro';
+import { FILAS, totalidadCercana } from '../../lib/datos.js';
+import { horaOficial, formatDuracion } from '../../lib/eclipse.js';
+import { formatPct } from '../../lib/format.js';
+
+export function getStaticPaths() {
+  return FILAS.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+
+const { c } = Astro.props;
+const { lc, zona } = c;
+const h = (ms) => horaOficial(ms, zona);
+const total = lc.type === 'total';
+const cerca = total ? null : totalidadCercana(c);
+const horaTxt = zona === 'canarias' ? 'hora canaria' : 'hora peninsular';
+const durMin = Math.round((lc.c4 - lc.c1) / 60000);
+
+const title = total
+  ? `Eclipse 2027 en ${c.nombre}: total, ${formatDuracion(lc.duration)} a las ${h(lc.c2).hm}`
+  : `Eclipse 2027 en ${c.nombre}: a qué hora y cuánto se verá`;
+const description = total
+  ? `En ${c.nombre} el eclipse del 2 de agosto de 2027 es total: la noche empieza a las ${h(lc.c2).hms} y dura ${formatDuracion(lc.duration)}. Horario completo y cómo verlo.`
+  : `En ${c.nombre} el eclipse del 2 de agosto de 2027 tapa el ${formatPct(lc.obscuration)} del Sol, con el máximo a las ${h(lc.max).hm}. Horario y dónde ver la totalidad más cerca.`;
+---
+<Layout title={title} description={description}>
+  <section class="stage">
+    <div class="wrap stage-grid">
+      <div class="intro">
+        <nav class="breadcrumb" aria-label="Migas de pan"><a href="/">Eclipse 2027</a> / <a href="/ciudades/">Ciudades</a> / {c.nombre}</nav>
+        <h1>Eclipse del 2 de agosto de 2027 en {c.nombre}</h1>
+        <p class="lead">
+          {total
+            ? `Total. A las ${h(lc.c2).hms} (${horaTxt}) la Luna tapa por completo el Sol y se hace de noche durante ${formatDuracion(lc.duration)}.`
+            : `Parcial. En el máximo, a las ${h(lc.max).hms} (${horaTxt}), la Luna tapa el ${formatPct(lc.obscuration)} del Sol.`}
+        </p>
+      </div>
+      <Simulador ciudad={c.slug} />
+    </div>
+  </section>
+
+  <div class="wrap">
+    <h2>Horario en {c.nombre}</h2>
+    <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>Fase</th><th>Hora ({horaTxt})</th></tr></thead>
+        <tbody>
+          <tr><td>La Luna empieza a tapar el Sol</td><td>{h(lc.c1).hms}</td></tr>
+          {total && <tr><td>Empieza la totalidad</td><td>{h(lc.c2).hms}</td></tr>}
+          <tr><td>Máximo del eclipse</td><td>{h(lc.max).hms}</td></tr>
+          {total && <tr><td>Termina la totalidad</td><td>{h(lc.c3).hms}</td></tr>}
+          <tr><td>La Luna deja el Sol</td><td>{h(lc.c4).hms}</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="facts">
+      <div><strong>{total ? formatDuracion(lc.duration) : formatPct(lc.obscuration)}</strong><span>{total ? 'de totalidad' : 'del Sol tapado en el máximo'}</span></div>
+      <div><strong>{durMin} min</strong><span>desde que empieza hasta que termina</span></div>
+      <div><strong>{Math.round(lc.sunAltitude)}°</strong><span>altura del Sol sobre el horizonte en el máximo</span></div>
+    </div>
+
+    {!total && cerca && (
+      <>
+        <h2>La totalidad más cerca de {c.nombre}</h2>
+        <p>
+          A unos {Math.round(cerca.km / 10) * 10} km en línea recta, en <a href={`/ciudad/${cerca.slug}/`}>{cerca.nombre}</a> ({cerca.provincia}),
+          el eclipse es total durante {formatDuracion(cerca.lc.duration)}, a partir de las {horaOficial(cerca.lc.c2).hm}.
+          Ver el {formatPct(lc.obscuration)} no se parece a ver la totalidad: en la parcial no se hace de noche ni aparece la corona.
+        </p>
+        <p><a href="/donde-verlo/">Ver todas las localidades con eclipse total</a></p>
+      </>
+    )}
+
+    <AdSlot posicion="contenido" />
+
+    <h2>Cómo verlo en {c.nombre}</h2>
+    <p>
+      Usa gafas de eclipse con la norma EN ISO 12312-2:2015 durante todas las fases parciales.
+      {total
+        ? ` Solo durante los ${formatDuracion(lc.duration)} de totalidad, cuando el Sol está completamente tapado, se puede mirar sin filtro; vuelve a ponerte las gafas en cuanto reaparezca el primer punto de luz.`
+        : ' En ningún momento se puede mirar sin filtro, porque el Sol nunca queda completamente tapado.'}
+    </p>
+    <p>Busca un sitio con el horizonte despejado hacia el este y el sureste: el Sol estará a {Math.round(lc.sunAltitude)}° de altura.</p>
+    <p class="note small">
+      Cálculo para el centro urbano de {c.nombre} ({c.lat.toFixed(3)}°, {c.lon.toFixed(3)}°). Unos kilómetros más allá la duración cambia.
+      Referencia oficial: <a href="https://astronomia.ign.es/es/eclipses-de-sol-y-luna/eclipse-total-sol-de-2-de-agosto-2027" rel="nofollow">Instituto Geográfico Nacional</a>.
+    </p>
+  </div>
+</Layout>

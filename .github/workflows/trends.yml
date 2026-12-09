@@ -17,7 +17,7 @@ jobs:
         with:
           node-version: 22
       - name: Test del parser
-        run: node --test tools/fetch-trends.test.mjs
+        run: node --test tests/fetch-trends.test.mjs
       - name: Descargar tendencias de España
         run: node tools/fetch-trends.mjs --geo ES
       - name: Guardar en el repositorio

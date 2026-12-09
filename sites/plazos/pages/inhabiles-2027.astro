@@ -1,0 +1,21 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import { REGIONES, listaFestivos } from '@shared/lib/regiones.js';
+import { formatShort } from '@shared/lib/dates.js';
+---
+<Layout title="Días inhábiles 2027 por comunidad autónoma" description="Días inhábiles a efectos de plazos administrativos en 2027 en cada comunidad autónoma, además de los sábados y domingos.">
+  <h1>Días inhábiles de 2027</h1>
+  <p class="lead">Además de todos los sábados y domingos, son inhábiles los festivos nacionales y los de cada comunidad. Las fiestas locales se suman en cada municipio.</p>
+  <div class="table-scroll">
+    <table class="data">
+      <thead><tr><th>Comunidad</th><th>Festivos entre semana (inhábiles además de fines de semana)</th></tr></thead>
+      <tbody>
+        {REGIONES.map((r) => {
+          const fs = listaFestivos(r).filter((f) => ![0, 6].includes(new Date(`${f.date}T12:00:00Z`).getUTCDay()));
+          return <tr><td>{r.nombre}</td><td>{fs.map((f) => formatShort(f.date)).join(' · ')}</td></tr>;
+        })}
+      </tbody>
+    </table>
+  </div>
+  <p class="note small">Fuente: calendario de días inhábiles de la Administración General del Estado para 2027 (Resolución de 5 de noviembre de 2026), que coincide con el calendario laboral publicado en el BOE el 13 de octubre de 2026. Canarias tiene además una fiesta en cada isla.</p>
+</Layout>

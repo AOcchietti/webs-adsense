@@ -1,0 +1,50 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import AdSlot from '@shared/components/AdSlot.astro';
+import { REGIONES, FUENTE } from '@shared/lib/regiones.js';
+
+const lunes16 = REGIONES.filter((r) => r.extras.some((h) => h.date === '2027-08-16'));
+const otraFecha = REGIONES.filter((r) => r.extras.some((h) => /15 de agosto/i.test(h.name)));
+const ninguno = REGIONES.filter((r) => !lunes16.includes(r) && !otraFecha.includes(r));
+const lista = (rs) => rs.map((r) => r.nombre).join(', ');
+---
+<Layout
+  title="15 de agosto de 2027 en domingo: qué comunidades lo pasan al lunes"
+  description="En 2027 la Asunción cae en domingo. Estas comunidades tienen festivo el lunes 16 de agosto, una lo cambia por octubre y el resto no tiene día extra."
+>
+  <article class="prose">
+    <nav class="breadcrumb" aria-label="Migas de pan"><a href="/">Inicio</a> / <a href="/guias/">Guías</a></nav>
+    <h1>El 15 de agosto de 2027 cae en domingo: quién lo pasa al lunes</h1>
+    <p class="lead">
+      La Asunción es festivo nacional, pero en 2027 cae en domingo. Cada comunidad ha decidido qué hacer, y no todas lo mismo.
+    </p>
+
+    <h2>Festivo el lunes 16 de agosto</h2>
+    <p>{lista(lunes16)}.</p>
+    <p>En estas comunidades queda un fin de semana largo de tres días, del sábado 14 al lunes 16.</p>
+
+    <h2>Festivo en otra fecha</h2>
+    <p>
+      {lista(otraFecha)} no descansa el 16 de agosto: traslada la fiesta al lunes 11 de octubre.
+      Junto con el 12 de octubre, que es martes, deja un puente de cuatro días sin pedir ninguno.
+    </p>
+
+    <h2>Sin día extra</h2>
+    <p>{lista(ninguno)}.</p>
+    <p>
+      En estas comunidades el 15 de agosto se queda en domingo y no hay festivo de sustitución.
+    </p>
+
+    <AdSlot posicion="contenido" />
+
+    <h2>¿Por qué no es igual en todas partes?</h2>
+    <p>
+      Las comunidades pueden sustituir algunas fiestas nacionales por otras propias, siempre que el total no pase de doce
+      (más dos locales). Como muestra el calendario oficial de este año, ante un festivo nacional en domingo
+      unas comunidades lo trasladan al lunes, otras lo cambian de fecha y otras no lo sustituyen.
+    </p>
+    <p class="note small">
+      Fuente: <a href={FUENTE.url} rel="nofollow">{FUENTE.titulo}</a>.
+    </p>
+  </article>
+</Layout>

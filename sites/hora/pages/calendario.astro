@@ -1,0 +1,18 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import { lastSunday } from '@shared/lib/sol.js';
+const años = [2027, 2028, 2029, 2030, 2031].map((y) => ({ y, mar: lastSunday(y, 3), oct: lastSunday(y, 10) }));
+---
+<Layout title="Fechas del cambio de hora hasta 2031" description="Cuándo cambia la hora en España de 2027 a 2031: último domingo de marzo y de octubre, según el calendario publicado por la Comisión Europea.">
+  <div class="wrap">
+    <h1>Fechas del cambio de hora hasta 2031</h1>
+    <p class="lead">La Comisión Europea publicó en marzo de 2026 el calendario de los cambios de 2027 a 2031. Siempre en domingo.</p>
+    <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>Año</th><th>Horario de verano (2:00 → 3:00)</th><th>Horario de invierno (3:00 → 2:00)</th></tr></thead>
+        <tbody>{años.map((a) => <tr><td>{a.y}</td><td>Domingo {a.mar} de marzo</td><td>Domingo {a.oct} de octubre</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p class="note small">Fuente: comunicación C/2026/1660 de la Comisión Europea, publicada en el Diario Oficial de la UE el 18 de marzo de 2026. Si la UE elimina el cambio, estas fechas dejarían de aplicarse.</p>
+  </div>
+</Layout>

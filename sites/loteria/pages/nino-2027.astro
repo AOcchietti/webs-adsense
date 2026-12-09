@@ -1,0 +1,25 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import AdSlot from '@shared/components/AdSlot.astro';
+import { neto, NINO_2027, eur } from '../lib/premios.js';
+---
+<Layout title="Lotería del Niño 2027: premios y lo que se queda Hacienda" description="Premios del Sorteo del Niño del 6 de enero de 2027: 200.000 € el primero (168.000 € netos), 75.000 € el segundo y 25.000 € el tercero.">
+  <h1>Lotería del Niño 2027</h1>
+  <p class="lead">Sorteo extraordinario del miércoles 6 de enero de 2027. Décimo a 20 €.</p>
+  <div class="table-scroll">
+    <table class="data">
+      <thead><tr><th>Premio</th><th class="num">Por décimo</th><th class="num">Hacienda</th><th class="num">Neto</th></tr></thead>
+      <tbody>
+        {NINO_2027.map((p) => {
+          const x = neto(p.decimo);
+          return <tr class={x.hacienda ? 'taxed' : ''}><td>{p.nombre}</td><td class="num">{eur(x.bruto)}</td><td class="num">{eur(x.hacienda)}</td><td class="num">{eur(x.neto)}</td></tr>;
+        })}
+      </tbody>
+    </table>
+  </div>
+  <p>Además hay extracciones de cuatro, tres y dos cifras, aproximaciones, centenas y reintegros. Ninguno supera los 40.000 €, así que no pagan impuestos.</p>
+  <AdSlot posicion="contenido" />
+  <h2>Plazo para cobrar</h2>
+  <p>Tres meses desde el día siguiente al sorteo, igual que en Navidad.</p>
+  <p class="note small">Premios principales según el programa del sorteo del 6 de enero de 2027 publicado por Loterías y Apuestas del Estado.</p>
+</Layout>

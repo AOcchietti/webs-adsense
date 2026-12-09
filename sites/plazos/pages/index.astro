@@ -1,0 +1,122 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import AdSlot from '@shared/components/AdSlot.astro';
+import { opciones } from '@shared/lib/regiones.js';
+const ops = opciones();
+---
+<Layout title="Calculadora de días hábiles y plazos administrativos 2027" description="Calcula cuándo vence un plazo administrativo de días hábiles, naturales o meses con los festivos de tu comunidad y las fiestas locales. Reglas de la Ley 39/2015.">
+  <h1>¿Cuándo vence el plazo?</h1>
+  <p class="lead">Para trámites con la Administración: escribe la fecha de notificación y el plazo. Descontamos sábados, domingos y festivos de tu comunidad.</p>
+
+  <div class="desk" data-plazo>
+    <form class="form" onsubmit="return false">
+      <div class="field"><label for="notif">Fecha de notificación o publicación</label><input id="notif" type="date" value="2027-03-19" min="2026-12-01" max="2027-12-31" data-k="notif" /></div>
+      <div class="field">
+        <label for="n">Plazo</label>
+        <div class="inline">
+          <input id="n" type="number" min="1" max="365" value="10" data-k="n" />
+          <select aria-label="Unidad del plazo" data-k="unidad">
+            <option value="habiles">días hábiles</option>
+            <option value="naturales">días naturales</option>
+            <option value="meses">meses</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="region">Comunidad <span class="hint">La tuya o la del organismo: si un día es inhábil en cualquiera de las dos, es inhábil</span></label>
+        <select id="region" data-k="region">{ops.map((o) => <option value={o.id} selected={o.id === 'madrid'}>{o.label}</option>)}</select>
+      </div>
+      <div class="field">
+        <span style="display:block;font-weight:600;font-size:.95rem;margin-bottom:.35rem">Fiestas locales (opcional)</span>
+        <div class="locals"><input type="date" aria-label="Fiesta local 1" min="2026-12-01" max="2027-12-31" data-k="l1" /><input type="date" aria-label="Fiesta local 2" min="2026-12-01" max="2027-12-31" data-k="l2" /></div>
+      </div>
+    </form>
+
+    <section class="paper" aria-live="polite">
+      <div class="stamp"><small>VENCE EL</small><b data-o="vence">—</b></div>
+      <p data-o="detalle"></p>
+      <div class="cal" data-o="cal" aria-hidden="true"></div>
+      <p class="skipped" data-o="skipped"></p>
+    </section>
+  </div>
+
+  <AdSlot posicion="contenido" />
+
+  <h2>Las reglas, en corto</h2>
+  <ul>
+    <li><strong>Días:</strong> si la norma no dice otra cosa, son hábiles. No cuentan sábados, domingos ni festivos.</li>
+    <li><strong>Desde cuándo:</strong> se empieza a contar el día siguiente a la notificación o publicación.</li>
+    <li><strong>Meses:</strong> de fecha a fecha. Si el mes de vencimiento no tiene ese día, acaba el último día del mes.</li>
+    <li><strong>Último día inhábil:</strong> se pasa al primer día hábil siguiente.</li>
+  </ul>
+  <p><a href="/como-se-cuentan/">Explicación completa con ejemplos</a> · <a href="/inhabiles-2027/">Días inhábiles de 2027 por comunidad</a></p>
+  <p class="note small">Solo para plazos administrativos. En los juzgados, agosto y otros días son inhábiles y las reglas cambian: consulta a tu abogado o procurador.</p>
+
+  <script>
+    import { contexto, diasHabiles, diasNaturales, meses } from '../lib/plazos.js';
+    const root = document.querySelector('[data-plazo]');
+    const v = (k) => root.querySelector(`[data-k="${k}"]`).value;
+    const o = (k) => root.querySelector(`[data-o="${k}"]`);
+    const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    const larga = (iso) => { const [y, m, d] = iso.split('-').map(Number); const w = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'][new Date(Date.UTC(y, m - 1, d)).getUTCDay()]; return `${w} ${d} de ${MES[m - 1]} de ${y}`; };
+
+    function calendar(notif, r) {
+      const hab = new Map(r.contados.map((d, i) => [d, i + 1]));
+      const inh = new Map(r.saltados.map((s) => [s.fecha, s.motivo]));
+      const cells = [];
+      let ms = Date.UTC(...notif.split('-').map((x, i) => (i === 1 ? Number(x) - 1 : Number(x))));
+      const end = Date.UTC(...r.vence.split('-').map((x, i) => (i === 1 ? Number(x) - 1 : Number(x))));
+      const span = (end - ms) / 86400000;
+      if (span > 70) return [];
+      let lastMonth = -1;
+      for (; ms <= end; ms += 86400000) {
+        const dt = new Date(ms);
+        const iso = dt.toISOString().slice(0, 10);
+        if (dt.getUTCMonth() !== lastMonth) {
+          lastMonth = dt.getUTCMonth();
+          const m = document.createElement('div');
+          m.className = 'm';
+          m.textContent = `${MES[lastMonth]} ${dt.getUTCFullYear()}`;
+          cells.push(m);
+          for (const h of ['L', 'M', 'X', 'J', 'V', 'S', 'D']) { const e = document.createElement('div'); e.className = 'h'; e.textContent = h; cells.push(e); }
+          for (let i = 0; i < (dt.getUTCDay() + 6) % 7; i++) cells.push(document.createElement('div'));
+        }
+        const c = document.createElement('div');
+        c.className = 'd';
+        c.textContent = String(dt.getUTCDate());
+        if (iso === notif) c.classList.add('start');
+        if (iso === r.vence) c.classList.add('end');
+        else if (hab.has(iso)) { c.classList.add('hab'); const i = document.createElement('i'); i.textContent = String(hab.get(iso)); c.append(i); }
+        else if (inh.has(iso) || [0, 6].includes(dt.getUTCDay())) c.classList.add('inh');
+        cells.push(c);
+      }
+      return cells;
+    }
+
+    function run() {
+      const notif = v('notif');
+      const n = Math.max(1, Math.round(Number(v('n')) || 1));
+      if (!notif) return;
+      try {
+        const ctx = contexto(v('region'), [v('l1'), v('l2')]);
+        const f = { habiles: diasHabiles, naturales: diasNaturales, meses }[v('unidad')];
+        const r = f(notif, n, ctx);
+        o('vence').textContent = larga(r.vence);
+        const unidad = { habiles: n === 1 ? 'día hábil' : 'días hábiles', naturales: n === 1 ? 'día natural' : 'días naturales', meses: n === 1 ? 'mes' : 'meses' }[v('unidad')];
+        o('detalle').textContent = `${n} ${unidad} desde el ${larga(notif)}.${r.prorroga ? ` El plazo acababa el ${larga(r.finNominal)}, inhábil, y se prorroga al siguiente día hábil.` : ''}`;
+        o('detalle').classList.remove('err');
+        o('cal').replaceChildren(...calendar(notif, r));
+        const fest = r.saltados.filter((s) => !['sábado', 'domingo'].includes(s.motivo));
+        o('skipped').textContent = fest.length ? `Festivos que no cuentan: ${fest.map((s) => `${Number(s.fecha.slice(8))}/${Number(s.fecha.slice(5, 7))} (${s.motivo})`).join(', ')}.` : '';
+      } catch (e) {
+        o('vence').textContent = '—';
+        o('detalle').textContent = e.message;
+        o('detalle').classList.add('err');
+        o('cal').replaceChildren();
+        o('skipped').textContent = '';
+      }
+    }
+    root.addEventListener('input', run);
+    run();
+  </script>
+</Layout>

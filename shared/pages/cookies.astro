@@ -1,0 +1,30 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import { SITE } from '@site/site.config.js';
+---
+<Layout title="Política de cookies" description={`Qué cookies usa ${SITE.name} y cómo cambiar tu elección.`}>
+  <article class="prose">
+    <h1>Política de cookies</h1>
+    <p class="tpl">Plantilla orientativa. Revísala con un profesional antes de publicar.</p>
+    <h2>Cookies propias</h2>
+    <p>Este sitio no instala cookies propias.</p>
+    <h2>Cookies de terceros</h2>
+    <p>
+      Google AdSense puede instalar cookies para mostrar anuncios, limitar cuántas veces ves el mismo, medir su rendimiento y,
+      solo si lo aceptas, personalizarlos. En tu primera visita desde el Espacio Económico Europeo, Reino Unido o Suiza verás
+      un aviso para elegir. Si rechazas, los anuncios pueden seguir apareciendo, sin personalizar.
+    </p>
+    <p>La lista de cookies de Google y su duración está en <a href="https://policies.google.com/technologies/cookies" rel="nofollow">la página de cookies de Google</a>.</p>
+    <h2>Cambiar tu elección</h2>
+    <p><button class="button" type="button" id="revocar">Cambiar mis preferencias de cookies</button></p>
+    <p class="small">Si el botón no abre el aviso, borra las cookies de este sitio en tu navegador y recarga la página.</p>
+  </article>
+  <script is:inline>
+    document.getElementById('revocar').addEventListener('click', function () {
+      window.googlefc = window.googlefc || {};
+      window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
+      if (typeof window.googlefc.showRevocationMessage === 'function') window.googlefc.showRevocationMessage();
+      else window.googlefc.callbackQueue.push(function () { window.googlefc.showRevocationMessage(); });
+    });
+  </script>
+</Layout>

@@ -1,0 +1,49 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import Daylight from '../../components/Daylight.astro';
+import AdSlot from '@shared/components/AdSlot.astro';
+import { CIUDADES } from '@shared/data/ciudades.js';
+import { solarDay, hhmm } from '@shared/lib/sol.js';
+
+export function getStaticPaths() {
+  return CIUDADES.filter((c) => c.capital).map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+const zona = c.zona ?? 'peninsula';
+const dia = (m, d) => { const s = solarDay(2027, m, d, c.lat, c.lon); return { rise: hhmm(2027, m, d, s.rise, zona), set: hhmm(2027, m, d, s.set, zona) }; };
+const meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const filas = meses.flatMap((nm, i) => [1, 15].map((d) => ({ txt: `${d} de ${nm}`, ...dia(i + 1, d) })));
+const a = dia(3, 27), b = dia(3, 28), o = dia(10, 30), p = dia(10, 31);
+---
+<Layout title={`Amanecer y atardecer en ${c.nombre} en 2027 y el cambio de hora`} description={`A qué hora amanece y anochece en ${c.nombre} cada mes de 2027, y cómo cambia con el cambio de hora del 28 de marzo y del 31 de octubre.`}>
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Migas de pan"><a href="/">Cambio de hora</a> / <a href="/ciudades/">Ciudades</a> / {c.nombre}</nav>
+    <h1>La luz en {c.nombre} en 2027</h1>
+    <p class="lead">
+      Con el cambio del 28 de marzo, en {c.nombre} pasa de amanecer a las {a.rise} a amanecer a las {b.rise}, y de anochecer a las {a.set} a anochecer a las {b.set}.
+      {zona === 'canarias' && ' Horas en hora canaria, una menos que en la Península.'}
+    </p>
+    <Daylight lat={c.lat} lon={c.lon} zona={zona} nombre={c.nombre} />
+    <h2>Antes y después de cada cambio</h2>
+    <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>Día</th><th>Amanece</th><th>Anochece</th></tr></thead>
+        <tbody>
+          <tr><td>Sábado 27 de marzo</td><td>{a.rise}</td><td>{a.set}</td></tr>
+          <tr><td>Domingo 28 de marzo (horario de verano)</td><td>{b.rise}</td><td>{b.set}</td></tr>
+          <tr><td>Sábado 30 de octubre</td><td>{o.rise}</td><td>{o.set}</td></tr>
+          <tr><td>Domingo 31 de octubre (horario de invierno)</td><td>{p.rise}</td><td>{p.set}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <AdSlot posicion="contenido" />
+    <h2>Mes a mes</h2>
+    <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>Fecha</th><th>Amanece</th><th>Anochece</th></tr></thead>
+        <tbody>{filas.map((f) => <tr><td>{f.txt}</td><td>{f.rise}</td><td>{f.set}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p class="note small">Hora oficial. Cálculo para el centro de {c.nombre} con el horizonte despejado; montañas o edificios pueden retrasar el amanecer unos minutos.</p>
+  </div>
+</Layout>

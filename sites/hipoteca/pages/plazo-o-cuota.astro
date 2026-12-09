@@ -1,0 +1,31 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import AdSlot from '@shared/components/AdSlot.astro';
+import { comparar, eur, mesesTxt } from '../lib/hipoteca.js';
+const r = comparar({ capital: 150000, interes: 3, años: 25, extra: 20000 });
+---
+<Layout title="Amortizar en plazo o en cuota: qué conviene y por qué" description="Explicación con un ejemplo de 150.000 € al 3 %: amortizar 20.000 € reduciendo plazo ahorra más intereses que reduciendo cuota.">
+  <article class="prose" style="max-width:none">
+    <h1>Plazo o cuota: qué conviene</h1>
+    <p class="lead">Cuando adelantas dinero a tu hipoteca, el banco te pregunta qué quieres reducir: los años que te quedan o lo que pagas cada mes.</p>
+    <h2>Un ejemplo con números</h2>
+    <p>Debes 150.000 € al 3 % y te quedan 25 años: pagas {eur(r.cuotaActual, 2)} al mes. Amortizas 20.000 €.</p>
+    <ul>
+      <li><strong>Reduciendo plazo</strong> sigues pagando {eur(r.cuotaActual, 2)}, pero terminas {mesesTxt(r.plazo.mesesMenos)} antes. Ahorras {eur(r.plazo.ahorro)} en intereses.</li>
+      <li><strong>Reduciendo cuota</strong> pasas a pagar {eur(r.cuota.cuota, 2)} ({eur(r.cuota.bajaMensual, 2)} menos) durante los mismos 25 años. Ahorras {eur(r.cuota.ahorro)}.</li>
+    </ul>
+    <h2>Por qué gana el plazo</h2>
+    <p>
+      Los intereses se pagan sobre el capital pendiente. Si mantienes la cuota, cada mes una parte mayor va a capital y la deuda
+      baja más rápido, así que generas menos intereses. Si bajas la cuota, la deuda se reduce al mismo ritmo de antes durante todo el plazo.
+    </p>
+    <AdSlot posicion="contenido" />
+    <h2>Cuándo tiene sentido reducir cuota</h2>
+    <ul>
+      <li>Si la cuota te ahoga o tus ingresos van a bajar.</li>
+      <li>Si quieres liberar dinero cada mes para invertirlo o ahorrarlo con un rendimiento mayor que el interés de la hipoteca.</li>
+      <li>Si prefieres tener margen ante imprevistos.</li>
+    </ul>
+    <p><a href="/">Calcula tu caso</a>.</p>
+  </article>
+</Layout>

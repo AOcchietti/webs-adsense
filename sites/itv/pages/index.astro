@@ -1,0 +1,90 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import AdSlot from '@shared/components/AdSlot.astro';
+import { TIPOS } from '../lib/itv.js';
+const meses = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const pos = meses.map((_, i) => {
+  const a = ((i / 12) * 360 - 90) * (Math.PI / 180);
+  return { left: 50 + 41 * Math.cos(a), top: 50 + 41 * Math.sin(a) };
+});
+---
+<Layout title="¿Cuándo me toca pasar la ITV? Calculadora" description="Calcula la fecha de tu próxima ITV según el tipo de vehículo y la fecha de matriculación, y desde qué día puedes pasarla sin perder días.">
+  <h1>¿Cuándo te toca la ITV?</h1>
+  <p class="lead">Elige el vehículo y la fecha de primera matriculación. Si tienes a mano la pegatina o el último informe, añade la fecha de vencimiento.</p>
+
+  <div class="calc" data-itv>
+    <form class="card" onsubmit="return false">
+      <fieldset class="types">
+        <legend class="sr-only">Tipo de vehículo</legend>
+        {Object.entries(TIPOS).map(([k, t], i) => <label><input type="radio" name="tipo" value={k} checked={i === 0} />{t.nombre}</label>)}
+      </fieldset>
+      <div class="field"><label for="mat">Primera matriculación <span class="hint">Está en el permiso de circulación</span></label><input id="mat" type="date" value="2019-06-14" data-mat /></div>
+      <div class="field"><label for="ven">Vencimiento actual (opcional) <span class="hint">El de la pegatina o el último informe de ITV</span></label><input id="ven" type="date" data-ven /></div>
+    </form>
+    <section class="card" aria-live="polite">
+      <div class="result">
+        <div class="sticker" aria-hidden="true">
+          <span class="yr" data-o="yr">—</span>
+          <span class="mo">{meses.map((m, i) => <span style={`left:${pos[i].left}%;top:${pos[i].top}%`} data-m={i + 1}>{i + 1}</span>)}</span>
+        </div>
+        <div>
+          <span class="status" data-o="status"></span>
+          <p class="when" data-o="when">—</p>
+          <p class="muted" data-o="window"></p>
+        </div>
+      </div>
+      <p style="margin:1rem 0 0;font-weight:700">Después:</p>
+      <ul class="upcoming" data-o="next"></ul>
+    </section>
+  </div>
+
+  <AdSlot posicion="contenido" />
+
+  <h2>Cada cuánto se pasa</h2>
+  <div class="table-scroll">
+    <table class="data">
+      <thead><tr><th>Vehículo</th><th>Primera ITV</th><th>Después</th></tr></thead>
+      <tbody>
+        <tr><td>Turismos y autocaravanas</td><td>A los 4 años</td><td>Cada 2 años hasta los 10; luego, cada año</td></tr>
+        <tr><td>Motos, quads y cuadriciclos</td><td>A los 4 años</td><td>Cada 2 años</td></tr>
+        <tr><td>Ciclomotores</td><td>A los 3 años</td><td>Cada 2 años</td></tr>
+        <tr><td>Furgonetas de mercancías hasta 3.500 kg</td><td>A los 2 años</td><td>Cada 2 años hasta los 6; cada año hasta los 10; luego, cada 6 meses</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><a href="/cada-cuanto/">Más detalle por tipo de vehículo</a> · <a href="/pasar-antes/">Pasarla antes sin perder días</a></p>
+
+  <script>
+    import { proxima, TIPOS } from '../lib/itv.js';
+    const root = document.querySelector('[data-itv]');
+    const o = (k) => root.querySelector(`[data-o="${k}"]`);
+    const fmt = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    function run() {
+      const tipo = root.querySelector('input[name="tipo"]:checked').value;
+      const mat = root.querySelector('[data-mat]').value;
+      const ven = root.querySelector('[data-ven]').value || null;
+      if (!mat) return;
+      const hoy = new Date().toISOString().slice(0, 10);
+      const p = proxima(tipo, mat, hoy, { vencimiento: ven });
+      const dias = Math.round((Date.parse(p.fecha) - Date.parse(hoy)) / 86400000);
+      o('yr').textContent = p.fecha.slice(0, 4);
+      root.querySelectorAll('[data-m]').forEach((s) => s.classList.toggle('on', Number(s.dataset.m) === Number(p.fecha.slice(5, 7))));
+      o('when').textContent = fmt(p.fecha);
+      const st = o('status');
+      if (ven && ven < hoy) {
+        st.className = 'status late';
+        st.textContent = 'Caducada: pásala cuanto antes';
+      } else if (dias <= 30) {
+        st.className = 'status soon';
+        st.textContent = `Faltan ${dias} días`;
+      } else {
+        st.className = 'status ok';
+        st.textContent = p.exento ? `Primera ITV, faltan ${dias} días` : `Faltan ${dias} días`;
+      }
+      o('window').textContent = `Puedes pasarla desde el ${fmt(p.desde)} sin perder días: el siguiente vencimiento se calcula desde esta fecha.`;
+      o('next').replaceChildren(...p.siguientes.map((f) => { const li = document.createElement('li'); li.textContent = fmt(f); return li; }));
+    }
+    root.addEventListener('input', run);
+    run();
+  </script>
+</Layout>

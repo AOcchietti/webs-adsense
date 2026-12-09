@@ -1,0 +1,27 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/onest';
+import '@shared/styles/base.css';
+import '../styles/theme.css';
+import Seo from '@shared/components/Seo.astro';
+import NetworkFooter from '@shared/components/NetworkFooter.astro';
+import { SITE } from '../site.config.js';
+interface Props { title: string; description: string; jsonLd?: object | object[]; noindex?: boolean; }
+const { title, description, jsonLd, noindex } = Astro.props;
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="es">
+  <head><Seo siteName={SITE.name} title={title} description={description} themeColor={SITE.themeColor} jsonLd={jsonLd} noindex={noindex} /></head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <header class="top">
+      <div class="wrap top-row">
+        <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 16V8M16 16l6 3" stroke="#ff7a45" stroke-width="2.5" stroke-linecap="round"/></svg>{SITE.name}</a>
+        <nav aria-label="Principal"><ul class="nav">{SITE.nav.map((i) => <li><a href={i.href} aria-current={path.startsWith(i.href) ? 'page' : undefined}>{i.label}</a></li>)}</ul></nav>
+      </div>
+    </header>
+    <main id="contenido"><slot /></main>
+    <footer class="foot"><div class="wrap"><NetworkFooter note="Fechas según la Directiva 2000/84/CE y la comunicación de la Comisión Europea para 2027–2031. Horas de salida y puesta del Sol calculadas con el algoritmo de la NOAA." /></div></footer>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import AdSlot from '@shared/components/AdSlot.astro';
+import { TOTALES } from '../lib/datos.js';
+import { horaOficial, formatDuracion } from '../lib/eclipse.js';
+const maxDur = TOTALES[0].lc.duration;
+---
+<Layout title="Dónde ver el eclipse total de 2027 en España" description="Localidades de Cádiz, Málaga, Granada, Almería, Ceuta y Melilla con eclipse total el 2 de agosto de 2027, ordenadas por duración de la totalidad.">
+  <div class="wrap" style="padding-top:2.5rem">
+    <h1>Dónde ver el eclipse total</h1>
+    <p class="lead">
+      La franja de totalidad cruza el Estrecho de oeste a este: casi toda la provincia de Cádiz, buena parte de la de Málaga,
+      la costa de Granada y Almería, Ceuta y Melilla. Cuanto más al sur, más dura.
+    </p>
+    <ol class="rank">
+      {TOTALES.map((t) => (
+        <li>
+          <a href={`/ciudad/${t.slug}/`}>{t.nombre} <span class="muted small">({t.provincia})</span></a>
+          <span class="bar" aria-hidden="true"><i style={`width:${((t.lc.duration / maxDur) * 100).toFixed(1)}%`}></i></span>
+          <span class="val">{formatDuracion(t.lc.duration)}</span>
+        </li>
+      ))}
+    </ol>
+    <AdSlot posicion="contenido" />
+    <h2>Cómo elegir sitio</h2>
+    <p>Tres cosas importan más que unos segundos de diferencia:</p>
+    <ul>
+      <li><strong>Las nubes.</strong> La niebla y las nubes bajas de la mañana en el Estrecho son el principal riesgo. Ten un plan B a pocos kilómetros.</li>
+      <li><strong>El tráfico.</strong> Es lunes de agosto en la costa. Llega la noche anterior o muy temprano.</li>
+      <li><strong>El horizonte.</strong> El Sol estará a unos 37–41° de altura hacia el este-sureste: casi cualquier sitio despejado sirve.</li>
+    </ul>
+    <p>Para una localidad concreta que no está en la lista, usa «Usar mi ubicación» en el <a href="/">simulador</a>.</p>
+    <p class="note small">Las primeras horas de totalidad de la lista: {horaOficial(TOTALES[0].lc.c2).hm} en {TOTALES[0].nombre}. Hora peninsular.</p>
+  </div>
+</Layout>

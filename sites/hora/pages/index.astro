@@ -1,0 +1,103 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import Daylight from '../components/Daylight.astro';
+import AdSlot from '@shared/components/AdSlot.astro';
+import { CIUDADES } from '@shared/data/ciudades.js';
+import { solarDay, hhmm } from '@shared/lib/sol.js';
+
+const capitales = CIUDADES.filter((c) => c.capital).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+const madrid = CIUDADES.find((c) => c.slug === 'madrid');
+const s27 = solarDay(2027, 3, 27, madrid.lat, madrid.lon);
+const s28 = solarDay(2027, 3, 28, madrid.lat, madrid.lon);
+const o30 = solarDay(2027, 10, 30, madrid.lat, madrid.lon);
+const o31 = solarDay(2027, 10, 31, madrid.lat, madrid.lon);
+const ticks = Array.from({ length: 12 }, (_, i) => i * 30);
+
+const faq = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    { '@type': 'Question', name: '¿Cuándo cambia la hora en 2027?', acceptedAnswer: { '@type': 'Answer', text: 'El domingo 28 de marzo de 2027 a las 2:00 se adelanta a las 3:00, y el domingo 31 de octubre a las 3:00 se retrasa a las 2:00.' } },
+    { '@type': 'Question', name: '¿Se va a eliminar el cambio de hora?', acceptedAnswer: { '@type': 'Answer', text: 'De momento no. La propuesta europea para eliminarlo sigue bloqueada en el Consejo y la Comisión ya ha publicado las fechas de los cambios hasta 2031.' } },
+  ],
+};
+---
+<Layout title="Cambio de hora 2027: 28 de marzo, se adelanta una hora" description="El 28 de marzo de 2027 a las 2:00 serán las 3:00. Fechas de los cambios hasta 2031, si se va a eliminar y cuánta luz gana tu ciudad." jsonLd={faq}>
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <svg class="clock" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="94" fill="#fff" />
+        <circle cx="100" cy="100" r="94" fill="none" stroke="#1d2b53" stroke-width="6" />
+        {ticks.map((a) => <line x1="100" y1="16" x2="100" y2={a % 90 === 0 ? 34 : 26} stroke="#1d2b53" stroke-width={a % 90 === 0 ? 5 : 3} transform={`rotate(${a} 100 100)`} />)}
+        <g class="hand" data-hour style="transform: rotate(60deg)"><line x1="100" y1="100" x2="100" y2="52" stroke="#1d2b53" stroke-width="9" stroke-linecap="round" /></g>
+        <g class="hand" data-min style="transform: rotate(0deg)"><line x1="100" y1="100" x2="100" y2="30" stroke="#ff7a45" stroke-width="6" stroke-linecap="round" /></g>
+        <circle cx="100" cy="100" r="7" fill="#1d2b53" />
+      </svg>
+      <div>
+        <h1>El 28 de marzo, a las 2:00 serán las 3:00</h1>
+        <p class="lead">Domingo 28 de marzo de 2027: dormimos una hora menos y empieza el horario de verano. En Canarias, a la 1:00 serán las 2:00.</p>
+        <p class="pill" data-countdown hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="change-cards">
+      <article>
+        <p class="when">Domingo 28 de marzo de 2027</p>
+        <p class="what">Se adelanta: a las 2:00 serán las 3:00</p>
+        <p>En Madrid, el sábado amanece a las {hhmm(2027, 3, 27, s27.rise)} y el domingo a las {hhmm(2027, 3, 28, s28.rise)}. Anochece a las {hhmm(2027, 3, 28, s28.set)} en lugar de a las {hhmm(2027, 3, 27, s27.set)}.</p>
+      </article>
+      <article>
+        <p class="when">Domingo 31 de octubre de 2027</p>
+        <p class="what">Se retrasa: a las 3:00 serán las 2:00</p>
+        <p>En Madrid, el sábado anochece a las {hhmm(2027, 10, 30, o30.set)} y el domingo a las {hhmm(2027, 10, 31, o31.set)}. Amanece a las {hhmm(2027, 10, 31, o31.rise)}.</p>
+      </article>
+      <article>
+        <p class="when">¿Se acaba?</p>
+        <p class="what">De momento, no</p>
+        <p>La UE ya ha fijado las fechas de los cambios hasta 2031 y la propuesta para eliminarlos sigue bloqueada. <a href="/se-acaba-el-cambio-de-hora/">En qué punto está</a>.</p>
+      </article>
+    </div>
+
+    <Daylight lat={madrid.lat} lon={madrid.lon} nombre="Madrid" select={capitales.map((c) => ({ slug: c.slug, nombre: c.nombre }))} />
+
+    <AdSlot posicion="contenido" />
+
+    <h2>Amanecer y atardecer en tu ciudad</h2>
+    <p>Horas exactas antes y después de cada cambio, y los días con más y menos luz del año.</p>
+    <ul class="columns">{capitales.map((c) => <li><a href={`/ciudad/${c.slug}/`}>{c.nombre}</a></li>)}</ul>
+
+    <h2>Preguntas frecuentes</h2>
+    <h3>¿Se adelanta o se atrasa el reloj en marzo?</h3>
+    <p>Se adelanta una hora. A las 2:00 de la madrugada del domingo pasan a ser las 3:00. Los móviles y ordenadores lo hacen solos.</p>
+    <h3>¿Por qué el último domingo de marzo y de octubre?</h3>
+    <p>Lo fija la Directiva europea 2000/84/CE para todos los países de la UE, que cambian a la vez: a la 1:00 UTC.</p>
+    <h3>¿Cuándo es el siguiente cambio?</h3>
+    <p>El domingo 31 de octubre de 2027 se vuelve al horario de invierno. <a href="/calendario/">Todas las fechas hasta 2031</a>.</p>
+  </div>
+
+  <script>
+    import { cambiosDeHora } from '@shared/lib/sol.js';
+    const hour = document.querySelector('[data-hour]');
+    const min = document.querySelector('[data-min]');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setTimeout(() => {
+        hour.style.transform = 'rotate(90deg)';
+        min.style.transform = 'rotate(360deg)';
+      }, 500);
+    } else {
+      hour.style.transform = 'rotate(90deg)';
+    }
+    const now = Date.now();
+    const y = new Date().getUTCFullYear();
+    const next = [cambiosDeHora(y).adelanto, cambiosDeHora(y).retraso, cambiosDeHora(y + 1).adelanto].find((t) => t > now);
+    const el = document.querySelector('[data-countdown]');
+    if (next && el) {
+      const d = Math.ceil((next - now) / 86400000);
+      const f = new Date(next).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+      el.textContent = `Faltan ${d} días para el próximo cambio (${f})`;
+      el.hidden = false;
+    }
+  </script>
+</Layout>

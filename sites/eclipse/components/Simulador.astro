@@ -1,0 +1,215 @@
+---
+// Simulador del eclipse: elige ciudad (o tu ubicación) y desliza el tiempo.
+// El cielo se oscurece con la parte del Sol tapada.
+import { CIUDADES } from '@shared/data/ciudades.js';
+import { ECLIPSE_2027, localCircumstances } from '../lib/eclipse.js';
+
+interface Props {
+  ciudad?: string;
+}
+const { ciudad = 'tarifa' } = Astro.props;
+const conTipo = CIUDADES.map((c) => ({ ...c, tipo: localCircumstances(ECLIPSE_2027, c).type }));
+const totales = conTipo.filter((c) => c.tipo === 'total').sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+const resto = conTipo.filter((c) => c.tipo !== 'total').sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+---
+<div class="sim" data-sim data-ciudad={ciudad}>
+  <div class="viewer">
+    <svg viewBox="0 0 400 400" role="img" aria-labelledby="sim-desc">
+      <title id="sim-desc">Vista esquemática del Sol y la Luna en el momento elegido</title>
+      <defs>
+        <radialGradient id="sol" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff4cf" />
+          <stop offset="65%" stop-color="#ffc24d" />
+          <stop offset="100%" stop-color="#f08a24" />
+        </radialGradient>
+        <radialGradient id="corona" cx="50%" cy="50%" r="50%">
+          <stop offset="48%" stop-color="#fff3d6" stop-opacity="0.95" />
+          <stop offset="62%" stop-color="#fff3d6" stop-opacity="0.35" />
+          <stop offset="100%" stop-color="#fff3d6" stop-opacity="0" />
+        </radialGradient>
+        <filter id="blur"><feGaussianBlur stdDeviation="6" /></filter>
+      </defs>
+      <g data-corona opacity="0">
+        <circle cx="200" cy="200" r="190" fill="url(#corona)" />
+        <g filter="url(#blur)" fill="#fff3d6" opacity="0.55">
+          <path d="M200 200 L60 120 L200 185 Z" /><path d="M200 200 L350 95 L212 190 Z" />
+          <path d="M200 200 L370 260 L210 212 Z" /><path d="M200 200 L45 300 L190 214 Z" />
+          <path d="M200 200 L230 20 L206 186 Z" /><path d="M200 200 L170 385 L195 214 Z" />
+        </g>
+      </g>
+      <circle cx="200" cy="200" r="100" fill="url(#sol)" data-sol />
+      <circle cx="200" cy="200" r="108" fill="#0d0f33" data-luna />
+    </svg>
+  </div>
+
+  <div class="panel">
+    <label for="sim-ciudad">Tu ciudad</label>
+    <div class="picker">
+      <select id="sim-ciudad" data-select>
+        <optgroup label="Eclipse total">
+          {totales.map((c) => <option value={c.slug} selected={c.slug === ciudad}>{c.nombre}</option>)}
+        </optgroup>
+        <optgroup label="Eclipse parcial">
+          {resto.map((c) => <option value={c.slug} selected={c.slug === ciudad}>{c.nombre}</option>)}
+        </optgroup>
+      </select>
+      <button class="btn" type="button" data-geo>Usar mi ubicación</button>
+    </div>
+    <p class="small muted" data-geo-msg hidden></p>
+
+    <p class="verdict" data-verdict aria-live="polite"></p>
+    <ul class="timeline" data-timeline></ul>
+
+    <div class="scrub">
+      <label for="sim-t" class="sr-only">Momento del eclipse</label>
+      <input id="sim-t" type="range" min="0" max="1000" value="500" data-range />
+      <div class="scrub-read"><span>Hora: <b data-hora>—</b></span><span>Sol tapado: <b data-pct>—</b></span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { ECLIPSE_2027, localCircumstances, positionAt, horaOficial, formatDuracion } from '../lib/eclipse.js';
+  import { formatPct } from '../lib/format.js';
+  import { CIUDADES, zonaDe } from '@shared/data/ciudades.js';
+
+  const root = document.querySelector('[data-sim]');
+  const stage = root.closest('.stage');
+  const $ = (s) => root.querySelector(s);
+  const sel = $('[data-select]');
+  const range = $('[data-range]');
+  const luna = $('[data-luna]');
+  const corona = $('[data-corona]');
+  const verdict = $('[data-verdict]');
+  const timeline = $('[data-timeline]');
+  const horaEl = $('[data-hora]');
+  const pctEl = $('[data-pct]');
+  const geoBtn = $('[data-geo]');
+  const geoMsg = $('[data-geo-msg]');
+
+  let place = null;
+  let lc = null;
+  let zona = 'peninsula';
+  let t0 = 0;
+  let t1 = 0;
+
+  const mix = (a, b, k) => Math.round(a + (b - a) * k);
+  function sky(o) {
+    // De azul de día (#4f8fd8) a índigo noche (#15184d); casi todo ocurre al final
+    const k = Math.pow(o, 4);
+    return `rgb(${mix(79, 21, k)}, ${mix(143, 24, k)}, ${mix(216, 77, k)})`;
+  }
+
+  function draw(ms) {
+    const p = positionAt(ECLIPSE_2027, place, ms);
+    luna.setAttribute('cx', String(200 + p.dx * 100));
+    luna.setAttribute('cy', String(200 + p.dy * 100));
+    luna.setAttribute('r', String(p.ratio * 100));
+    const isTotal = lc.c2 && ms >= lc.c2 && ms <= lc.c3;
+    corona.setAttribute('opacity', isTotal ? '1' : '0');
+    if (stage) stage.style.setProperty('--sky', sky(isTotal ? 1 : p.obscuration));
+    horaEl.textContent = horaOficial(ms, zona).hms;
+    pctEl.textContent = formatPct(p.obscuration, isTotal);
+  }
+
+  function msFromRange() {
+    return t0 + (t1 - t0) * (Number(range.value) / 1000);
+  }
+
+  function setRangeTo(ms) {
+    range.value = String(Math.round(((ms - t0) / (t1 - t0)) * 1000));
+  }
+
+  function render(newPlace, nombre) {
+    place = newPlace;
+    zona = newPlace.zona ?? 'peninsula';
+    lc = localCircumstances(ECLIPSE_2027, place);
+    if (!lc.visible) {
+      verdict.textContent = `En ${nombre} no se ve el eclipse.`;
+      timeline.replaceChildren();
+      return;
+    }
+    const h = (ms) => horaOficial(ms, zona).hm;
+    verdict.replaceChildren();
+    const badge = document.createElement('span');
+    badge.className = `badge ${lc.type === 'total' ? 'total' : 'parcial'}`;
+    badge.textContent = lc.type === 'total' ? 'Total' : 'Parcial';
+    const big = document.createTextNode(
+      lc.type === 'total' ? `${formatDuracion(lc.duration)} de noche` : `${formatPct(lc.obscuration)} del Sol tapado`,
+    );
+    const small = document.createElement('small');
+    small.textContent = `${nombre}, lunes 2 de agosto de 2027 · hora ${zona === 'canarias' ? 'de Canarias' : 'peninsular'}`;
+    verdict.append(badge, big, small);
+
+    const items = [
+      ['Empieza', lc.c1],
+      ...(lc.c2 ? [['Totalidad', lc.c2]] : []),
+      ['Máximo', lc.max],
+      ...(lc.c3 ? [['Vuelve la luz', lc.c3]] : []),
+      ['Termina', lc.c4],
+    ];
+    timeline.replaceChildren(
+      ...items.map(([label, ms]) => {
+        const li = document.createElement('li');
+        if (label === 'Totalidad' || label === 'Máximo') li.className = 'key';
+        const b = document.createElement('b');
+        b.textContent = h(ms);
+        const s = document.createElement('span');
+        s.textContent = label;
+        li.append(b, s);
+        return li;
+      }),
+    );
+    t0 = lc.c1 - 5 * 60000;
+    t1 = lc.c4 + 5 * 60000;
+    setRangeTo(lc.max);
+    draw(lc.max);
+  }
+
+  function renderSlug(slug) {
+    const c = CIUDADES.find((x) => x.slug === slug);
+    if (c) render(c, c.nombre);
+  }
+
+  sel.addEventListener('change', () => renderSlug(sel.value));
+  range.addEventListener('input', () => draw(msFromRange()));
+
+  geoBtn.addEventListener('click', () => {
+    geoMsg.hidden = false;
+    if (!('geolocation' in navigator)) {
+      geoMsg.textContent = 'Tu navegador no permite usar la ubicación. Elige la ciudad más cercana.';
+      return;
+    }
+    geoMsg.textContent = 'Buscando tu ubicación…';
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const { latitude: lat, longitude: lon } = pos.coords;
+        geoMsg.textContent = 'Calculado para tu ubicación. No la guardamos.';
+        render({ lat, lon, zona: lon < -12 ? 'canarias' : 'peninsula' }, 'Tu ubicación');
+      },
+      () => {
+        geoMsg.textContent = 'No hemos podido obtener tu ubicación. Elige la ciudad más cercana.';
+      },
+      { maximumAge: 600000, timeout: 10000 },
+    );
+  });
+
+  renderSlug(root.dataset.ciudad);
+
+  // Un único movimiento al cargar: la Luna entra hasta el máximo
+  if (lc?.visible && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const start = performance.now();
+    const from = lc.c1;
+    const to = lc.max;
+    const dur = 2200;
+    const step = (now) => {
+      const k = Math.min(1, (now - start) / dur);
+      const e = 1 - Math.pow(1 - k, 3);
+      const ms = from + (to - from) * e;
+      setRangeTo(ms);
+      draw(ms);
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+</script>

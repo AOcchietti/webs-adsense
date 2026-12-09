@@ -1,0 +1,49 @@
+/* Base común. Cada web define sus variables y su identidad en theme.css:
+   --bg, --surface, --ink, --muted, --rule, --accent, --accent-ink,
+   --font-display, --font-body, --measure. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--font-body); color: var(--ink); background: var(--bg); line-height: 1.6; }
+img, svg, canvas { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+p, li { max-width: var(--measure, 68ch); }
+table { font-variant-numeric: tabular-nums; }
+
+:focus-visible { outline: 3px solid var(--focus, var(--accent)); outline-offset: 2px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.skip { position: absolute; left: -999px; top: 0; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 10; background: var(--surface); padding: 0.5rem 0.75rem; }
+
+/* Prosa de las páginas legales y explicativas */
+.prose { max-width: 46rem; }
+.prose h1 { font-family: var(--font-display); }
+.prose h2 { font-family: var(--font-display); margin-top: 2em; }
+.prose ul { padding-left: 1.2rem; }
+.prose li + li { margin-top: 0.35rem; }
+.prose .tpl { border-left: 3px solid var(--accent); padding: 0.25rem 0 0.25rem 0.9rem; color: var(--muted); font-size: 0.92rem; }
+
+/* Anuncios */
+.ad { margin: 2.5rem 0; min-height: 280px; }
+.ad-label { font-size: 0.72rem; color: var(--muted); margin-bottom: 0.3rem; }
+.ad-preview { min-height: 250px; border: 1px dashed var(--rule); display: grid; place-items: center; color: var(--muted); font-size: 0.85rem; }
+
+/* Pie de red */
+.net-footer { font-size: 0.9rem; color: var(--muted); }
+.net-footer a { color: inherit; }
+.net-footer ul { list-style: none; padding: 0; margin: 0; }
+.net-note { max-width: 70ch; }
+.net-legal { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin: 1rem 0 2rem; }
+.net-title { font-weight: 600; color: var(--ink); margin: 0 0 0.6rem; }
+.net-sites { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.6rem 2rem; }
+.net-sites span { display: block; font-size: 0.82rem; opacity: 0.85; }
+.net-updated { margin-top: 2rem; font-size: 0.82rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

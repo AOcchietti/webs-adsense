@@ -1,0 +1,121 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import AdSlot from '@shared/components/AdSlot.astro';
+import { lista } from '../lib/kit.js';
+const inicial = lista({ personas: 2, dias: 3, cocinar: true });
+const counters = [
+  { k: 'personas', label: 'Personas', hint: 'Adultos y niños', v: 2, min: 1 },
+  { k: 'bebes', label: 'Bebés', hint: 'Necesitan pañales y leche', v: 0, min: 0 },
+  { k: 'mascotas', label: 'Mascotas', hint: 'Perros, gatos…', v: 0, min: 0 },
+  { k: 'dias', label: 'Días', hint: 'La recomendación europea es 3', v: 3, min: 1 },
+];
+---
+<Layout title="Kit de emergencia 72 horas: calcula el tuyo" description="Cuánta agua y qué necesitas para pasar 72 horas en casa sin luz ni agua corriente. Lista para imprimir según Protección Civil.">
+  <section class="hero">
+    <div class="wrap">
+      <p class="timer" aria-hidden="true" data-timer>72:00:00</p>
+      <h1>¿Aguantarías 72 horas sin luz ni agua corriente?</h1>
+      <p class="lead">
+        Es lo que recomiendan la UE y Protección Civil, y el apagón del 28 de abril de 2025 demostró por qué.
+        Dinos quién vive en casa y te calculamos el kit.
+      </p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="planner" data-kit>
+      <form class="box no-print" onsubmit="return false">
+        <h2>Tu casa</h2>
+        {counters.map((c) => (
+          <div class="count">
+            <label for={c.k}>{c.label}<span class="hint">{c.hint}</span></label>
+            <span class="stepper">
+              <button type="button" data-step={c.k} data-d="-1" aria-label={`Menos ${c.label.toLowerCase()}`}>−</button>
+              <input id={c.k} inputmode="numeric" value={c.v} data-min={c.min} data-k={c.k} />
+              <button type="button" data-step={c.k} data-d="1" aria-label={`Más ${c.label.toLowerCase()}`}>+</button>
+            </span>
+          </div>
+        ))}
+        <label class="check"><input type="checkbox" checked data-k="cocinar" />Contar también agua para cocinar (el doble)</label>
+        <label class="check"><input type="checkbox" data-k="medicacion" />Alguien toma medicación diaria</label>
+      </form>
+
+      <section class="box" aria-live="polite">
+        <h2>Tu kit</h2>
+        <div class="water"><b data-o="litros">{inicial.agua.litros.toLocaleString('es-ES')} L</b><span>de agua, <span data-o="botellas">{inicial.agua.botellas15} botellas de 1,5 L</span></span></div>
+        <div class="bottles" aria-hidden="true" data-o="viz">{Array.from({ length: inicial.agua.botellas15 }).map(() => <i></i>)}</div>
+        <div class="groups" data-o="groups">
+          {inicial.grupos.map((g) => (
+            <div class="group"><h3>{g.titulo}</h3><ul>{g.items.map((it) => <li><input type="checkbox" aria-label={it} /><span>{it}</span></li>)}</ul></div>
+          ))}
+        </div>
+        <div class="actions"><button class="button" type="button" data-print>Imprimir la lista</button></div>
+      </section>
+    </div>
+
+    <AdSlot posicion="contenido" />
+
+    <h2>Dónde guardarlo</h2>
+    <p>Todo junto, en un sitio que conozca toda la casa y cerca de la salida: una mochila o una caja. Si está repartido por la casa, en una emergencia no lo encontrarás.</p>
+    <h2>Revísalo dos veces al año</h2>
+    <p>Aprovecha los cambios de hora de marzo y octubre para mirar caducidades del agua, la comida y los medicamentos, y para cargar la batería externa.</p>
+    <p>En una emergencia real, llama al <span class="call">112</span> y sigue las indicaciones oficiales y los avisos ES-Alert en el móvil.</p>
+    <p><a href="/apagon/">Qué hacer durante un apagón</a> · <a href="/por-que-72-horas/">Por qué 72 horas</a></p>
+  </div>
+
+  <script>
+    import { lista } from '../lib/kit.js';
+    const root = document.querySelector('[data-kit]');
+    const val = (k) => Math.max(Number(root.querySelector(`[data-k="${k}"]`).dataset.min || 0), Math.round(Number(root.querySelector(`[data-k="${k}"]`).value) || 0));
+    const chk = (k) => root.querySelector(`[data-k="${k}"]`).checked;
+    function render() {
+      const l = lista({ personas: val('personas'), bebes: val('bebes'), mascotas: val('mascotas'), dias: Math.min(14, val('dias')), cocinar: chk('cocinar'), medicacion: chk('medicacion') });
+      root.querySelector('[data-o="litros"]').textContent = `${l.agua.litros.toLocaleString('es-ES')} L`;
+      root.querySelector('[data-o="botellas"]').textContent = `${l.agua.botellas15} botellas de 1,5 L`;
+      root.querySelector('[data-o="viz"]').replaceChildren(...Array.from({ length: Math.min(l.agua.botellas15, 120) }, () => document.createElement('i')));
+      root.querySelector('[data-o="groups"]').replaceChildren(
+        ...l.grupos.map((g) => {
+          const div = document.createElement('div');
+          div.className = 'group';
+          const h = document.createElement('h3');
+          h.textContent = g.titulo;
+          const ul = document.createElement('ul');
+          for (const it of g.items) {
+            const li = document.createElement('li');
+            const cb = document.createElement('input');
+            cb.type = 'checkbox';
+            cb.setAttribute('aria-label', it);
+            const sp = document.createElement('span');
+            sp.textContent = it;
+            li.append(cb, sp);
+            ul.append(li);
+          }
+          div.append(h, ul);
+          return div;
+        }),
+      );
+    }
+    root.querySelectorAll('[data-step]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const input = root.querySelector(`[data-k="${b.dataset.step}"]`);
+        input.value = String(Math.max(Number(input.dataset.min), (Number(input.value) || 0) + Number(b.dataset.d)));
+        render();
+      }),
+    );
+    root.querySelectorAll('input[data-k]').forEach((i) => i.addEventListener('input', render));
+    root.querySelector('[data-print]').addEventListener('click', () => window.print());
+    render();
+
+    // Un único movimiento: el contador baja unos segundos al cargar
+    const t = document.querySelector('[data-timer]');
+    if (t && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let s = 72 * 3600;
+      const id = setInterval(() => {
+        s -= 1;
+        const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60;
+        t.textContent = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}`;
+        if (72 * 3600 - s >= 8) clearInterval(id);
+      }, 1000);
+    }
+  </script>
+</Layout>

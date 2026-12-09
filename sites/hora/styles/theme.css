@@ -1,0 +1,86 @@
+/* Cambio de hora — un día entero en una franja: de la noche al alba, al mediodía y al ocaso. */
+:root {
+  --night: #1d2b53;
+  --dawn: #ff7a45;
+  --noon: #ffd166;
+  --dusk: #6f5cff;
+  --sky: #eaf1ff;
+  --surface: #ffffff;
+  --ink: #141c38;
+  --muted: #56607f;
+  --rule: #d3dcef;
+
+  --bg: var(--sky);
+  --accent: var(--dusk);
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-body: 'Onest Variable', system-ui, sans-serif;
+  --measure: 64ch;
+}
+body { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.wrap { max-width: 72rem; margin: 0 auto; padding: 0 clamp(1rem, 3vw, 2rem); }
+main > .wrap:not(.hero-inner) { padding-top: 2.5rem; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 800; line-height: 1.04; letter-spacing: -0.02em; margin: 0 0 0.45em; text-wrap: balance; font-variation-settings: 'wdth' 90; }
+h1 { font-size: clamp(2.4rem, 5.6vw, 4.4rem); }
+h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin-top: 1.9em; }
+h3 { font-size: 1.2rem; margin-top: 1.5em; }
+p, ul { margin: 0 0 1em; }
+a { color: #4532d6; text-underline-offset: 0.18em; }
+.lead { font-size: 1.2rem; color: var(--muted); }
+.muted { color: var(--muted); }
+.small { font-size: 0.9rem; }
+
+.top { background: var(--night); color: #fff; }
+.top a { color: #fff; }
+.top-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 2rem; padding-top: 0.9rem; padding-bottom: 0.9rem; }
+.brand { display: inline-flex; align-items: center; gap: 0.55rem; font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; text-decoration: none; }
+.brand svg { width: 28px; height: 28px; }
+.nav { display: flex; flex-wrap: wrap; gap: 0.2rem 1.4rem; list-style: none; margin: 0; padding: 0; }
+.nav a { text-decoration: none; border-bottom: 2px solid transparent; padding: 0.3rem 0; }
+.nav a:hover, .nav a[aria-current='page'] { border-bottom-color: var(--noon); }
+.top :focus-visible { outline-color: var(--noon); }
+
+/* ---------- Hero: la franja del día ---------- */
+.hero { color: #fff; background: linear-gradient(90deg, var(--night) 0%, #3b2f7a 22%, var(--dawn) 34%, #7fb6ff 48%, #9cc9ff 60%, var(--dawn) 74%, #3b2f7a 84%, var(--night) 100%); }
+.hero-inner { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem 3rem; align-items: center; padding: clamp(2rem, 5vw, 3.5rem) clamp(1rem, 3vw, 2rem); }
+@media (max-width: 52rem) { .hero-inner { grid-template-columns: 1fr; } }
+.clock { width: clamp(11rem, 24vw, 17rem); aspect-ratio: 1; filter: drop-shadow(0 14px 30px rgba(20, 28, 56, 0.35)); }
+.clock .hand { transform-origin: 100px 100px; transition: transform 1.6s cubic-bezier(0.3, 0.8, 0.2, 1); }
+.hero h1 { color: #fff; text-shadow: 0 2px 18px rgba(20, 28, 56, 0.35); }
+.hero .lead { color: #fff; font-size: 1.25rem; text-shadow: 0 1px 10px rgba(20, 28, 56, 0.4); max-width: 34rem; }
+.pill { display: inline-block; background: rgba(20, 28, 56, 0.55); border-radius: 999px; padding: 0.35rem 0.9rem; font-weight: 600; margin-top: 0.4rem; }
+
+/* ---------- Gráfico de luz del año ---------- */
+.tool { background: var(--surface); border: 1px solid var(--rule); border-radius: 18px; padding: clamp(1rem, 3vw, 1.8rem); margin: 1.5rem 0 2rem; }
+.tool-head { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; align-items: end; justify-content: space-between; margin-bottom: 1rem; }
+.tool-head label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.3rem; }
+.tool-head select { padding: 0.6rem 0.7rem; border-radius: 10px; border: 1px solid var(--rule); background: var(--sky); min-width: 15rem; }
+.daylight { width: 100%; height: auto; display: block; }
+.daylight .night { fill: var(--night); }
+.daylight .light { fill: url(#dayfill); }
+.daylight .grid line { stroke: rgba(255, 255, 255, 0.18); }
+.daylight .grid text, .daylight .months text { fill: var(--muted); font-size: 11px; font-family: var(--font-body); }
+.daylight .dst { fill: rgba(255, 255, 255, 0.08); }
+.daylight .mark line { stroke: #fff; stroke-dasharray: 3 3; }
+.daylight .mark text { fill: #fff; font-size: 11px; font-weight: 600; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.8rem; margin-top: 1rem; }
+.kpis div { border-top: 3px solid var(--dawn); padding-top: 0.5rem; }
+.kpis b { display: block; font-family: var(--font-display); font-size: 1.7rem; font-weight: 800; }
+.kpis span { font-size: 0.88rem; color: var(--muted); }
+
+.change-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.change-cards article { background: var(--surface); border-radius: 16px; padding: 1.2rem 1.3rem; border: 1px solid var(--rule); }
+.change-cards .when { font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; line-height: 1.05; margin: 0 0 0.3rem; }
+.change-cards .what { font-weight: 600; color: #4532d6; margin: 0 0 0.6rem; }
+
+.table-scroll { overflow-x: auto; }
+table.data { border-collapse: collapse; width: 100%; font-size: 0.96rem; }
+table.data th, table.data td { text-align: left; padding: 0.55rem 0.9rem 0.55rem 0; border-bottom: 1px solid var(--rule); }
+table.data th { color: var(--muted); font-size: 0.84rem; }
+table.data .num { text-align: right; }
+.columns { columns: 4 12rem; column-gap: 2rem; list-style: none; padding: 0; }
+.columns li { padding: 0.25rem 0; break-inside: avoid; }
+.note { border-left: 4px solid var(--dawn); padding: 0.2rem 0 0.2rem 1rem; color: var(--muted); max-width: var(--measure); margin: 1.5rem 0; }
+.breadcrumb { font-size: 0.9rem; color: var(--muted); }
+.breadcrumb a { color: inherit; }
+main > .prose { margin: 0 auto; padding: 2.5rem clamp(1rem, 3vw, 2rem) 0; max-width: 48rem; }
+.foot { margin-top: 5rem; border-top: 1px solid var(--rule); background: var(--surface); padding: 2.5rem 0 3rem; }

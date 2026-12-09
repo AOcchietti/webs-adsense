@@ -1,0 +1,19 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import { OWNER } from '@shared/owner.js';
+---
+<Layout title="Cómo calculamos el premio neto" description="Reglas del gravamen especial sobre premios de loterías que usa la calculadora.">
+  <article class="prose">
+    <h1>Cómo calculamos</h1>
+    <p>Aplicamos el gravamen especial sobre los premios de determinadas loterías y apuestas, vigente desde 2013:</p>
+    <ul>
+      <li>Se calcula por separado para cada décimo, fracción o cupón.</li>
+      <li>Los premios de hasta 40.000 € están exentos.</li>
+      <li>Si el premio pasa de 40.000 €, solo tributa la parte que excede, al 20 %.</li>
+      <li>En premios compartidos, los 40.000 € exentos se reparten en proporción a la participación de cada uno.</li>
+    </ul>
+    <p>La retención la hace quien paga el premio; el premiado no tiene que hacer nada más en el IRPF.</p>
+    <p class="tpl">Esta calculadora es informativa. Para tu caso concreto, consulta la Agencia Tributaria o a un asesor.</p>
+    <p>¿Un error? Escríbenos a <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a>.</p>
+  </article>
+</Layout>

@@ -1,0 +1,49 @@
+---
+// Etiquetas de <head> comunes: título, SEO, Open Graph, AdSense y analítica.
+import { OWNER } from '../owner.js';
+
+interface Props {
+  siteName: string;
+  title: string;
+  description: string;
+  themeColor: string;
+  jsonLd?: object | object[];
+  noindex?: boolean;
+}
+
+const { siteName, title, description, themeColor, jsonLd, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
+const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex" />}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<meta name="theme-color" content={themeColor} />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta name="twitter:card" content="summary" />
+{OWNER.adsenseClient && <meta name="google-adsense-account" content={OWNER.adsenseClient} />}
+{OWNER.adsenseClient && (
+  <script
+    async
+    src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${OWNER.adsenseClient}`}
+    crossorigin="anonymous"
+  ></script>
+)}
+{OWNER.cfAnalyticsToken && (
+  <script
+    defer
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon={JSON.stringify({ token: OWNER.cfAnalyticsToken })}
+  ></script>
+)}
+{ld.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}

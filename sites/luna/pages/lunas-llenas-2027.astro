@@ -1,0 +1,26 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import Moon from '../components/Moon.astro';
+import AdSlot from '@shared/components/AdSlot.astro';
+import { FASES_2027, NOMBRES, SUPERLUNAS } from '../lib/luna.js';
+import { fechaLarga } from '../lib/datos.js';
+const llenas = FASES_2027.filter((f) => f.tipo === 'llena');
+---
+<Layout title="Lunas llenas 2027: fechas, hora en España y nombres" description="Las 12 lunas llenas de 2027 con hora oficial española, su nombre tradicional y las dos superlunas de enero y febrero.">
+  <h1>Lunas llenas de 2027</h1>
+  <p class="lead">Doce lunas llenas, una por mes. Las de enero y febrero son superlunas.</p>
+  <div class="table-scroll">
+    <table class="data">
+      <thead><tr><th></th><th>Fecha</th><th>Hora</th><th>Nombre tradicional</th><th>Nota</th></tr></thead>
+      <tbody>
+        {llenas.map((f) => <tr><td><Moon p={0.5} size={26} ring={Boolean(SUPERLUNAS[f.fecha])} /></td><td>{fechaLarga(f.fecha)}</td><td>{f.hora}</td><td>{NOMBRES[Number(f.fecha.slice(5, 7))]}</td><td class={SUPERLUNAS[f.fecha] ? 'star' : ''}>{SUPERLUNAS[f.fecha] ? `Superluna, a ${SUPERLUNAS[f.fecha]}` : f.fecha === '2027-02-21' ? '' : f.fecha === '2027-05-20' ? 'Luna azul estacional' : ''}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+  <AdSlot posicion="contenido" />
+  <h2>¿Qué es una superluna?</h2>
+  <p>Una luna llena que coincide con la Luna cerca de su punto más próximo a la Tierra. Se ve algo más grande y brillante, aunque a simple vista la diferencia es pequeña.</p>
+  <h2>¿De dónde salen los nombres?</h2>
+  <p>Son nombres populares de tradición norteamericana (Luna del Lobo, de Nieve, de la Cosecha…) que se han extendido en los últimos años. No son oficiales.</p>
+  <p class="note small">Fechas y horas: Agenda Astronómica 2027 del IGN. Superlunas y distancias: calendario lunar 2027 de Ecoticias según el criterio de F. Espenak.</p>
+</Layout>

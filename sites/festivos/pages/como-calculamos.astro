@@ -1,0 +1,49 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import { FUENTE, YEAR } from '@shared/lib/regiones.js';
+import { SITE } from '@site/site.config.js';
+import { OWNER } from '@shared/owner.js';
+---
+<Layout title="Cómo hacemos los cálculos" description="De dónde salen los datos de Festivos y Puentes, cómo se calculan los puentes y el planificador, y cómo avisarnos de un error.">
+  <article class="prose">
+    <h1>Cómo hacemos los cálculos</h1>
+    <p class="lead">
+      {SITE.name} es una herramienta gratuita para planificar los días libres de {YEAR} con el calendario oficial.
+    </p>
+
+    <h2>De dónde salen los datos</h2>
+    <p>
+      Los festivos nacionales y autonómicos vienen de la {FUENTE.titulo}.
+      Puedes consultar los calendarios oficiales en el <a href={FUENTE.urlOficial} rel="nofollow">Punto de Acceso General de la Administración</a>.
+    </p>
+    <p>
+      No publicamos las fiestas locales de cada municipio: son más de 8.000 y cada comunidad las publica en fechas distintas.
+      En el planificador puedes añadir las tuyas.
+    </p>
+
+    <h2>Cómo se calculan los puentes</h2>
+    <p>
+      Marcamos como libres los sábados, los domingos y los festivos de cada comunidad. Un puente es la unión de dos tramos
+      libres separados por uno o dos días laborables: esos días son los que tendrías que pedir. Los días se cuentan
+      en horario peninsular y sin tener en cuenta jornadas especiales ni turnos.
+    </p>
+
+    <h2>Cómo decide el planificador</h2>
+    <p>
+      Prueba todas las uniones posibles de tramos libres que caben en tus días de vacaciones y elige, una a una, las que dan
+      más días seguidos por cada día pedido, sin que se solapen. No es la única forma de repartir tus vacaciones:
+      es la que más rinde en días seguidos de descanso.
+    </p>
+
+    <h2>Errores y correcciones</h2>
+    <p>
+      Si ves un dato que no coincide con tu boletín oficial, escríbenos a <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a>
+      con el enlace a la fuente y lo corregimos. Última revisión de los datos: {SITE.updated}.
+    </p>
+
+    <h2>Quién está detrás</h2>
+    <p>
+      El sitio lo mantiene {OWNER.titular}. Se financia con publicidad de Google; los anuncios no influyen en los datos ni en los cálculos.
+    </p>
+  </article>
+</Layout>

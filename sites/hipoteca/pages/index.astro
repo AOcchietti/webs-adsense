@@ -1,0 +1,117 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import AdSlot from '@shared/components/AdSlot.astro';
+import { comparar, eur, mesesTxt } from '../lib/hipoteca.js';
+const ej = comparar({ capital: 150000, interes: 3, años: 25, extra: 20000 });
+---
+<Layout title="¿Amortizar hipoteca en plazo o en cuota? Calculadora" description="Calcula cuánto ahorras si amortizas tu hipoteca reduciendo plazo o reduciendo cuota. Con tu capital, interés, años y comisión.">
+  <h1>¿Amortizar en plazo o en cuota?</h1>
+  <p class="lead">Fue una de las preguntas más buscadas en España en 2025. Pon tus números y mira cuánto ahorra cada opción.</p>
+
+  <form class="calc" data-calc onsubmit="return false">
+    <div class="calc-in">
+      <div class="field"><label for="capital">Lo que debes hoy <span class="hint">Capital pendiente, en euros</span></label><input id="capital" inputmode="decimal" value="150000" data-k="capital" /></div>
+      <div class="two">
+        <div class="field"><label for="interes">Interés anual (%)</label><input id="interes" inputmode="decimal" value="3" data-k="interes" /></div>
+        <div class="field"><label for="anos">Años que quedan</label><input id="anos" inputmode="decimal" value="25" data-k="años" /></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="extra">Vas a amortizar</label><input id="extra" inputmode="decimal" value="20000" data-k="extra" /></div>
+        <div class="field"><label for="comision">Comisión (%) <span class="hint">Mira tu escritura</span></label><input id="comision" inputmode="decimal" value="0" data-k="comision" /></div>
+      </div>
+      <div class="now">Tu cuota ahora<b data-o="actual">{eur(ej.cuotaActual, 2)}</b></div>
+    </div>
+    <div class="calc-out" aria-live="polite">
+      <p class="verdict" data-o="verdict">Reducir plazo te ahorra <em>{eur(ej.plazo.ahorro - ej.cuota.ahorro)}</em> más en intereses.</p>
+      <div class="options">
+        <article data-o="boxPlazo" class="win">
+          <h3>Reducir plazo</h3>
+          <span class="big" data-o="ahorroPlazo">{eur(ej.plazo.ahorro)}</span>
+          <p>de ahorro. Terminas <b data-o="mesesMenos">{mesesTxt(ej.plazo.mesesMenos)}</b> antes, con la misma cuota.</p>
+        </article>
+        <article data-o="boxCuota">
+          <h3>Reducir cuota</h3>
+          <span class="big" data-o="ahorroCuota">{eur(ej.cuota.ahorro)}</span>
+          <p>de ahorro. Pagas <b data-o="baja">{eur(ej.cuota.bajaMensual, 2)}</b> menos al mes: <b data-o="nuevaCuota">{eur(ej.cuota.cuota, 2)}</b>.</p>
+        </article>
+      </div>
+      <svg class="chart" viewBox="0 0 600 220" role="img" aria-label="Deuda pendiente con el tiempo en cada opción" data-chart>
+        <line class="ax" x1="40" y1="200" x2="590" y2="200" />
+        <line class="ax" x1="40" y1="10" x2="40" y2="200" />
+        <path data-line="base" fill="none" stroke="#9fb3a9" stroke-width="2" />
+        <path data-line="cuota" fill="none" stroke="#ff6b57" stroke-width="2.5" stroke-dasharray="6 4" />
+        <path data-line="plazo" fill="none" stroke="#0f4c3a" stroke-width="3" />
+        <text x="40" y="216" data-t="x0">hoy</text>
+        <text x="590" y="216" text-anchor="end" data-t="x1"></text>
+      </svg>
+      <ul class="legend">
+        <li><i style="background:#9fb3a9"></i>Sin amortizar</li>
+        <li><i style="background:#ff6b57"></i>Reducir cuota</li>
+        <li><i style="background:#0f4c3a"></i>Reducir plazo</li>
+      </ul>
+    </div>
+  </form>
+
+  <AdSlot posicion="contenido" />
+
+  <h2>Entonces, ¿cuál elegir?</h2>
+  <p>
+    En intereses, reducir plazo casi siempre gana: el capital baja más deprisa y pagas intereses durante menos años. Reducir cuota
+    tiene sentido si necesitas aire cada mes, si tu sueldo es ajustado o si quieres reservar ese margen para emergencias.
+  </p>
+  <p><a href="/plazo-o-cuota/">La explicación completa, con un ejemplo paso a paso</a> · <a href="/calcular-cuota/">Calcular la cuota de una hipoteca</a></p>
+
+  <h2>Antes de amortizar</h2>
+  <ul>
+    <li>Revisa la comisión por amortización anticipada en tu escritura: se resta del ahorro.</li>
+    <li>Guarda un colchón para imprevistos: el dinero que metes en la hipoteca no se puede recuperar.</li>
+    <li>Comprueba si tu banco cobra por la gestión o si el cambio afecta a productos vinculados.</li>
+  </ul>
+  <p class="note small">Simulación orientativa con interés constante. En una hipoteca variable, el ahorro real depende de la evolución del Euríbor.</p>
+
+  <script>
+    import { comparar, eur, mesesTxt } from '../lib/hipoteca.js';
+    const form = document.querySelector('[data-calc]');
+    const num = (k) => Number(String(form.querySelector(`[data-k="${k}"]`).value).replace(/\./g, '').replace(',', '.')) || 0;
+    const o = (k) => form.querySelector(`[data-o="${k}"]`);
+    function path(saldos, max, months) {
+      const X = (i) => 40 + (i / months) * 550;
+      const Y = (v) => 200 - (v / max) * 190;
+      return saldos.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join('');
+    }
+    function run() {
+      const p = { capital: num('capital'), interes: num('interes'), años: num('años'), extra: num('extra'), comision: num('comision') };
+      if (!(p.capital > 0 && p.años > 0)) return;
+      const r = comparar(p);
+      o('actual').textContent = eur(r.cuotaActual, 2);
+      o('ahorroPlazo').textContent = eur(r.plazo.ahorro);
+      o('ahorroCuota').textContent = eur(r.cuota.ahorro);
+      o('mesesMenos').textContent = mesesTxt(r.plazo.mesesMenos);
+      o('baja').textContent = eur(r.cuota.bajaMensual, 2);
+      o('nuevaCuota').textContent = eur(r.cuota.cuota, 2);
+      const diff = r.plazo.ahorro - r.cuota.ahorro;
+      const v = o('verdict');
+      v.replaceChildren();
+      const em = document.createElement('em');
+      if (p.extra <= 0) {
+        v.textContent = 'Escribe cuánto quieres amortizar.';
+      } else if (diff >= 0) {
+        em.textContent = eur(diff);
+        v.append('Reducir plazo te ahorra ', em, ' más en intereses.');
+      } else {
+        em.textContent = eur(-diff);
+        v.append('Reducir cuota te ahorra ', em, ' más en intereses.');
+      }
+      o('boxPlazo').classList.toggle('win', diff >= 0);
+      o('boxCuota').classList.toggle('win', diff < 0);
+      const months = r.base.saldos.length - 1;
+      const svg = form.querySelector('[data-chart]');
+      svg.querySelector('[data-line="base"]').setAttribute('d', path(r.base.saldos, p.capital, months));
+      svg.querySelector('[data-line="cuota"]').setAttribute('d', path(r.cuota.saldos, p.capital, months));
+      svg.querySelector('[data-line="plazo"]').setAttribute('d', path(r.plazo.saldos, p.capital, months));
+      svg.querySelector('[data-t="x1"]').textContent = `dentro de ${mesesTxt(months)}`;
+    }
+    form.addEventListener('input', run);
+    run();
+  </script>
+</Layout>

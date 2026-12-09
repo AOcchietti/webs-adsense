@@ -1,0 +1,27 @@
+---
+import '@fontsource/dela-gothic-one';
+import '@fontsource-variable/sofia-sans-condensed';
+import '@shared/styles/base.css';
+import '../styles/theme.css';
+import Seo from '@shared/components/Seo.astro';
+import NetworkFooter from '@shared/components/NetworkFooter.astro';
+import { SITE } from '../site.config.js';
+interface Props { title: string; description: string; jsonLd?: object | object[]; noindex?: boolean; }
+const { title, description, jsonLd, noindex } = Astro.props;
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="es">
+  <head><Seo siteName={SITE.name} title={title} description={description} themeColor={SITE.themeColor} jsonLd={jsonLd} noindex={noindex} /></head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <header class="top">
+      <div class="wrap top-row">
+        <a class="brand" href="/">Cuándo toca</a>
+        <nav aria-label="Principal"><ul class="nav">{SITE.nav.map((i) => <li><a href={i.href} aria-current={path.startsWith(i.href) ? 'page' : undefined}>{i.label}</a></li>)}</ul></nav>
+      </div>
+    </header>
+    <main id="contenido"><slot /></main>
+    <footer class="foot"><div class="wrap"><NetworkFooter note="Cuándo toca reúne herramientas gratuitas sobre fechas y calendarios de España, con datos de fuentes oficiales enlazadas en cada web." /></div></footer>
+  </body>
+</html>

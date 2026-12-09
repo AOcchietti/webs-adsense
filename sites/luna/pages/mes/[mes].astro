@@ -1,0 +1,36 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import Moon from '../../components/Moon.astro';
+import AdSlot from '@shared/components/AdSlot.astro';
+import { FASES_2027, NOMBRES, SUPERLUNAS, ETIQUETA, LLUVIAS } from '../../lib/luna.js';
+import { TAPIZ, MESES, fechaLarga } from '../../lib/datos.js';
+
+export function getStaticPaths() {
+  return TAPIZ.map((mes) => ({ params: { mes: mes.nombre }, props: { mes } }));
+}
+const { mes } = Astro.props;
+const fases = FASES_2027.filter((f) => Number(f.fecha.slice(5, 7)) === mes.m);
+const llena = fases.find((f) => f.tipo === 'llena');
+const pFull = { nueva: 0, creciente: 0.25, llena: 0.5, menguante: 0.75 };
+const lluvias = LLUVIAS.filter((l) => l.max.includes(mes.nombre));
+const path = Astro.url.pathname;
+---
+<Layout title={`Calendario lunar de ${mes.nombre} de 2027: fases y luna llena`} description={`Fases de la Luna en ${mes.nombre} de 2027 con hora oficial de España${llena ? `: luna llena el ${fechaLarga(llena.fecha)} a las ${llena.hora}` : ''}.`}>
+  <h1>La Luna en {mes.nombre} de 2027</h1>
+  {llena && <p class="lead">{NOMBRES[mes.m]}: luna llena el {fechaLarga(llena.fecha)} a las {llena.hora}{SUPERLUNAS[llena.fecha] ? `, superluna a ${SUPERLUNAS[llena.fecha]}` : ''}.</p>}
+  <ul class="months-nav">{MESES.map((m) => <li><a href={`/mes/${m}/`} aria-current={path === `/mes/${m}/` ? 'page' : undefined}>{m}</a></li>)}</ul>
+  <h2>Fases</h2>
+  <ul class="phases">
+    {fases.map((f) => <li><Moon p={pFull[f.tipo]} size={34} ring={Boolean(SUPERLUNAS[f.fecha])} /><div><b>{ETIQUETA[f.tipo]}</b><span>{fechaLarga(f.fecha)}, a las {f.hora}</span></div></li>)}
+  </ul>
+  <h2>Día a día</h2>
+  <div class="quilt"><table><tbody><tr>{mes.dias.map((d) => <td title={`${d.d} de ${mes.nombre}`}><Moon p={d.evento ? pFull[d.evento.tipo] : d.p} /></td>)}</tr><tr>{mes.dias.map((d) => <td style="color:rgba(255,255,255,.7);font-size:.7rem">{d.d}</td>)}</tr></tbody></table></div>
+  {lluvias.length > 0 && (
+    <>
+      <h2>Lluvias de estrellas</h2>
+      <ul>{lluvias.map((l) => <li><strong>{l.nombre}:</strong> máximo el {l.max}. {l.luna}.</li>)}</ul>
+    </>
+  )}
+  <AdSlot posicion="contenido" />
+  <p class="note small">Horas oficiales peninsulares, válidas también en Baleares, Ceuta y Melilla. En Canarias, una hora menos. Fuente: Agenda Astronómica 2027 del IGN.</p>
+</Layout>

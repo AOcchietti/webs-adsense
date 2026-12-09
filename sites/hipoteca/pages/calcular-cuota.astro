@@ -1,0 +1,50 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import AdSlot from '@shared/components/AdSlot.astro';
+import { cuota, eur } from '../lib/hipoteca.js';
+const tabla = [100000, 150000, 200000, 250000].map((c) => ({ c, f: [2, 3, 4].map((i) => cuota(c, i, 360)) }));
+---
+<Layout title="Calcular la cuota de una hipoteca" description="Calcula la cuota mensual de tu hipoteca según capital, interés y años, y cuánto pagarás en intereses en total.">
+  <h1>Calcular la cuota de una hipoteca</h1>
+  <p class="lead">Capital, interés y años. La cuota sale con el sistema francés, el habitual en España.</p>
+  <form class="calc" data-cuota onsubmit="return false">
+    <div class="calc-in">
+      <div class="field"><label for="c">Capital</label><input id="c" inputmode="decimal" value="200000" data-k="c" /></div>
+      <div class="two">
+        <div class="field"><label for="i">Interés anual (%)</label><input id="i" inputmode="decimal" value="3" data-k="i" /></div>
+        <div class="field"><label for="a">Años</label><input id="a" inputmode="decimal" value="30" data-k="a" /></div>
+      </div>
+    </div>
+    <div class="calc-out" aria-live="polite">
+      <p class="verdict">Cuota mensual: <em data-o="cuota"></em></p>
+      <div class="options">
+        <article><h3>Pagarás en total</h3><span class="big" data-o="total"></span></article>
+        <article><h3>De ellos, intereses</h3><span class="big" data-o="int"></span></article>
+      </div>
+    </div>
+  </form>
+  <AdSlot posicion="contenido" />
+  <h2>Cuotas a 30 años de referencia</h2>
+  <div class="table-scroll">
+    <table class="data">
+      <thead><tr><th>Capital</th><th class="num">2 %</th><th class="num">3 %</th><th class="num">4 %</th></tr></thead>
+      <tbody>{tabla.map((t) => <tr><td>{eur(t.c)}</td>{t.f.map((v) => <td class="num">{eur(v, 2)}</td>)}</tr>)}</tbody>
+    </table>
+  </div>
+  <p>¿Vas a hacer una amortización anticipada? <a href="/">Compara reducir plazo o reducir cuota</a>.</p>
+  <script>
+    import { cuota, eur } from '../lib/hipoteca.js';
+    const f = document.querySelector('[data-cuota]');
+    const n = (k) => Number(String(f.querySelector(`[data-k="${k}"]`).value).replace(/\./g, '').replace(',', '.')) || 0;
+    function run() {
+      const c = n('c'), i = n('i'), a = n('a');
+      if (!(c > 0 && a > 0)) return;
+      const q = cuota(c, i, Math.round(a * 12));
+      f.querySelector('[data-o="cuota"]').textContent = eur(q, 2);
+      f.querySelector('[data-o="total"]').textContent = eur(q * Math.round(a * 12));
+      f.querySelector('[data-o="int"]').textContent = eur(q * Math.round(a * 12) - c);
+    }
+    f.addEventListener('input', run);
+    run();
+  </script>
+</Layout>

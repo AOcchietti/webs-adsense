@@ -1,0 +1,17 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import { OWNER } from '@shared/owner.js';
+---
+<Layout title="Fuentes y método" description="Fuentes oficiales de las recomendaciones del kit de emergencia de 72 horas.">
+  <article class="prose">
+    <h1>Fuentes y método</h1>
+    <ul>
+      <li>Modelo de plan familiar de emergencias de Protección Civil (Ministerio del Interior): contenido básico del kit para 72 horas.</li>
+      <li>Protección Civil de la Generalitat de Catalunya: 1,5 litros de agua por persona y día como mínimo, y el doble si también se cocina.</li>
+      <li>Estrategia de la Unión Europea para la preparación (marzo de 2025): recomendación de autonomía durante 72 horas.</li>
+    </ul>
+    <p>La calculadora multiplica personas (bebés incluidos) por días y por litros diarios, y redondea a botellas de 1,5 litros. El agua de las mascotas no está incluida: consúltala con tu veterinario.</p>
+    <p class="tpl">Información general de preparación. En una emergencia, sigue siempre las indicaciones del 112 y de las autoridades.</p>
+    <p>¿Un error? Escríbenos a <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a>.</p>
+  </article>
+</Layout>

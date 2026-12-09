@@ -1,0 +1,23 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import AdSlot from '@shared/components/AdSlot.astro';
+import { EVENTOS } from '../lib/eventos.js';
+import { linkTo } from '@shared/network.js';
+const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const por = MES.map((m, i) => ({ m, ev: EVENTOS.filter((e) => e.fecha.startsWith(`2027-${String(i + 1).padStart(2, '0')}`)) })).filter((x) => x.ev.length);
+---
+<Layout title="Fechas clave de 2027 en España, mes a mes" description="Calendario de fechas clave de 2027: Reyes, Carnaval, Semana Santa, cambios de hora, eclipse del 2 de agosto, Perseidas, puentes y Lotería de Navidad.">
+  <div class="wrap content">
+    <h1>Fechas clave de 2027</h1>
+    <p class="lead">Lo que conviene tener en el calendario, con el enlace a la herramienta que lo explica.</p>
+    <div class="months">
+      {por.map((x) => (
+        <section>
+          <h3>{x.m}</h3>
+          <ul>{x.ev.map((e) => <li><strong>{Number(e.fecha.slice(8))} de {x.m}:</strong> {e.web ? <a href={linkTo(e.web, e.ruta)}>{e.que}</a> : e.que}. {e.nota}</li>)}</ul>
+        </section>
+      ))}
+    </div>
+    <AdSlot posicion="contenido" />
+  </div>
+</Layout>

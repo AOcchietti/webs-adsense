@@ -1,0 +1,76 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import YearStrip from '../components/YearStrip.astro';
+import BridgeList from '../components/BridgeList.astro';
+import AdSlot from '@shared/components/AdSlot.astro';
+import { buildYear, yearStats } from '@shared/lib/calendar.js';
+import { puentesClasicos } from '@shared/lib/puentes.js';
+import { COMUNES, REGIONES, YEAR, holidayMap } from '@shared/lib/regiones.js';
+import { formatDayMonth } from '@shared/lib/dates.js';
+import { SITE } from '@site/site.config.js';
+
+const comunes = new Map(COMUNES.map((h) => [h.date, h.name]));
+const days = buildYear(YEAR, comunes);
+const stats = yearStats(days);
+const puentes = puentesClasicos(days, 2);
+const sabados = stats.holidaysOnWeekend.map((d) => formatDayMonth(d.iso));
+
+const porRegion = REGIONES.map((r) => {
+  const p = puentesClasicos(buildYear(YEAR, holidayMap(r)), 1);
+  return { r, n: p.length };
+});
+
+const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: Astro.site?.href, inLanguage: 'es-ES' };
+---
+<Layout
+  title="Festivos y puentes 2027 en España, por comunidad autónoma"
+  description="Los 9 festivos comunes de 2027, los de tu comunidad y los puentes que salen pidiendo un solo día. Con planificador de vacaciones gratuito."
+  jsonLd={jsonLd}
+>
+  <section class="hero" slot="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <p class="hero-year" aria-hidden="true">{YEAR}</p>
+        <div class="hero-copy">
+          <h1>Festivos y puentes de {YEAR}</h1>
+          <p>Cada barra es un día del año. Las amarillas son los {COMUNES.length} festivos que comparte toda España. Elige tu comunidad para sumar los tuyos.</p>
+        </div>
+      </div>
+      <YearStrip days={days} dark grow caption={`Año ${YEAR} con los ${COMUNES.length} festivos comunes marcados`} />
+    </div>
+  </section>
+
+  <h2 style="margin-top:0">Elige tu comunidad</h2>
+  <ul class="regions-pick">
+    {porRegion.map(({ r, n }) => (
+      <li><a href={`/festivos-${YEAR}/${r.slug}/`}>{r.nombre}<span>{n} {n === 1 ? 'puente' : 'puentes'}</span></a></li>
+    ))}
+  </ul>
+  <p class="small muted" style="margin-top:0.6rem">Puentes que salen pidiendo un solo día en cada comunidad.</p>
+
+  <div class="facts">
+    <div><strong>{COMUNES.length}</strong><span>festivos comunes a toda España</span></div>
+    <div><strong>12</strong><span>festivos por comunidad, más 2 locales</span></div>
+    <div><strong>{stats.holidaysOnWeekend.length}</strong><span>caen en sábado: {sabados.join(' y ')}</span></div>
+    <div><strong>{puentes.filter((p) => p.cost === 1).length}</strong><span>puentes en toda España pidiendo un solo día</span></div>
+  </div>
+
+  <AdSlot posicion="contenido" />
+
+  <h2>Puentes que tiene toda España</h2>
+  <p>Solo con los festivos comunes. En tu comunidad habrá más: consulta su página.</p>
+  <BridgeList windows={puentes} />
+
+  <h2>¿Cuántos días de vacaciones tienes?</h2>
+  <p>
+    El <a href="/planificador-vacaciones/">planificador de vacaciones</a> reparte tus días entre los puentes que más rinden en
+    tu comunidad, y puedes añadir las dos fiestas locales de tu municipio.
+  </p>
+
+  <h2>Guías</h2>
+  <ul>
+    <li><a href="/guias/calendario-laboral-2027/">Qué incluye el calendario laboral de 2027 (y qué no)</a></li>
+    <li><a href="/guias/semana-santa-2027/">Semana Santa 2027: qué días son festivos en cada comunidad</a></li>
+    <li><a href="/guias/15-de-agosto-2027/">El 15 de agosto de 2027 cae en domingo: quién lo pasa al lunes</a></li>
+  </ul>
+</Layout>

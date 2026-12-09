@@ -1,0 +1,13 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import { SITE } from '@site/site.config.js';
+import { OWNER } from '@shared/owner.js';
+---
+<Layout title="Contacto" description={`Cómo contactar con ${SITE.name}.`}>
+  <article class="prose">
+    <h1>Contacto</h1>
+    <p>Para avisar de un error, proponer una mejora o cualquier consulta, escribe a <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a>.</p>
+    <p>Si es una corrección, incluye el enlace a la fuente oficial donde aparece el dato correcto. Respondemos en unos días laborables.</p>
+    <p>No damos asesoramiento personalizado. Para tu caso concreto, consulta a un profesional.</p>
+  </article>
+</Layout>

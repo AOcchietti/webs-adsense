@@ -1,0 +1,79 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import Moon from '../components/Moon.astro';
+import AdSlot from '@shared/components/AdSlot.astro';
+import { FASES_2027, NOMBRES, SUPERLUNAS, ETIQUETA } from '../lib/luna.js';
+import { TAPIZ, MESES, fechaLarga } from '../lib/datos.js';
+import { litPath } from '../lib/luna.js';
+import { linkTo } from '@shared/network.js';
+const llenas = FASES_2027.filter((f) => f.tipo === 'llena');
+const pFull = { nueva: 0, creciente: 0.25, llena: 0.5, menguante: 0.75 };
+---
+<Layout title="Calendario lunar 2027: fases de la Luna con hora de España" description="Las 49 fases de la Luna de 2027 con hora oficial española, las 12 lunas llenas y sus nombres, las dos superlunas y las mejores noches para ver estrellas fugaces.">
+  <section class="hero">
+    <svg class="big-moon" viewBox="-11 -11 22 22" role="img" aria-labelledby="hoy-luna" data-big>
+      <title id="hoy-luna">Fase de la Luna hoy</title>
+      <circle r="10" fill="#4b4660" stroke="#f4f2ea" stroke-opacity="0.35" stroke-width="0.4" />
+      <path d={litPath(0.5, 10)} fill="#f4f2ea" data-lit />
+    </svg>
+    <div>
+      <h1>La Luna en 2027</h1>
+      <p class="lead">Doce lunas llenas, dos superlunas en invierno y una luna nueva el 2 de agosto que tapará el Sol en el sur de España.</p>
+      <p class="today"><span>Hoy: <b data-hoy>—</b></span><span>Próxima luna llena: <b data-next>—</b></span></p>
+    </div>
+  </section>
+
+  <div class="quilt">
+    <table>
+      <caption class="sr-only">Fase de la Luna cada día de 2027</caption>
+      <tbody>
+        {TAPIZ.map((mes) => (
+          <tr>
+            <th scope="row"><a href={`/mes/${mes.nombre}/`}>{mes.nombre.slice(0, 3)}</a></th>
+            {mes.dias.map((d) => <td title={d.evento ? `${d.d} de ${mes.nombre}: ${ETIQUETA[d.evento.tipo]} a las ${d.evento.hora}` : `${d.d} de ${mes.nombre}`}><Moon p={d.evento ? pFull[d.evento.tipo] : d.p} ring={Boolean(d.evento && SUPERLUNAS[d.iso])} /></td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <div class="quilt-legend"><span><Moon p={0.5} ring size={14} />Superluna</span><span>Cada fila es un mes; cada luna, un día. Pasa el ratón para ver la hora exacta de cada fase.</span></div>
+  </div>
+
+  <h2>Lunas llenas de 2027</h2>
+  <ul class="phases">
+    {llenas.map((f) => {
+      const m = Number(f.fecha.slice(5, 7));
+      return (
+        <li>
+          <Moon p={0.5} size={34} ring={Boolean(SUPERLUNAS[f.fecha])} />
+          <div><b>{fechaLarga(f.fecha)}, {f.hora}</b><span>{NOMBRES[m]}{SUPERLUNAS[f.fecha] ? ' · superluna' : ''}</span></div>
+        </li>
+      );
+    })}
+  </ul>
+
+  <AdSlot posicion="contenido" />
+
+  <h2>Lo más destacado del año</h2>
+  <ul>
+    <li><strong>Superlunas:</strong> 22 de enero (la más cercana del año, a 357.644 km) y 21 de febrero.</li>
+    <li><strong>Eclipse de Luna penumbral</strong> la noche del 20 al 21 de febrero, visible desde toda España (máximo a las 00:13). Los de julio y agosto no se ven.</li>
+    <li><strong>Eclipse total de Sol</strong> el 2 de agosto, con la luna nueva de las 12:05. <a href={linkTo('eclipse')}>Horario en tu ciudad</a>.</li>
+    <li><strong>Agosto tiene dos lunas nuevas</strong> (2 y 31), pero ninguna llena doble en 2027.</li>
+  </ul>
+  <p><a href="/lluvias-de-estrellas-2027/">Las lluvias de estrellas de 2027 y cuáles tendrán buena Luna</a></p>
+  <ul class="months-nav">{MESES.map((m) => <li><a href={`/mes/${m}/`}>{m}</a></li>)}</ul>
+
+  <script>
+    import { fase, iluminacion, litPath, FASES_2027 } from '../lib/luna.js';
+    const now = Date.now();
+    const p = fase(now);
+    document.querySelector('[data-lit]').setAttribute('d', litPath(p, 10));
+    const nombre = p < 0.03 || p > 0.97 ? 'luna nueva' : p < 0.22 ? 'creciente' : p < 0.28 ? 'cuarto creciente' : p < 0.47 ? 'gibosa creciente' : p < 0.53 ? 'luna llena' : p < 0.72 ? 'gibosa menguante' : p < 0.78 ? 'cuarto menguante' : 'menguante';
+    document.querySelector('[data-hoy]').textContent = `${nombre}, ${Math.round(iluminacion(p) * 100)} % iluminada`;
+    const next = FASES_2027.find((f) => f.tipo === 'llena' && f.ms > now);
+    if (next) {
+      const d = new Date(next.ms).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', timeZone: 'Europe/Madrid' });
+      document.querySelector('[data-next]').textContent = `${d}, ${next.hora}`;
+    }
+  </script>
+</Layout>

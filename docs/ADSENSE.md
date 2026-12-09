@@ -1,61 +1,38 @@
-# Cómo añadir Google AdSense
+# AdSense para la red
 
-El código ya está preparado: en cuanto definas tu ID de editor, el sitio carga el script de AdSense, genera `ads.txt`
-y activa los huecos de anuncio. Lo que falta son pasos en tu cuenta de Google que solo puedes hacer tú.
+## Cómo encaja con subdominios
 
-## Antes de solicitar (lista de comprobación)
+AdSense solo deja añadir el **dominio principal**. Desde 2023 los subdominios no se gestionan aparte: cuando
+el dominio está aprobado, los subdominios muestran anuncios con el mismo código. Por eso la portada
+(«Cuándo toca», en el dominio raíz) tiene contenido propio y enlaza a las otras nueve: es lo que revisará Google.
 
-- [ ] Dominio propio con HTTPS (no `*.pages.dev`, `*.github.io` ni `*.vercel.app`).
-- [ ] Tabla de festivos autonómicos cotejada con el anexo del BOE.
-- [ ] Aviso legal, privacidad y cookies con tus datos reales (variables `PUBLIC_TITULAR`, `PUBLIC_NIF`,
-      `PUBLIC_DOMICILIO`, `PUBLIC_CONTACT_EMAIL`).
-- [ ] Al menos 5–8 guías además de las páginas de comunidad (ver plan, semana 1–2).
-- [ ] Sitio dado de alta en Google Search Console con el sitemap enviado.
-- [ ] `npm run check:launch` sin errores.
+## Antes de solicitar
 
-## Paso a paso
+- [ ] Las 10 webs publicadas con HTTPS en tu dominio.
+- [ ] Variables del titular rellenas (aviso legal, privacidad, cookies) y `npm run check:launch` sin errores.
+- [ ] Dominio verificado en Search Console y sitemaps enviados.
+- [ ] Una o dos semanas con las webs en línea (Google tiene que poder rastrearlas).
 
-1. **Alta.** Entra en https://adsense.google.com con tu cuenta de Google, añade tu dominio y rellena país (España),
-   zona horaria y datos de pago. Debes ser mayor de edad.
-2. **Conectar el sitio.** AdSense te da un código con tu ID `ca-pub-XXXXXXXXXXXXXXXX`. No hace falta pegarlo: añade la
-   variable `PUBLIC_ADSENSE_CLIENT` en Cloudflare Pages (Settings → Environment variables) y vuelve a desplegar.
-   El sitio inserta el script y la metaetiqueta `google-adsense-account`, y genera `/ads.txt` automáticamente.
-3. **Mensaje de consentimiento (obligatorio en Europa).** En AdSense → Privacidad y mensajes → Reglamentos europeos,
-   crea y publica el mensaje con la CMP de Google. Desde enero de 2024 es obligatorio usar una CMP certificada para
-   mostrar anuncios personalizados en el EEE y Reino Unido. La de Google es gratuita y se muestra sola con el script de AdSense.
-   La página `/cookies/` ya incluye el botón para que el usuario cambie su elección.
-4. **Solicitar revisión.** En la pestaña Sitios, pulsa «Solicitar revisión». Tarda de unos días a 2–4 semanas.
-5. **Cuando te aprueben, elige formato:**
-   - **Anuncios automáticos** (recomendado al principio): actívalos en AdSense y no toques nada más.
-   - **Bloques manuales**: crea dos bloques «display» y pon sus IDs en `PUBLIC_ADSENSE_SLOT_CONTENIDO` y
-     `PUBLIC_ADSENSE_SLOT_FINAL`. Aparecen tras la lista de festivos y al final de cada página.
-6. **Verificación de identidad y dirección.** AdSense te pedirá verificar tu identidad y, al alcanzar cierto saldo,
-   te enviará por correo postal un PIN a tu domicilio. Sin ese PIN no hay pagos.
-7. **Cobro.** AdSense paga por transferencia cuando superas el umbral de pago de tu moneda.
+## Pasos
 
-## Variables de entorno (Cloudflare Pages)
+1. **Alta:** https://adsense.google.com/start/ → añade `cuandotoca.com`, país España y datos de pago.
+2. **Conectar:** copia tu ID `ca-pub-…` en la variable `PUBLIC_ADSENSE_CLIENT` de GitHub y relanza
+   «Publicar webs». Todas las webs incluyen entonces el script, la metaetiqueta de verificación y `/ads.txt`.
+3. **Consentimiento (obligatorio en Europa):** AdSense → Privacidad y mensajes → Reglamentos europeos →
+   crea y publica el mensaje con la plataforma de consentimiento de Google. La página `/cookies/` de cada web ya
+   trae el botón para cambiar la elección.
+4. **Solicitar revisión** en Sitios. Suele tardar de unos días a 2–4 semanas.
+5. **Formato:** empieza con **anuncios automáticos**. Si luego quieres bloques fijos, crea dos por web y pon sus
+   IDs en `adSlots` del `site.config.js` de cada una (aparecen tras la herramienta y al final).
+6. **Verificación de identidad y PIN postal**, y cobro por transferencia al superar el umbral.
 
-| Variable | Ejemplo | Obligatoria |
-|----------|---------|-------------|
-| `SITE_URL` | `https://festivosypuentes.es` | Sí |
-| `NODE_VERSION` | `22` | Sí |
-| `PUBLIC_TITULAR` | Nombre y apellidos | Sí |
-| `PUBLIC_NIF` | 12345678Z | Sí |
-| `PUBLIC_DOMICILIO` | Calle, ciudad | Sí |
-| `PUBLIC_CONTACT_EMAIL` | hola@tudominio.es | Sí |
-| `PUBLIC_ADSENSE_CLIENT` | `ca-pub-0000000000000000` | Para anuncios |
-| `PUBLIC_ADSENSE_SLOT_CONTENIDO` | `1234567890` | Solo bloques manuales |
-| `PUBLIC_ADSENSE_SLOT_FINAL` | `1234567890` | Solo bloques manuales |
-| `PUBLIC_CF_ANALYTICS_TOKEN` | token de Web Analytics | Opcional |
+## Nunca
 
-## Lo que nunca debes hacer
-
-- Hacer clic en tus anuncios, pedir clics o usar textos como «apóyanos haciendo clic».
-- Poner anuncios pegados a botones o al formulario del planificador (provocan clics accidentales).
-- Comprar tráfico de baja calidad o de bots.
-- Publicar páginas casi vacías con anuncios.
+- Hacer clic en tus anuncios ni pedir clics (motivo n.º 1 de cierre por tráfico no válido).
+- Poner anuncios pegados a botones de las calculadoras.
+- Comprar tráfico o usar bots.
 
 ## Si te rechazan
 
-El motivo más común es «contenido de poco valor». Añade guías con información propia, revisa que no queden páginas
-`[PENDIENTE]` y vuelve a solicitar tras dos o tres semanas de mejoras; reenviar en el acto no sirve.
+Lo habitual es «contenido de poco valor». Añade guías propias en la portada y en las webs con menos páginas
+(lotería, ITV, kit, hipoteca, plazos), espera dos o tres semanas y vuelve a solicitar.

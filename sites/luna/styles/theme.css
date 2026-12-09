@@ -1,0 +1,78 @@
+/* Luna 2027 — un año de lunas cosido como un tapiz. Gris lila, plata y una serif de almanaque. */
+:root {
+  --night: #2b2738;
+  --lilac: #ecebf3;
+  --surface: #f8f7fb;
+  --ink: #221f2c;
+  --muted: #5e5870;
+  --rule: #d6d3e2;
+  --silver: #f4f2ea;
+  --shade: #4b4660;
+  --accent-c: #7b67c2;
+  --gold: #d9a73c;
+
+  --bg: var(--lilac);
+  --accent: var(--accent-c);
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Source Sans 3 Variable', system-ui, sans-serif;
+  --measure: 64ch;
+}
+body { font-size: 1.08rem; }
+.wrap { max-width: 74rem; margin: 0 auto; padding: 0 clamp(1rem, 3vw, 2rem); }
+main.wrap { padding-top: 2rem; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.02; margin: 0 0 0.4em; text-wrap: balance; letter-spacing: -0.005em; }
+h1 { font-size: clamp(3rem, 7vw, 5.6rem); }
+h2 { font-size: clamp(2rem, 3.6vw, 2.9rem); margin-top: 1.6em; }
+h3 { font-size: 1.5rem; margin-top: 1.4em; }
+p, ul { margin: 0 0 1em; }
+a { color: #5a46a8; text-underline-offset: 0.18em; }
+.lead { font-size: 1.2rem; color: var(--muted); }
+.muted { color: var(--muted); }
+.small { font-size: 0.9rem; }
+
+.top { background: var(--night); color: #fff; }
+.top a { color: #fff; }
+.top-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 2rem; padding-top: 0.8rem; padding-bottom: 0.8rem; }
+.brand { font-family: var(--font-display); font-size: 1.8rem; text-decoration: none; }
+.nav { display: flex; flex-wrap: wrap; gap: 0.2rem 1.4rem; list-style: none; margin: 0; padding: 0; }
+.nav a { text-decoration: none; border-bottom: 2px solid transparent; padding: 0.3rem 0; }
+.nav a:hover, .nav a[aria-current='page'] { border-bottom-color: var(--silver); }
+
+.moon .moon-dark { fill: var(--shade); }
+.moon .moon-lit { fill: var(--silver); }
+.moon .moon-ring { fill: none; stroke: var(--gold); stroke-width: 1.4; }
+
+/* ---------- Hero ---------- */
+.hero { display: grid; grid-template-columns: auto 1fr; gap: 1rem 3rem; align-items: center; margin-bottom: 1.5rem; }
+@media (max-width: 48rem) { .hero { grid-template-columns: 1fr; } }
+.big-moon { width: clamp(9rem, 22vw, 15rem); height: auto; filter: drop-shadow(0 0 40px rgba(123, 103, 194, 0.35)); }
+.today { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; color: var(--muted); }
+.today b { color: var(--ink); }
+
+/* ---------- Tapiz del año ---------- */
+.quilt { background: var(--night); border-radius: 20px; padding: clamp(0.8rem, 2.5vw, 1.6rem); overflow-x: auto; margin: 1rem 0 2rem; }
+.quilt table { border-collapse: collapse; min-width: 44rem; width: 100%; }
+.quilt th { color: rgba(255, 255, 255, 0.7); font-weight: 500; font-size: 0.82rem; text-align: left; padding: 0 0.6rem 0 0; white-space: nowrap; }
+.quilt th a { color: inherit; text-decoration: none; }
+.quilt th a:hover { color: #fff; }
+.quilt td { padding: 2px; text-align: center; }
+.quilt td .moon { display: block; margin: 0 auto; width: 100%; max-width: 20px; height: auto; }
+.quilt-legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; color: rgba(255, 255, 255, 0.75); font-size: 0.85rem; margin-top: 0.8rem; }
+.quilt-legend span { display: inline-flex; gap: 0.4rem; align-items: center; }
+
+/* ---------- Listas ---------- */
+.phases { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 0.8rem; list-style: none; padding: 0; margin: 1rem 0 1.5rem; }
+.phases li { display: grid; grid-template-columns: auto 1fr; gap: 0.8rem; align-items: center; background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 0.7rem 0.9rem; max-width: none; }
+.phases b { display: block; }
+.phases span { color: var(--muted); font-size: 0.92rem; }
+.table-scroll { overflow-x: auto; }
+table.data { border-collapse: collapse; width: 100%; font-size: 0.98rem; }
+table.data th, table.data td { text-align: left; padding: 0.6rem 0.9rem 0.6rem 0; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+table.data th { color: var(--muted); font-size: 0.85rem; }
+.star { color: #8a6514; font-weight: 600; }
+.months-nav { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 1rem 0; }
+.months-nav a { display: inline-block; padding: 0.3rem 0.7rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--rule); text-decoration: none; color: var(--ink); text-transform: capitalize; }
+.months-nav a[aria-current='page'] { background: var(--night); color: #fff; }
+.note { border-left: 4px solid var(--accent-c); padding: 0.2rem 0 0.2rem 1rem; color: var(--muted); max-width: var(--measure); margin: 1.5rem 0; }
+.prose { max-width: 48rem; }
+.foot { margin-top: 5rem; border-top: 1px solid var(--rule); background: var(--surface); padding: 2.5rem 0 3rem; }

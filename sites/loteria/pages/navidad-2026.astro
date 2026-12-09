@@ -1,0 +1,34 @@
+---
+import Layout from '@site/layouts/Layout.astro';
+import AdSlot from '@shared/components/AdSlot.astro';
+import { neto, NAVIDAD_2026, eur } from '../lib/premios.js';
+---
+<Layout title="Premios de la Lotería de Navidad 2026 y cuánto se queda Hacienda" description="Todos los premios del Sorteo de Navidad del 22 de diciembre de 2026 por décimo, con la parte de Hacienda y lo que cobras en neto.">
+  <h1>Lotería de Navidad 2026</h1>
+  <p class="lead">Sorteo extraordinario del martes 22 de diciembre de 2026. Décimo a 20 €, 205 series emitidas y el 70 % de la emisión destinado a premios.</p>
+  <div class="table-scroll">
+    <table class="data">
+      <thead><tr><th>Premio</th><th class="num">Premios por serie</th><th class="num">Por décimo</th><th class="num">Hacienda</th><th class="num">Neto</th><th class="num">Por euro jugado</th></tr></thead>
+      <tbody>
+        {NAVIDAD_2026.map((p) => {
+          const x = neto(p.decimo);
+          return (
+            <tr class={x.hacienda ? 'taxed' : ''}>
+              <td>{p.nombre}</td>
+              <td class="num">{p.n ?? '—'}</td>
+              <td class="num">{eur(x.bruto)}</td>
+              <td class="num">{eur(x.hacienda)}</td>
+              <td class="num">{eur(x.neto)}</td>
+              <td class="num">{eur(p.decimo / 20)}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">Las centenas (99 por cada uno de los cinco primeros premios y 198 de los cuartos) y las dos últimas cifras de los tres primeros premios pagan 100 € por décimo.</p>
+  <AdSlot posicion="contenido" />
+  <h2>Plazo para cobrar</h2>
+  <p>Hasta el 22 de marzo de 2027: el derecho a cobrar caduca a los tres meses del día siguiente al sorteo.</p>
+  <p class="note small">Fuente: dossier de prensa del Sorteo de Navidad 2026 de Loterías y Apuestas del Estado. Comprueba siempre tu número en la web oficial.</p>
+</Layout>
