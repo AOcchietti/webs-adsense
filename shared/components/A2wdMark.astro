@@ -1,0 +1,20 @@
+---
+// Firma de A2WD Studio: una línea en el pie y una marca de agua fija en escritorio.
+// Ambas llevan a a2wdstudio.com con parámetros UTM para ver en la analítica de la agencia
+// cuántas visitas llegan desde cada web.
+const host = Astro.site?.hostname ?? 'cuandotoca';
+const link = (medio: string) =>
+  `https://a2wdstudio.com/?utm_source=${encodeURIComponent(host)}&utm_medium=${medio}&utm_campaign=red_cuandotoca`;
+const loop =
+  'M50,50 C50,38 41,28 30,28 C19,28 12,37 12,49 C12,61 19,70 30,70 C41,70 50,61 50,50 C50,38 59,28 70,28 C81,28 88,37 88,49 C88,61 81,70 70,70 C59,70 50,61 50,50 Z';
+---
+<p class="a2wd-credit">
+  <a href={link('pie')}>
+    <svg viewBox="0 0 100 100" aria-hidden="true"><path d={loop} /></svg>
+    <span>Diseño y desarrollo: <b class="a2wd-word">A²WD Studio</b></span>
+  </a>
+</p>
+<a class="a2wd-mark" href={link('marca_de_agua')} aria-label="Hecho por A2WD Studio (abre a2wdstudio.com)">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><path d={loop} /></svg>
+  <span class="a2wd-mark-txt" aria-hidden="true">Hecho por <b>A²WD</b></span>
+</a>

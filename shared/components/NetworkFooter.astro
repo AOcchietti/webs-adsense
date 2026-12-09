@@ -2,6 +2,7 @@
 // Pie común: enlaces legales y a las demás webs de la red.
 import { SITES, urlOf } from '../network.js';
 import { SITE } from '@site/site.config.js';
+import A2wdMark from './A2wdMark.astro';
 
 interface Props {
   note?: string;
@@ -29,4 +30,5 @@ const otras = SITES.filter((s) => s.id !== SITE.id);
     </ul>
   </nav>
   <p class="net-updated">Datos revisados el {SITE.updated}.</p>
+  <A2wdMark />
 </div>

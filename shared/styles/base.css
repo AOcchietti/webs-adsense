@@ -47,3 +47,33 @@ table { font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Firma de A2WD Studio (pie y marca de agua). Colores propios de la marca para que se vea igual sobre fondos claros y oscuros. */
+.a2wd-credit { margin-top: 0.6rem; font-size: 0.8rem; }
+.a2wd-credit a { display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none; opacity: 0.8; }
+.a2wd-credit a:hover, .a2wd-credit a:focus-visible { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
+.a2wd-credit svg { width: 1.15em; height: 1.15em; flex: none; }
+.a2wd-credit path, .a2wd-mark path { fill: none; stroke: currentColor; stroke-width: 8; }
+.a2wd-word { font-weight: 600; letter-spacing: 0.02em; }
+
+.a2wd-mark {
+  position: fixed; left: 14px; bottom: 14px; z-index: 30;
+  display: none; align-items: center; gap: 0;
+  height: 32px; padding: 0 8px; border-radius: 999px;
+  background: rgba(10, 10, 11, 0.55);
+  font: 500 12px/1 system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: 0.01em;
+  text-decoration: none; opacity: 0.42;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  box-shadow: 0 0 0 1px rgba(242, 242, 239, 0.12);
+  transition: opacity 0.2s ease, gap 0.25s ease, background-color 0.2s ease;
+}
+.net-footer a.a2wd-mark, a.a2wd-mark { color: #f2f2ef; }
+.a2wd-mark svg { width: 16px; height: 16px; flex: none; }
+.a2wd-mark-txt { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width 0.3s ease; }
+.a2wd-mark-txt b { font-weight: 700; }
+.a2wd-mark:hover, .a2wd-mark:focus-visible { opacity: 1; gap: 0.45rem; background: rgba(10, 10, 11, 0.85); }
+.a2wd-mark:hover .a2wd-mark-txt, .a2wd-mark:focus-visible .a2wd-mark-txt { max-width: 9rem; }
+.a2wd-mark:focus-visible { outline: 2px solid #f2f2ef; outline-offset: 2px; }
+@media (min-width: 60rem) and (hover: hover) { .a2wd-mark { display: inline-flex; } }
+@media (prefers-reduced-motion: reduce) { .a2wd-mark, .a2wd-mark-txt { transition: none; } }
+@media print { .a2wd-mark { display: none; } }

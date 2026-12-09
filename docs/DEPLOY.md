@@ -13,6 +13,19 @@ Cloudflare → Domain Registration → Register Domains → `cuandotoca.com` (o 
 Cloudflare vende al precio de coste y deja el dominio ya listo para usar. Si eliges otro nombre, cámbialo
 solo en la variable `ROOT_DOMAIN` (paso 4).
 
+### Alternativa: usar a2wdstudio.com (sin comprar dominio)
+
+Pon `ROOT_DOMAIN=a2wdstudio.com` y `PORTADA_SUB=cuandotoca` (paso 4). Las webs quedan en `cuandotoca.a2wdstudio.com`,
+`eclipse.a2wdstudio.com`, etc., y la web de la agencia sigue en la raíz: el script nunca toca un nombre que ya apunta a
+otra cosa.
+
+- Si los DNS de a2wdstudio.com **no** están en Cloudflare, el flujo de publicación imprime los 10 registros CNAME que hay
+  que crear en el proveedor del dominio.
+- Si los pasas a Cloudflare, revisa antes que se copian **todos** los registros (los de GitHub Pages y los del correo
+  info@a2wdstudio.com): si falta alguno, se cae la web o el correo.
+- AdSense: el sitio que se da de alta es `a2wdstudio.com`, y el `ads.txt` tiene que estar en `a2wdstudio.com/ads.txt`,
+  es decir, en el repositorio de la web de la agencia.
+
 ## 3. Crear el token de Cloudflare
 
 Cloudflare → My Profile → API Tokens → Create Token → Custom token, con estos permisos:
@@ -46,6 +59,7 @@ Repositorio → Settings → Secrets and variables → Actions.
 | `PUBLIC_ADSENSE_CLIENT` | `ca-pub-0000000000000000` | Cuando AdSense te lo dé |
 | `PUBLIC_CF_ANALYTICS_TOKEN` | token de Web Analytics | Opcional |
 | `PAGES_PREFIX` | `ct` | Opcional (prefijo de los proyectos) |
+| `PORTADA_SUB` | `cuandotoca` | Solo si la raíz del dominio ya tiene otra web |
 
 ## 5. Lanzar
 

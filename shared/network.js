@@ -1,12 +1,15 @@
-// Red de webs. Cada una se publica en un subdominio del dominio principal
-// (ROOT_DOMAIN). La portada ocupa el dominio raíz: es la que AdSense revisa.
+// Red de webs. Cada una se publica en un subdominio del dominio principal (ROOT_DOMAIN).
+// La portada ocupa el dominio raíz, salvo que PORTADA_SUB indique un subdominio: así la red
+// puede vivir dentro de un dominio que ya tiene otra web en la raíz (p. ej. a2wdstudio.com).
 
-export const ROOT_DOMAIN = (globalThis.process?.env?.ROOT_DOMAIN || 'cuandotoca.com').toLowerCase();
+const env = globalThis.process?.env ?? {};
+export const ROOT_DOMAIN = (env.ROOT_DOMAIN || 'cuandotoca.com').toLowerCase();
+export const PORTADA_SUB = (env.PORTADA_SUB || '').toLowerCase().replace(/\.$/, '');
 
 export const SITES = [
   {
     id: 'portada',
-    sub: '',
+    sub: PORTADA_SUB,
     name: 'Cuándo toca',
     pitch: 'Cuenta atrás para las fechas que importan en España',
   },

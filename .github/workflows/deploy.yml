@@ -18,6 +18,7 @@ jobs:
     env:
       ROOT_DOMAIN: ${{ vars.ROOT_DOMAIN }}
       PAGES_PREFIX: ${{ vars.PAGES_PREFIX }}
+      PORTADA_SUB: ${{ vars.PORTADA_SUB }}
       PUBLIC_TITULAR: ${{ vars.PUBLIC_TITULAR }}
       PUBLIC_NIF: ${{ vars.PUBLIC_NIF }}
       PUBLIC_DOMICILIO: ${{ vars.PUBLIC_DOMICILIO }}
