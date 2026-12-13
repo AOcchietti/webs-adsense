@@ -1,0 +1,246 @@
+{
+  "date": "2026-12-13",
+  "geo": "ES",
+  "items": [
+    {
+      "title": "roberto iniesta",
+      "traffic": "200+",
+      "trafficNumber": 200,
+      "pubDate": "Sun, 13 Dec 2026 13:20:00 -0800",
+      "news": [
+        {
+          "title": "'Robe Iniesta, el buen guerrero', el documental sobre el poeta del rock",
+          "url": "https://www.rtve.es/play/noticias/20261213/buen-guerrero-robe-iniesta-extremoduro-imprescindibles-donde-ver/17344666.shtml",
+          "source": "RTVE.es"
+        },
+        {
+          "title": "Un año después de la muerte de Robe, sus músicos recuerdan cómo componía sus canciones: “Había que escribir mu",
+          "url": "https://as.com/tikitakas/musica/un-ano-despues-de-la-muerte-de-robe-sus-musicos-recuerdan-como-componia-sus-canciones-habia-que-escribir-muchisimo-aunque-casi-nada-sirviera-f202612-n/",
+          "source": "Diario AS"
+        },
+        {
+          "title": "Plasencia sigue ensanchando el alma de Robe un año después de su muerte",
+          "url": "https://www.abc.es/espana/extremadura/plasencia-sigue-ensanchando-alma-robe-ano-despues-20261212191557-nt.html",
+          "source": "ABC"
+        }
+      ],
+      "recurrente": false
+    },
+    {
+      "title": "camavinga",
+      "traffic": "200+",
+      "trafficNumber": 200,
+      "pubDate": "Sun, 13 Dec 2026 13:20:00 -0800",
+      "news": [
+        {
+          "title": "Camavinga da la cara por Mou",
+          "url": "https://www.marca.com/futbol/real-madrid/2026/12/11/camavinga-da-cara-mou.html",
+          "source": "MARCA"
+        },
+        {
+          "title": "Mourinho desvela su cambio de opinión respecto a Camavinga",
+          "url": "https://as.com/futbol/videos/mourinho-desvela-su-cambio-de-opinion-respecto-a-camavinga-f202612-v/",
+          "source": "Diario AS"
+        },
+        {
+          "title": "Camavinga, el falso ‘6′ que emergió del diván de Mourinho: de la roja en Múnich a dominar al Arsenal",
+          "url": "https://elpais.com/deportes/futbol/2026-12-11/camavinga-el-falso-6-que-emergio-del-divan-de-mourinho-de-la-roja-en-munich-a-dominar-al-arsenal.html",
+          "source": "EL PAÍS"
+        }
+      ],
+      "recurrente": false
+    },
+    {
+      "title": "paca sauquillo",
+      "traffic": "1000+",
+      "trafficNumber": 1000,
+      "pubDate": "Sun, 13 Dec 2026 13:10:00 -0800",
+      "news": [
+        {
+          "title": "Paca Sauquillo: \"La convivencia peligra si PP y Vox siguen con el odio que han creado\"",
+          "url": "https://www.elcorreogallego.es/videos/sociedad/2026/12/13/paca-sauquillo-convivencia-peligra-pp-137446523.html",
+          "source": "El Correo Gallego"
+        },
+        {
+          "title": "Las juristas Paca Sauquillo y Consuelo Abril instan a las mujeres a \"poner pie en pared\" y \"no dar un paso atrás\" frente a políticas de ultraderecha que amenazan la igualdad",
+          "url": "https://www.laopiniondezamora.es/zamora/2026/12/11/juristas-paca-sauquillo-consuelo-abril-137396724.html",
+          "source": "La Opinión de Zamora"
+        },
+        {
+          "title": "‘Clandestinas’, el documental de las mujeres “madres de la democracia”",
+          "url": "https://www.zamora24horas.com/local/clandestinas-documental-mujeres-madres-democracia",
+          "source": "Zamora24horas"
+        }
+      ],
+      "recurrente": false
+    },
+    {
+      "title": "clasificación premier league",
+      "traffic": "200+",
+      "trafficNumber": 200,
+      "pubDate": "Sun, 13 Dec 2026 13:10:00 -0800",
+      "news": [
+        {
+          "title": "Arsenal 4 - Bournemouth 1: resumen, resultado y goles del partido",
+          "url": "https://as.com/futbol/internacional/arsenal-bournemouth-en-directo-premier-league-hoy-en-vivo-f202612-d/",
+          "source": "Diario AS"
+        },
+        {
+          "title": "Arsenal - Bournemouth en directo",
+          "url": "https://www.elmundo.es/deportes/futbol/premier-league/arsenal-bournemouth/2026/12/13/01_0106_20261213_3_91-directo.html",
+          "source": "El Mundo"
+        },
+        {
+          "title": "El Arsenal aprovecha el pinchazo del City y pone la directa con una goleada",
+          "url": "https://www.lavanguardia.com/deportes/20261213/11707422/arsenal-aprovecha-regalo-city-pone-directa-goleada.html",
+          "source": "La Vanguardia"
+        }
+      ],
+      "recurrente": false
+    },
+    {
+      "title": "guti",
+      "traffic": "200+",
+      "trafficNumber": 200,
+      "pubDate": "Sun, 13 Dec 2026 13:00:00 -0800",
+      "news": [
+        {
+          "title": "El plumero de Mourinho",
+          "url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261211/1004261376/plumero-mourinho.html",
+          "source": "Mundo Deportivo"
+        },
+        {
+          "title": "Cuatro amarillas, tres rojas y un peligroso contagio: la histeria arbitral de Mourinho y de su banquillo",
+          "url": "https://www.abc.es/deportes/real-madrid/cuatro-amarillas-tres-rojas-peligroso-contagio-histeria-20261208012914-nt.html",
+          "source": "ABC"
+        },
+        {
+          "title": "Joan Fàbregas: \"A Mourinho le va muy bien crear este nubarrón para tapar lo que pasa en el Madrid\" I La Posesión 4x17",
+          "url": "https://www.sport.es/es/videos/la-posesion/20261207/joan-fabregas-mourinho-le-crear/137273476.shtml",
+          "source": "SPORT"
+        }
+      ],
+      "recurrente": false
+    },
+    {
+      "title": "explosiones en serbia",
+      "traffic": "500+",
+      "trafficNumber": 500,
+      "pubDate": "Sun, 13 Dec 2026 13:00:00 -0800",
+      "news": [
+        {
+          "title": "Los supervivientes de la explosión en Serbia: “Fue como una bomba atómica, de pronto se hizo de día”",
+          "url": "https://elpais.com/internacional/2026-12-13/los-supervivientes-de-la-explosion-en-serbia-fue-como-una-bomba-atomica-de-pronto-se-hizo-de-dia.html",
+          "source": "EL PAÍS"
+        },
+        {
+          "title": "Al menos 11 muertos y más de 1.700 heridos tras una enorme explosión en una fábrica de explosivos en Serbia",
+          "url": "https://www.rtve.es/noticias/20261212/menos-700-heridos-tras-enorme-explosion-fabrica-explosivos-serbia/17354779.shtml",
+          "source": "RTVE.es"
+        },
+        {
+          "title": "“Pensé que había empezado la guerra”: el terror de una madrugada de explosiones en Serbia",
+          "url": "https://www.lavanguardia.com/internacional/20261213/11707424/pense-habia-empezado-guerra-terror-madrugada-explosiones-serbia.html",
+          "source": "La Vanguardia"
+        }
+      ],
+      "recurrente": false
+    },
+    {
+      "title": "aceite",
+      "traffic": "5000+",
+      "trafficNumber": 5000,
+      "pubDate": "Sun, 13 Dec 2026 12:50:00 -0800",
+      "news": [
+        {
+          "title": "Marruecos se apresura a exportar 20.000 toneladas de aceite de oliva para aliviar los excedentes",
+          "url": "https://www.larazon.es/espana/marruecos-apresura-exportar-20000-toneladas-aceite-oliva-aliviar-excedentes_202612136b1ed8eb086add055fea9ea7.html",
+          "source": "La Razón"
+        },
+        {
+          "title": "Venden aceite del olivo más antiguo del mundo: 20 botellas a 25.000 euros la unidad",
+          "url": "https://as.com/actualidad/sociedad/venden-aceite-del-olivo-mas-antiguo-del-mundo-20-botellas-a-25000-euros-la-unidad-f202612-n/",
+          "source": "Diario AS"
+        },
+        {
+          "title": "25.000 euros por una botella de aceite de oliva: procede del olivo de 2.500 años que cuida una familia griega",
+          "url": "https://www.infobae.com/espana/2026/12/13/25000-euros-por-una-botella-de-aceite-de-oliva-procede-del-olivo-de-2500-anos-que-cuida-una-familia-griega/",
+          "source": "Infobae"
+        }
+      ],
+      "recurrente": false
+    },
+    {
+      "title": "kylian mbappé",
+      "traffic": "1000+",
+      "trafficNumber": 1000,
+      "pubDate": "Sun, 13 Dec 2026 12:50:00 -0800",
+      "news": [
+        {
+          "title": "González Fuertes, sobre el penalti de Mbappé: \"Me parece poca cosa para hacer caer a un jugador\"",
+          "url": "https://www.marca.com/radio/2026/12/13/gonzalez-fuertes-sobre-penalti-mbappe-me-parece-poca-cosa-pitar-penalti.html",
+          "source": "MARCA"
+        },
+        {
+          "title": "¿Era penalti de Herrando a Mbappé? ¿Y de Rico a Bellingham? Iturralde González analiza la polémica del Real Madrid-Osasuna",
+          "url": "https://cadenaser.com/nacional/2026/12/13/era-penalti-de-herrando-a-mbappe-y-de-rico-a-bellingham-iturralde-analiza-la-polemica-del-real-madrid-osasuna-cadena-ser/",
+          "source": "Cadena SER"
+        },
+        {
+          "title": "Moncayola: \"Ya sabemos dónde estamos y los penaltis que le pitan al Madrid\"",
+          "url": "https://www.noticiasdenavarra.com/osasuna/2026/12/13/le-moncayola-penaltis-pitan-madrid-11853097.html",
+          "source": "Noticias de Navarra"
+        }
+      ],
+      "recurrente": false
+    },
+    {
+      "title": "cómo va el madrid",
+      "traffic": "500+",
+      "trafficNumber": 500,
+      "pubDate": "Sun, 13 Dec 2026 12:50:00 -0800",
+      "news": [
+        {
+          "title": "Mourinho vuelve a cargar contra los árbitros: “Deberían pensar en el prestigio del fútbol español”",
+          "url": "https://www.lavanguardia.com/deportes/20261212/11706752/futbol-real-madrid-mourinho-osasuna-liga.html",
+          "source": "La Vanguardia"
+        },
+        {
+          "title": "Mourinho y “los datos absolutamente increíbles” de los arbitrajes al Real Madrid: presten atención",
+          "url": "https://as.com/futbol/videos/senorio-de-mourinho-la-razon-por-la-que-se-posiciona-totalmente-en-contra-de-traer-arbitros-extranjeros-a-pitar-en-laliga-f202612-v/",
+          "source": "Diario AS"
+        },
+        {
+          "title": "Mourinho: \"No quiero árbitros extranjeros en la Liga, pero hay datos que son increíbles\"",
+          "url": "https://www.marca.com/futbol/real-madrid/2026/12/12/mourinho-quiero-arbitros-extranjeros-liga-hay-datos-son-increibles.html",
+          "source": "MARCA"
+        }
+      ],
+      "recurrente": true
+    },
+    {
+      "title": "detención",
+      "traffic": "1000+",
+      "trafficNumber": 1000,
+      "pubDate": "Sun, 13 Dec 2026 12:40:00 -0800",
+      "news": [
+        {
+          "title": "La multinacional Cosco suspende a su directivo detenido en la trama de infiltración de narcos en el Puerto de Valencia",
+          "url": "https://elpais.com/espana/comunidad-valenciana/2026-12-13/la-multinacional-cosco-suspende-a-su-directivo-detenido-en-la-trama-de-infiltracion-de-narcos-en-el-puerto-de-valencia.html",
+          "source": "EL PAÍS"
+        },
+        {
+          "title": "Operación Spider en el puerto de València: 214 millones de negocio y sueldos de los estibadores de hasta 9.000 euros",
+          "url": "https://www.levante-emv.com/economia/2026/12/13/operacion-spider-puerto-valencia-negocio-estibadores-salarios-137419061.html",
+          "source": "Levante-EMV"
+        },
+        {
+          "title": "La operación contra el narco en Valencia salpica a Randstad y Adecco por los amaños para infiltrar estibadores",
+          "url": "https://www.elconfidencial.com/espana/comunidad-valenciana/2026-12-12/operacion-narco-randstad-adecco-amano_4482775/",
+          "source": "El Confidencial"
+        }
+      ],
+      "recurrente": false
+    }
+  ]
+}
