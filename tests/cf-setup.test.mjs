@@ -57,3 +57,10 @@ test('sin los DNS en Cloudflare, devuelve la lista de registros para crearlos a 
   assert.equal(dnsAMano.length, SITES.length);
   assert.ok(dnsAMano.includes('cuandotoca.a2wdstudio.com  CNAME  ct-portada.pages.dev'));
 });
+
+test('el correo (MX) y las verificaciones (TXT) en la raíz no impiden publicar la portada', async () => {
+  const cf = fakeCloudflare({ dns: { 'ejemplo.com': [{ type: 'MX', content: 'route1.mx.cloudflare.net' }, { type: 'TXT', content: 'google-site-verification=x' }] } });
+  const { acciones } = await setup({ fetchImpl: cf.fetchImpl, token: 't', account: 'a', root: 'ejemplo.com', log: quiet });
+  assert.ok(acciones.includes('dominio ejemplo.com → ct-portada'));
+  assert.ok(acciones.includes('DNS ejemplo.com → ct-portada.pages.dev'));
+});

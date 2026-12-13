@@ -20,6 +20,10 @@ export async function setup({ fetchImpl = fetch, token, account, root, prefix = 
       body: body ? JSON.stringify(body) : undefined,
     });
     const json = await res.json().catch(() => ({}));
+    if (method !== 'GET' && json.success === false) {
+      const msg = (json.errors ?? []).map((e) => `${e.code}: ${e.message}`).join('; ') || `HTTP ${res.status}`;
+      log(`Error en ${method} ${path}: ${msg}`);
+    }
     return { status: res.status, ...json };
   };
 
@@ -44,7 +48,8 @@ export async function setup({ fetchImpl = fetch, token, account, root, prefix = 
     let dnsLibre = true;
     if (zone) {
       const recs = await call('GET', `/zones/${zone}/dns_records?name=${encodeURIComponent(host)}`);
-      const existing = recs.result ?? [];
+      // Solo cuentan los registros web (A, AAAA, CNAME): el correo (MX) y las verificaciones (TXT) conviven.
+      const existing = (recs.result ?? []).filter((r) => ['A', 'AAAA', 'CNAME'].includes(r.type));
       const nuestro = existing.some((r) => r.type === 'CNAME' && r.content === target);
       dnsLibre = existing.length === 0;
       if (!dnsLibre && !nuestro) {
