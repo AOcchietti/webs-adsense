@@ -1,12 +1,11 @@
 ---
 import Layout from '@site/layouts/Layout.astro';
-import { SITES, linkTo } from '@shared/network.js';
-const hs = SITES.filter((s) => s.id !== 'portada');
+import Preguntas from '../components/Preguntas.astro';
 ---
-<Layout title="Herramientas gratuitas de fechas y calendarios" description="Calculadoras gratuitas: festivos y puentes, eclipse 2027, lotería neta, cambio de hora, hipoteca, kit de emergencia, ITV, Luna y plazos.">
+<Layout title="Herramientas gratuitas: lotería, festivos, eclipse, hipoteca, ITV y más" description="Calculadoras gratuitas: lotería neta, festivos y puentes, eclipse 2027, cambio de hora, hipoteca, ITV, Luna, plazos y kit de emergencia.">
   <div class="wrap content">
     <h1>Herramientas</h1>
-    <p class="lead">Todas gratuitas, sin registro y con los datos oficiales enlazados.</p>
-    <ul class="tools">{hs.map((s) => <li><a href={linkTo(s.id)}><b>{s.name}</b><span>{s.pitch}</span></a></li>)}</ul>
+    <p class="lead">Todas gratuitas, sin registro y con los datos oficiales enlazados. Elige tu pregunta.</p>
+    <Preguntas />
   </div>
 </Layout>

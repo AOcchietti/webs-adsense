@@ -1,0 +1,14 @@
+---
+import { PREGUNTAS } from '../lib/preguntas.js';
+import { getSite, linkTo } from '@shared/network.js';
+---
+<ol class="qs">
+  {PREGUNTAS.map((p) => (
+    <li style={`--c:${p.color}`}>
+      <a href={linkTo(p.web)}>
+        <span class="q">{p.pregunta}</span>
+        <span class="tool">{getSite(p.web).name}</span>
+      </a>
+    </li>
+  ))}
+</ol>

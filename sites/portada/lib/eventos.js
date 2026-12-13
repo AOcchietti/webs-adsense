@@ -1,11 +1,11 @@
 // Fechas clave con enlace a la web de la red que lo explica.
 // Fecha ISO local (hora peninsular); la cuenta atrás va hasta las 00:00 de ese día.
 export const EVENTOS = [
-  { fecha: '2026-12-22', que: 'Lotería de Navidad', web: 'loteria', ruta: '/navidad-2026/', nota: 'Sorteo extraordinario. El Gordo deja 328.000 € netos por décimo.' },
+  { fecha: '2026-12-22', que: 'Lotería de Navidad', web: 'loteria', ruta: '/', nota: 'Sorteo extraordinario. El Gordo deja 328.000 € netos por décimo.' },
   { fecha: '2026-12-25', que: 'Navidad', web: null, nota: 'Festivo en toda España.' },
   { fecha: '2027-01-01', que: 'Año Nuevo', web: 'festivos', ruta: '/', nota: 'Cae en viernes: el año empieza con un fin de semana largo.' },
   { fecha: '2027-01-04', que: 'Cuadrántidas', web: 'luna', ruta: '/lluvias-de-estrellas-2027/', nota: 'Primera lluvia de estrellas del año, con Luna casi nueva.' },
-  { fecha: '2027-01-06', que: 'Reyes y Lotería del Niño', web: 'loteria', ruta: '/nino-2027/', nota: '200.000 € por décimo al primer premio.' },
+  { fecha: '2027-01-06', que: 'Reyes y Lotería del Niño', web: 'loteria', ruta: '/', nota: '200.000 € por décimo al primer premio.' },
   { fecha: '2027-01-22', que: 'Superluna', web: 'luna', ruta: '/lunas-llenas-2027/', nota: 'La luna llena más cercana del año.' },
   { fecha: '2027-02-09', que: 'Martes de Carnaval', web: null, nota: '47 días antes del Domingo de Resurrección.' },
   { fecha: '2027-02-21', que: 'Eclipse de Luna', web: 'luna', ruta: '/mes/febrero/', nota: 'Penumbral, visible desde toda España la noche del 20 al 21.' },
