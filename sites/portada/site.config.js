@@ -1,7 +1,7 @@
 export const SITE = {
   id: 'portada',
-  name: 'Cuándo toca',
-  description: 'Cuenta atrás para las fechas que importan en España: lotería, festivos, puentes, cambio de hora, eclipses y lunas, con herramientas para cada una.',
+  name: 'Infocurioso',
+  description: 'Datos útiles y curiosos de España: cuánto falta para cada fecha clave y herramientas gratuitas para festivos, lotería, eclipses, hipoteca, ITV y más.',
   themeColor: '#0e3b43',
   updated: '9 de diciembre de 2026',
   nav: [

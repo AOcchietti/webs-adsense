@@ -63,7 +63,7 @@ export async function setup({ fetchImpl = fetch, token, account, root, prefix = 
     }
 
     if (zone && dnsLibre) {
-      await call('POST', `/zones/${zone}/dns_records`, { type: 'CNAME', name: host, content: target, proxied: true, comment: 'Red Cuándo toca' });
+      await call('POST', `/zones/${zone}/dns_records`, { type: 'CNAME', name: host, content: target, proxied: true, comment: 'Red Infocurioso' });
       acciones.push(`DNS ${host} → ${target}`);
     } else if (!zone) {
       dnsAMano.push(`${host}  CNAME  ${target}`);

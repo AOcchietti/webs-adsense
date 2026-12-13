@@ -3,15 +3,15 @@
 // puede vivir dentro de un dominio que ya tiene otra web en la raíz (p. ej. a2wdstudio.com).
 
 const env = globalThis.process?.env ?? {};
-export const ROOT_DOMAIN = (env.ROOT_DOMAIN || 'cuandotoca.com').toLowerCase();
+export const ROOT_DOMAIN = (env.ROOT_DOMAIN || 'infocurioso.com').toLowerCase();
 export const PORTADA_SUB = (env.PORTADA_SUB || '').toLowerCase().replace(/\.$/, '');
 
 export const SITES = [
   {
     id: 'portada',
     sub: PORTADA_SUB,
-    name: 'Cuándo toca',
-    pitch: 'Cuenta atrás para las fechas que importan en España',
+    name: 'Infocurioso',
+    pitch: 'Datos útiles y fechas clave de España, con cuenta atrás',
   },
   {
     id: 'festivos',

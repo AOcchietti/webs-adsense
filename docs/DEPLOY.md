@@ -9,7 +9,7 @@ Instala la app de Claude en GitHub: https://github.com/apps/claude/installations
 
 ## 2. Comprar el dominio
 
-Cloudflare → Domain Registration → Register Domains → `cuandotoca.com` (o el nombre que elijas).
+Cloudflare → Domain Registration → Register Domains → `infocurioso.com` (o el nombre que elijas).
 Cloudflare vende al precio de coste y deja el dominio ya listo para usar. Si eliges otro nombre, cámbialo
 solo en la variable `ROOT_DOMAIN` (paso 4).
 
@@ -51,11 +51,11 @@ Repositorio → Settings → Secrets and variables → Actions.
 
 | Nombre | Ejemplo | Obligatoria |
 |--------|---------|-------------|
-| `ROOT_DOMAIN` | `cuandotoca.com` | Sí |
+| `ROOT_DOMAIN` | `infocurioso.com` | Sí |
 | `PUBLIC_TITULAR` | Nombre y apellidos o empresa | Sí |
 | `PUBLIC_NIF` | 12345678Z | Sí |
 | `PUBLIC_DOMICILIO` | Calle, ciudad | Sí |
-| `PUBLIC_CONTACT_EMAIL` | hola@cuandotoca.com | Sí |
+| `PUBLIC_CONTACT_EMAIL` | hola@infocurioso.com | Sí |
 | `PUBLIC_ADSENSE_CLIENT` | `ca-pub-0000000000000000` | Cuando AdSense te lo dé |
 | `PUBLIC_CF_ANALYTICS_TOKEN` | token de Web Analytics | Opcional |
 | `PAGES_PREFIX` | `ct` | Opcional (prefijo de los proyectos) |
@@ -74,16 +74,16 @@ Los certificados HTTPS tardan unos minutos en activarse la primera vez.
 
 ## 6. Google Search Console
 
-https://search.google.com/search-console → Añadir propiedad → **Dominio** → `cuandotoca.com`. Añade el registro
+https://search.google.com/search-console → Añadir propiedad → **Dominio** → `infocurioso.com`. Añade el registro
 TXT en Cloudflare → DNS. Una propiedad de dominio cubre todos los subdominios. Envía el sitemap de cada web:
-`https://cuandotoca.com/sitemap-index.xml`, `https://eclipse.cuandotoca.com/sitemap-index.xml`, etc.
+`https://infocurioso.com/sitemap-index.xml`, `https://eclipse.infocurioso.com/sitemap-index.xml`, etc.
 
 ## Comprobaciones
 
 ```bash
-ROOT_DOMAIN=cuandotoca.com PUBLIC_TITULAR=... PUBLIC_NIF=... PUBLIC_DOMICILIO=... PUBLIC_CONTACT_EMAIL=... npm run build
-ROOT_DOMAIN=cuandotoca.com PUBLIC_TITULAR=... PUBLIC_NIF=... PUBLIC_DOMICILIO=... PUBLIC_CONTACT_EMAIL=... npm run check:launch
-CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... ROOT_DOMAIN=cuandotoca.com node scripts/cf-setup.mjs --dry-run
+ROOT_DOMAIN=infocurioso.com PUBLIC_TITULAR=... PUBLIC_NIF=... PUBLIC_DOMICILIO=... PUBLIC_CONTACT_EMAIL=... npm run build
+ROOT_DOMAIN=infocurioso.com PUBLIC_TITULAR=... PUBLIC_NIF=... PUBLIC_DOMICILIO=... PUBLIC_CONTACT_EMAIL=... npm run check:launch
+CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... ROOT_DOMAIN=infocurioso.com node scripts/cf-setup.mjs --dry-run
 ```
 
 ## En Windows con VS Code

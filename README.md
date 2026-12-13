@@ -1,11 +1,11 @@
-# Cuándo toca — red de 10 webs con AdSense
+# Infocurioso — red de 10 webs con AdSense
 
 Diez herramientas gratuitas sobre fechas y cálculos que se buscan cada año en España. Un solo proyecto Astro;
 cada web se publica en un subdominio del dominio principal.
 
 | Web | Subdominio | Qué hace | Páginas |
 |-----|-----------|----------|---------|
-| Cuándo toca (portada) | dominio raíz | Panel de cuenta atrás de las fechas clave y acceso a todo | 9 |
+| Infocurioso (portada) | dominio raíz | Panel de cuenta atrás de las fechas clave y acceso a todo | 9 |
 | Festivos y Puentes | `festivos.` | Festivos 2027 por comunidad, puentes y planificador | 33 |
 | Eclipse 2027 | `eclipse.` | Simulador del eclipse del 2 de agosto de 2027 por ciudad | 84 |
 | Lotería neta | `loteria.` | Premio neto tras Hacienda; Navidad y Niño | 10 |

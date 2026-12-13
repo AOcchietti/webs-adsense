@@ -4,7 +4,7 @@
 
 AdSense solo deja añadir el **dominio principal**. Desde 2023 los subdominios no se gestionan aparte: cuando
 el dominio está aprobado, los subdominios muestran anuncios con el mismo código. Por eso la portada
-(«Cuándo toca», en el dominio raíz) tiene contenido propio y enlaza a las otras nueve: es lo que revisará Google.
+(«Infocurioso», en el dominio raíz) tiene contenido propio y enlaza a las otras nueve: es lo que revisará Google.
 
 ## Antes de solicitar
 
@@ -15,7 +15,7 @@ el dominio está aprobado, los subdominios muestran anuncios con el mismo códig
 
 ## Pasos
 
-1. **Alta:** https://adsense.google.com/start/ → añade `cuandotoca.com`, país España y datos de pago.
+1. **Alta:** https://adsense.google.com/start/ → añade `infocurioso.com`, país España y datos de pago.
 2. **Conectar:** copia tu ID `ca-pub-…` en la variable `PUBLIC_ADSENSE_CLIENT` de GitHub y relanza
    «Publicar webs». Todas las webs incluyen entonces el script, la metaetiqueta de verificación y `/ads.txt`.
 3. **Consentimiento (obligatorio en Europa):** AdSense → Privacidad y mensajes → Reglamentos europeos →

@@ -1,4 +1,4 @@
-# Plan: red «Cuándo toca» (10 webs con AdSense)
+# Plan: red «Infocurioso» (10 webs con AdSense)
 
 Actualizado el 9 de diciembre de 2026.
 
@@ -12,7 +12,7 @@ páginas hechas en masa para posicionar. Las tendencias sirven de radar para ele
 
 | Web | Cuándo se busca | Por qué | Dato verificado contra |
 |-----|----------------|---------|------------------------|
-| Cuándo toca (portada) | Todo el año | Engancha todas las fechas; es la que revisa AdSense | Fechas de cada web |
+| Infocurioso (portada) | Todo el año | Engancha todas las fechas; es la que revisa AdSense | Fechas de cada web |
 | Festivos y Puentes | Ahora (pico oct–ene) | «calendario 2027» en tendencias hoy | BOE y calendario de inhábiles de la AGE |
 | Eclipse 2027 | Futuro: 2 ago 2027 | El mayor evento astronómico en España en décadas | IGN (duraciones al segundo) |
 | Lotería neta | Ahora: 22 dic y 6 ene | Pico masivo cada diciembre y enero | Agencia Tributaria y SELAE |

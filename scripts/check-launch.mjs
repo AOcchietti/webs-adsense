@@ -8,7 +8,7 @@ const env = process.env;
 const errores = [];
 const avisos = [];
 
-if (!env.ROOT_DOMAIN) avisos.push('ROOT_DOMAIN no está definido: se usa cuandotoca.com por defecto.');
+if (!env.ROOT_DOMAIN) avisos.push('ROOT_DOMAIN no está definido: se usa infocurioso.com por defecto.');
 if (env.ROOT_DOMAIN && /\.(pages\.dev|vercel\.app|github\.io|netlify\.app)$/.test(env.ROOT_DOMAIN))
   errores.push('ROOT_DOMAIN es un subdominio gratuito: AdSense pide un dominio propio.');
 

@@ -6,9 +6,9 @@ import { SITES, linkTo, getSite } from '@shared/network.js';
 const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 const corta = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MES[m - 1]} ${y}`; };
 const herramientas = SITES.filter((s) => s.id !== 'portada');
-const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Cuándo toca', url: Astro.site?.href, inLanguage: 'es-ES' };
+const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Infocurioso', url: Astro.site?.href, inLanguage: 'es-ES' };
 ---
-<Layout title="Cuándo toca: cuenta atrás para las fechas que importan" description="Cuánto falta para la Lotería de Navidad, Reyes, Semana Santa, el cambio de hora, el eclipse de 2027 y los puentes. Con herramientas para cada fecha." jsonLd={jsonLd}>
+<Layout title="Infocurioso: cuánto falta para cada fecha clave y datos útiles de España" description="Cuánto falta para la Lotería de Navidad, Reyes, Semana Santa, el cambio de hora, el eclipse de 2027 y los puentes, con una herramienta gratuita para cada fecha." jsonLd={jsonLd}>
   <section class="board" data-board>
     <div class="wrap">
       <h1>¿Cuándo toca?</h1>
