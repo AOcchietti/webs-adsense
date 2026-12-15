@@ -1,0 +1,246 @@
+{
+  "date": "2026-12-15",
+  "geo": "ES",
+  "items": [
+    {
+      "title": "celtics - wizards",
+      "traffic": "100+",
+      "trafficNumber": 100,
+      "pubDate": "Mon, 14 Dec 2026 17:20:00 -0800",
+      "news": [
+        {
+          "title": "Celtics injury report reveals team will be shorthanded vs. Wizards",
+          "url": "https://www.celticsblog.com/boston-celtics-news/152165/celtics-wizards-injury-report-payton-pritchard-jayson-tatum",
+          "source": "CelticsBlog"
+        },
+        {
+          "title": "Mitchell Robinson Sits Out Monday for Rest - NBA News | Fantasy Basketball",
+          "url": "https://www.rotoballer.com/player-news/mitchell-robinson-sits-out-monday-for-rest/2021588",
+          "source": "RotoBaller"
+        },
+        {
+          "title": "Andre Drummond (illness) upgraded to available",
+          "url": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-14/andre-drummond-illness-upgraded-to-available",
+          "source": "NBC Sports"
+        }
+      ],
+      "recurrente": false
+    },
+    {
+      "title": "magic - 76ers",
+      "traffic": "200+",
+      "trafficNumber": 200,
+      "pubDate": "Mon, 14 Dec 2026 16:30:00 -0800",
+      "news": [
+        {
+          "title": "Magic star Franz Wagner out at least 7-10 days with left ankle sprain",
+          "url": "https://sports.yahoo.com/nba/article/magic-star-franz-wagner-out-at-least-7-10-days-with-left-ankle-sprain-155830494.html",
+          "source": "Yahoo Sports"
+        },
+        {
+          "title": "Sixers Notes: Losing Streak, Maxey, Embiid, Simons, Barlow",
+          "url": "https://www.hoopsrumors.com/2026/12/sixers-notes-losing-streak-maxey-embiid-simons-barlow.html",
+          "source": "Hoops Rumors"
+        },
+        {
+          "title": "Live NBA Basketball on Sky Sports +: full details and when it's on",
+          "url": "https://www.tvguide.co.uk/schedule/279898ab-98c3-5961-baf6-f34a71d1ed62/live-nba-basketball",
+          "source": "TVGuide.co.uk"
+        }
+      ],
+      "recurrente": false
+    },
+    {
+      "title": "mcdonald's",
+      "traffic": "200+",
+      "trafficNumber": 200,
+      "pubDate": "Mon, 14 Dec 2026 15:30:00 -0800",
+      "news": [
+        {
+          "title": "Los trabajadores de McDonald's, Burger King y otras cadenas de restauración dejarán de cobrar los tres primeros días de baja por enfermedad",
+          "url": "https://www.elindependiente.com/economia/2026/12/14/los-trabajadores-de-mcdonalds-burger-king-y-otras-cadenas-de-restauracion-dejaran-de-cobrar-durante-los-tres-primeros-dias-de-baja-por-enfermedad-comun/",
+          "source": "El Independiente"
+        },
+        {
+          "title": "McDonald’s, Burger King y Alsea subirán salarios un 16%",
+          "url": "https://www.expansion.com/empresas/distribucion/2026/12/14/mcdonald-s-burger-king-alsea-subiran-salarios-16.html",
+          "source": "Expansión"
+        },
+        {
+          "title": "Subida salarial del 16 % para plantillas de cadenas como Burger King y McDonald's en Canarias",
+          "url": "https://www.atlanticohoy.com/economia/subida-salarial-del-16-percent-para-plantillas-de-cadenas-como-burger-king-y-mcdonalds-en-canarias_1571544_102.html",
+          "source": "Atlántico Hoy"
+        }
+      ],
+      "recurrente": false
+    },
+    {
+      "title": "ander herrera",
+      "traffic": "200+",
+      "trafficNumber": 200,
+      "pubDate": "Mon, 14 Dec 2026 15:20:00 -0800",
+      "news": [
+        {
+          "title": "Ander Herrera, capitán del Real Zaragoza: \"Hay una conexión histórica con la Copa\"",
+          "url": "https://www.elmundo.es/deportes/futbol/copa-del-rey/2026/12/14/6b203980fdddff42278b457e.html",
+          "source": "El Mundo"
+        },
+        {
+          "title": "Ander Herrera, en la previa de Copa del Rey: \"Este Barça recuerda al de Guardiola y cómo te avasallaba\"",
+          "url": "https://cadenaser.com/audio/1797292285618/",
+          "source": "Cadena SER"
+        },
+        {
+          "title": "Ander Herrera: «Nunca he estado cerca de fichar por el Barça»",
+          "url": "https://www.abc.es/deportes/futbol/ander-herrera-nunca-estado-cerca-fichar-barca-20261214011612-nt.html",
+          "source": "ABC"
+        }
+      ],
+      "recurrente": false
+    },
+    {
+      "title": "alvise",
+      "traffic": "200+",
+      "trafficNumber": 200,
+      "pubDate": "Mon, 14 Dec 2026 15:20:00 -0800",
+      "news": [
+        {
+          "title": "The European Parliament is processing the fifth request from the Supreme Court to investigate 'Alvise'",
+          "url": "https://www.democrata.es/en/comunitat-valenciana/the-european-parliament-is-processing-the-fifth-request-from-the-supreme-court-to-investigate-alvise/",
+          "source": "Demócrata"
+        },
+        {
+          "title": "La Eurocámara tramita el quinto suplicatorio del Supremo para investigar a ‘Alvise’",
+          "url": "https://www.democrata.es/comunitat-valenciana/la-eurocamara-tramita-el-quinto-suplicatorio-del-supremo-para-investigar-a-alvise/",
+          "source": "Demócrata"
+        },
+        {
+          "title": "La Eurocámara inicia el proceso para retirar la inmunidad parlamentaria a Alvise por cuarta vez",
+          "url": "https://www.publico.es/politica/eurocamara-inicia-proceso-retirar-inmunidad-parlamentaria-alvise-cuarta-vez.html",
+          "source": "Diario Público"
+        }
+      ],
+      "recurrente": false
+    },
+    {
+      "title": "ana de armas",
+      "traffic": "500+",
+      "trafficNumber": 500,
+      "pubDate": "Mon, 14 Dec 2026 14:50:00 -0800",
+      "news": [
+        {
+          "title": "Georgina Rodríguez estrena su carnet de conducir al volante de un Range Rover dorado de 200.000 euros",
+          "url": "https://www.diariodelaltoaragon.es/noticias/actualidad/2026/12/14/georgina-rodriguez-estrena-su-carne-conducir-volante-un-range-rover-dorado-200-000-euros-2076944.html",
+          "source": "diariodelaltoaragon.es"
+        },
+        {
+          "title": "Apartamentos privados y traslados a clase, así pasan desapercibidos los famosos en la autoescuela de Cuenca...",
+          "url": "https://okdiario.com/cool/famosos/apartamentos-privados-traslados-clase-asi-pasan-desapercibidos-famosos-autoescuela-cuenca-les-van-buscar-puerta-21375123",
+          "source": "OkDiario"
+        },
+        {
+          "title": "Georgina Rodríguez se marcha a Cuenca para enfocarse en su nuevo proyecto tras gastarse 200.000 euros en su último capricho",
+          "url": "https://www.diezminutos.es/famosos-corazon/famosos-espanoles/a74661431/georgina-rodriguez-carnet-conducir-autoescuela-cuenca-nuevo-coche-range-rover/",
+          "source": "Diez Minutos ES"
+        }
+      ],
+      "recurrente": false
+    },
+    {
+      "title": "skydive",
+      "traffic": "200+",
+      "trafficNumber": 200,
+      "pubDate": "Mon, 14 Dec 2026 14:40:00 -0800",
+      "news": [
+        {
+          "title": "OpenAI rolls out AI that lets users control a computer by talking to it",
+          "url": "https://www.cnbc.com/2026/12/14/openai-rolls-out-skydive-lets-users-control-computer-by-talking-to-it.html",
+          "source": "CNBC"
+        },
+        {
+          "title": "What if using a computer were as easy as talking?",
+          "url": "https://www.axios.com/2026/12/14/openai-skydive-speech-computing",
+          "source": "Axios"
+        },
+        {
+          "title": "OpenAI claims ChatGPT will use your computer faster than you can with Skydive",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use",
+          "source": "The Verge"
+        }
+      ],
+      "recurrente": false
+    },
+    {
+      "title": "posiciones de benfica contra sporting clube de braga",
+      "traffic": "200+",
+      "trafficNumber": 200,
+      "pubDate": "Mon, 14 Dec 2026 14:40:00 -0800",
+      "news": [
+        {
+          "title": "Benfica vs. Braga: Lia Portugal Match Highlights (12/14) - Scoreline",
+          "url": "https://www.cbssports.com/watch/soccer/video/benfica-vs-braga-lia-portugal-match-highlights-1214-scoreline",
+          "source": "CBS Sports"
+        },
+        {
+          "title": "Licensable picture: SL Benfica X SC Braga - Liga Portugal Betclic 26/27",
+          "url": "https://www.reutersconnect.com/item/sl-benfica-x-sc-braga-liga-portugal-betclic-2627/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX01UMVpVTUEwMDA4UlEzMkI",
+          "source": "Reuters Connect"
+        },
+        {
+          "title": "DE Navigation überspringen Erstellen 6 Avatarbild LAST-MINUTE Wahnsinn! Palhinha hält Benfica an Porto dran | Benfica Lissabon - Sporting Braga",
+          "url": "https://onefootball.com/en/video/de-navigation-ueberspringen-erstellen-6-avatarbild-last-minute-wahnsinn-palhinha-haelt-benfica-an-porto-dran-benfica-lissabon-sporting-braga-43962738",
+          "source": "OneFootball"
+        }
+      ],
+      "recurrente": false
+    },
+    {
+      "title": "kira miro",
+      "traffic": "1000+",
+      "trafficNumber": 1000,
+      "pubDate": "Mon, 14 Dec 2026 14:30:00 -0800",
+      "news": [
+        {
+          "title": "Vicco y Miquel Montoro, últimos clasificados para la final de El Escondite",
+          "url": "https://www.rtve.es/play/noticias/20261215/vicco-miquel-montoro-ultimos-clasificados-final-escondite/17357261.shtml",
+          "source": "RTVE.es"
+        },
+        {
+          "title": "'El Escondite' de Grison ya tiene a sus 6 finalistas en RTVE, tras un reñido duelo entre Vicco y Miquel Montoro",
+          "url": "https://www.eldiario.es/vertele/noticias/escondite-grison-6-finalistas-rtve-renido-duelo-vicco-miquel-montoro_1_13736419.html",
+          "source": "elDiario.es"
+        },
+        {
+          "title": "Estos son hoy los concursantes famosos de 'El escondite', el programa de Grison en TVE (lunes 14 de diciembre de 2026)",
+          "url": "https://www.elconfidencial.com/television/programas-tv/2026-12-14/el-escondite-famosos-tve-grison_4483970/",
+          "source": "El Confidencial"
+        }
+      ],
+      "recurrente": false
+    },
+    {
+      "title": "kiko rivera",
+      "traffic": "200+",
+      "trafficNumber": 200,
+      "pubDate": "Mon, 14 Dec 2026 14:30:00 -0800",
+      "news": [
+        {
+          "title": "Asraf Beno se pronuncia sobre un posible encuentro con Kiko Rivera y sus hijos",
+          "url": "https://www.diezminutos.es/famosos-corazon/famosos-espanoles/a74698986/asraf-beno-se-pronuncia-isa-pantoja-kiko-rivera-navidad-es-lo-suyo/",
+          "source": "Diez Minutos ES"
+        },
+        {
+          "title": "Asraf Beno, sobre el posible encuentro de los hijos de Isa Pantoja y los de Kiko Rivera: \"Estamos improvisando mucho\"",
+          "url": "https://www.divinity.es/actualidad/20261214/asraf-beno-posible-encuentro-hijos-isa-pantoja-kiko-rivera-improvisando_18_020963691.html",
+          "source": "Divinity"
+        },
+        {
+          "title": "\"Sería lo suyo\". Asraf Beno se desmarca de Isa Pi y apuesta por pasar las Navidades con Kiko Rivera",
+          "url": "https://www.europapress.es/chance/gente/noticia-seria-suyo-asraf-beno-desmarca-isa-pi-apuesta-pasar-navidades-kiko-rivera-20261214145728.html",
+          "source": "Europa Press"
+        }
+      ],
+      "recurrente": false
+    }
+  ]
+}
