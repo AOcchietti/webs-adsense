@@ -1,0 +1,236 @@
+{
+  "date": "2026-12-17",
+  "geo": "ES",
+  "items": [
+    {
+      "title": "salmón",
+      "traffic": "200+",
+      "trafficNumber": 200,
+      "pubDate": "Thu, 17 Dec 2026 04:50:00 -0800",
+      "news": [
+        {
+          "title": "Markel, 20 años, pescadero de Getxo: \"Los jóvenes compran bandejas de salmón en Mercadona porque no saben comprar pescado\"",
+          "url": "https://www.directoalpaladar.com/consumidores/markel-20-anos-pescadero-getxo-jovenes-compran-bandejas-salmon-mercadona-porque-no-saben-comprar-pescado",
+          "source": "Directo al Paladar"
+        },
+        {
+          "title": "Markel Fernández, pescadero: “La gente no sabe qué pedir, por eso van a Mercadona y se compran una bandeja de",
+          "url": "https://as.com/tikitakas/gastronomia/markel-fernandez-pescadero-la-gente-no-sabe-que-pedir-por-eso-van-a-mercadona-y-se-compran-una-bandeja-de-salmon-f202612-n/",
+          "source": "Diario AS"
+        },
+        {
+          "title": "Por qué los jóvenes no compran pescado fresco, según un experto",
+          "url": "https://radiomitre.cienradios.com/curiosidades/por-que-los-jovenes-no-compran-pescado-fresco-segun-un-experto/",
+          "source": "Radio Mitre"
+        }
+      ],
+      "recurrente": false
+    },
+    {
+      "title": "canal sur",
+      "traffic": "200+",
+      "trafficNumber": 200,
+      "pubDate": "Thu, 17 Dec 2026 04:50:00 -0800",
+      "news": [
+        {
+          "title": "María Casado y las Campanadas de la discordia: por qué Canal Sur ha decidido salir de Andalucía por primera vez en su historia",
+          "url": "https://www.elmundo.es/television/2026/12/17/6b23aede21efa0a9368b45c3.html",
+          "source": "El Mundo"
+        },
+        {
+          "title": "Canal Sur dará la bienvenida a 2027 desde Ceuta con María Casado y Fernando García Mena",
+          "url": "https://www.canalsur.es/rtva/comunicacion/rtva/canal-sur-dara-bienvenida-2027_1_1461872.html",
+          "source": "Canal Sur"
+        },
+        {
+          "title": "Canal Sur elige a María Casado y Fernando García para sus Campanadas desde Ceuta, las primeras fuera de Andalucía",
+          "url": "https://www.elperiodico.com/es/tele/yotele/20261216/canal-sur-elige-maria-casado-fernando-garcia-campanadas-ceuta-137561721",
+          "source": "El Periódico"
+        }
+      ],
+      "recurrente": false
+    },
+    {
+      "title": "adamuz",
+      "traffic": "2000+",
+      "trafficNumber": 2000,
+      "pubDate": "Thu, 17 Dec 2026 04:40:00 -0800",
+      "news": [
+        {
+          "title": "Juan Franco opina sobre la apertura del AVE Madrid-Sevilla",
+          "url": "https://www.atresplayer.com/antena3/programas/espejo-publico/clips/juan-franco-opina-sobre-la-apertura-del-ave-madrid-sevilla_6b23bf87712fdb0007eba19f/",
+          "source": "atresplayer"
+        },
+        {
+          "title": "De la tranquilidad al nerviosismo, sentimientos encontrados en los pasajeros del AVE",
+          "url": "https://www.abc.es/viajar/tranquilidad-nerviosismo-sentimientos-encontrados-pasajeros-ave-20261217134310-nt.html",
+          "source": "ABC"
+        },
+        {
+          "title": "El primer AVE Madrid - Sevilla tras el accidente de Urda sufre una incidencia frente a los restos de Adamuz: “Había tensión”",
+          "url": "https://www.lavanguardia.com/vida/20261217/11710843/primer-ave-madrid-sevilla-accidente-urda-sufre-incidencia-frente-restos-adamuz-habia-tension.html",
+          "source": "La Vanguardia"
+        }
+      ],
+      "recurrente": false
+    },
+    {
+      "title": "jules koundé",
+      "traffic": "500+",
+      "trafficNumber": 500,
+      "pubDate": "Thu, 17 Dec 2026 04:30:00 -0800",
+      "news": [
+        {
+          "title": "Nuevo robo en la casa de Jules Kounde pese a contar con vigilancia permanente",
+          "url": "https://www.sport.es/es/noticias/barca/nuevo-robo-casa-jules-kounde-137591879",
+          "source": "SPORT"
+        },
+        {
+          "title": "Asaltan por tercera vez la casa de Koundé pese a contar con seguridad permanente",
+          "url": "https://www.marca.com/futbol/barcelona/2026/12/17/asaltan-tercera-vez-casa-kounde-pese-contar-seguridad-permanente.html",
+          "source": "MARCA"
+        },
+        {
+          "title": "Roban en la casa del azulgrana Jules Koundé en Sitges pese a disponer de vigilancia permanente",
+          "url": "https://www.lavanguardia.com/sucesos/20261217/11710913/roban-casa-azulgrana-jules-kounde-sitges-pese-disponer-vigilancia-permanente.html",
+          "source": "La Vanguardia"
+        }
+      ],
+      "recurrente": false
+    },
+    {
+      "title": "embarcación",
+      "traffic": "500+",
+      "trafficNumber": 500,
+      "pubDate": "Thu, 17 Dec 2026 04:30:00 -0800",
+      "news": [
+        {
+          "title": "Rescatan tres embarcaciones con más de 300 migrantes en aguas próximas a Canarias",
+          "url": "https://www.lavanguardia.com/politica/20261216/11709834/rescatan-tres-embarcaciones-mas-300-migrantes-aguas-proximas-canarias.html",
+          "source": "La Vanguardia"
+        },
+        {
+          "title": "Llegan más de 300 personas en tres cayucos a El Hierro y Lanzarote, entre ellos 28 menores",
+          "url": "https://www.rtve.es/noticias/20261216/llegan-personas-cayucos-hierro-lanzarote/17359864.shtml",
+          "source": "RTVE.es"
+        },
+        {
+          "title": "Rescatan en Lanzarote a 48 migrantes que iban en una embarcación neumática",
+          "url": "https://www.elconfidencial.com/espana/islas-canarias/2026-12-17/rescate-migrantes-lanzarote-1tna-1tps_4486305/",
+          "source": "El Confidencial"
+        }
+      ],
+      "recurrente": false
+    },
+    {
+      "title": "nick smith jr.",
+      "traffic": "500+",
+      "trafficNumber": 500,
+      "pubDate": "Thu, 17 Dec 2026 04:20:00 -0800",
+      "news": [
+        {
+          "title": "Nick Smith agota la paciencia del Real Madrid",
+          "url": "https://as.com/baloncesto/euroliga/nick-smith-agota-la-paciencia-del-real-madrid-f202612-n/",
+          "source": "Diario AS"
+        }
+      ],
+      "recurrente": false
+    },
+    {
+      "title": "sorteo octavos copa del rey",
+      "traffic": "500+",
+      "trafficNumber": 500,
+      "pubDate": "Thu, 17 Dec 2026 04:20:00 -0800",
+      "news": [
+        {
+          "title": "Clasificados para el sorteo de la vergüenza",
+          "url": "https://www.superdeporte.es/valencia-cf/2026/12/17/clasificados-sorteo-verguenza-137581439.html",
+          "source": "Superdeporte"
+        },
+        {
+          "title": "Hora y dónde ver gratis en TV el sorteo de los octavos de final de la Copa del Rey",
+          "url": "https://www.rtve.es/play/noticias/20261217/hora-donde-ver-gratis-tv-sorteo-octavos-final-copa-del-rey/17363852.shtml",
+          "source": "RTVE.es"
+        },
+        {
+          "title": "Un Primera RFEF o un Segunda División, rival en octavos de final",
+          "url": "https://www.diariovasco.com/real-sociedad/primera-rfef-segunda-division-rival-octavos-final-20261216223719-nt.html",
+          "source": "El Diario Vasco"
+        }
+      ],
+      "recurrente": false
+    },
+    {
+      "title": "milan y sasha",
+      "traffic": "500+",
+      "trafficNumber": 500,
+      "pubDate": "Thu, 17 Dec 2026 04:10:00 -0800",
+      "news": [
+        {
+          "title": "Milan y Sasha, hijos de Shakira y Piqué, por primera vez sin sus padres en una alfombra roja y confiados en el ‘photocall’ de ‘Vengadores: Doomsday’",
+          "url": "https://elpais.com/gente/2026-12-17/milan-y-sasha-hijos-de-shakira-y-pique-por-primera-vez-sin-sus-padres-en-una-alfombra-roja-y-confiados-en-el-photocall-de-vengadores-doomsday.html",
+          "source": "EL PAÍS"
+        },
+        {
+          "title": "Milan y Sasha ya vuelan solos: los hijos de Shakira y Piqué debutan como auténticas estrellas en el estreno de 'Los Vengadores' en Miami",
+          "url": "https://www.hola.com/actualidad/20261217941464/milan-sasha-shakira-pique-primera-alfombra-roja-solos/",
+          "source": "HOLA"
+        },
+        {
+          "title": "Milan y Sasha posan por primera vez sin Shakira ni Piqué en la premier de Avengers",
+          "url": "https://www.lasexta.com/programas/arusitys/milan-sasha-posan-primera-vez-shakira-pique-premier-avengers_202612176b238952a7447d0a78c47694.html",
+          "source": "LaSexta"
+        }
+      ],
+      "recurrente": false
+    },
+    {
+      "title": "unai nuñez",
+      "traffic": "200+",
+      "trafficNumber": 200,
+      "pubDate": "Thu, 17 Dec 2026 04:00:00 -0800",
+      "news": [
+        {
+          "title": "Operación retorno de Unai Nuñez",
+          "url": "https://www.mundodeportivo.com/futbol/rcd-espanyol/20261217/1004263925/operacion-retorno-unai-nunez.html",
+          "source": "Mundo Deportivo"
+        },
+        {
+          "title": "Unai Núñez podría dejar el Espanyol",
+          "url": "https://www.marca.com/futbol/espanyol/2026/12/17/unai-nunez-podria-dejar-espanyol.html",
+          "source": "MARCA"
+        },
+        {
+          "title": "El Valencia busca un regreso para su defensa",
+          "url": "https://www.fichajes.com/a1461098367356995355-el-valencia-busca-un-regreso-para-su-defensa",
+          "source": "Fichajes.com"
+        }
+      ],
+      "recurrente": false
+    },
+    {
+      "title": "finanzas",
+      "traffic": "200+",
+      "trafficNumber": 200,
+      "pubDate": "Thu, 17 Dec 2026 04:00:00 -0800",
+      "news": [
+        {
+          "title": "EE.UU. y la inflación le dieron un respiro a Milei, pero se confirma la recesión de la economía en Argentina",
+          "url": "https://cnnespanol.cnn.com/2026/12/16/argentina/estados-unidos-inflacion-milei-recesion-economia-orix",
+          "source": "CNN en Español"
+        },
+        {
+          "title": "El riesgo país bajó con fuerza y cerró en 877 puntos por el guiño del FMI, el respaldo de Bessent y la eliminación de las PASO",
+          "url": "https://www.clarin.com/economia/riesgo-pais-baja-fuerza-vuelve-900-puntos-anuncio-bessent-guino-fmi_0_8baRbPuBCE.html",
+          "source": "Clarin.com"
+        },
+        {
+          "title": "Milei, una pieza del plan de expansión de Trump",
+          "url": "https://www.pagina12.com.ar/2026/12/17/milei-una-pieza-del-plan-de-expansion-de-trump/",
+          "source": "Página|12"
+        }
+      ],
+      "recurrente": false
+    }
+  ]
+}
