@@ -1,0 +1,246 @@
+{
+  "date": "2026-12-24",
+  "geo": "ES",
+  "items": [
+    {
+      "title": "2027",
+      "traffic": "10000+",
+      "trafficNumber": 10000,
+      "pubDate": "Thu, 24 Dec 2026 05:40:00 -0800",
+      "news": [
+        {
+          "title": "12 anonymous executives predict the events that will shake up sports and media in 2027",
+          "url": "https://www.cnbc.com/2026/12/24/12-executives-predict-events-that-will-shake-up-sports-media-in-2027.html",
+          "source": "CNBC"
+        },
+        {
+          "title": "15 bold sports business predictions for 2027: A long MLB lockout, an NFL media shakeup and where Aaron Rodgers will land",
+          "url": "https://sports.yahoo.com/general/article/15-bold-sports-business-predictions-for-2027-a-long-mlb-lockout-an-nfl-media-shakeup-and-where-aaron-rodgers-will-land-154125385.html",
+          "source": "Yahoo Sports"
+        },
+        {
+          "title": "FOS Crystal Ball: Predictions for the Business of Sports in 2027",
+          "url": "https://frontofficesports.com/article/fos-crystal-ball-predictions-for-the-business-of-sports-in-2027/",
+          "source": "Front Office Sports"
+        }
+      ],
+      "recurrente": true
+    },
+    {
+      "title": "ferran torres",
+      "traffic": "200+",
+      "trafficNumber": 200,
+      "pubDate": "Thu, 24 Dec 2026 05:40:00 -0800",
+      "news": [
+        {
+          "title": "Palo a Ferran Torres en Francia: \"Es un jugador menor dentro de una plantilla\"",
+          "url": "https://www.sport.es/es/noticias/futbol-internacional/palo-ferran-torres-francia-jugador-137812542",
+          "source": "SPORT"
+        },
+        {
+          "title": "Ferran Torres se arrepiente de haber ficahdo por el PSG, dejando al Barça y sus amigos por el camino",
+          "url": "https://www.elnacional.cat/es/deportes/ferran-torres-se-arrepiente-haber-ficahdo-por-psg-dejando-barca-sus-amigos-por-camino_1741419_102.html",
+          "source": "El Nacional.cat"
+        },
+        {
+          "title": "Ferran Torres no se marcha del PSG y la directiva pide más minutos",
+          "url": "https://www.tufutbolero.com/novedades/ferran-torres-no-se-marcha-del-psg-y-la-directiva-pide-mas-m-e31557",
+          "source": "Tu Futbolero"
+        }
+      ],
+      "recurrente": false
+    },
+    {
+      "title": "ribera salud",
+      "traffic": "200+",
+      "trafficNumber": 200,
+      "pubDate": "Thu, 24 Dec 2026 05:40:00 -0800",
+      "news": [
+        {
+          "title": "El Gobierno de Ayuso aprueba 426 millones más para Quirón y Ribera Salud y su portavoz lo omite en la última rueda de prensa del año",
+          "url": "https://elpais.com/espana/madrid/2026-12-24/el-gobierno-de-ayuso-aprueba-426-millones-mas-para-quiron-y-ribera-salud-y-su-portavoz-lo-omite-en-la-ultima-rueda-de-prensa-del-ano.html",
+          "source": "EL PAÍS"
+        },
+        {
+          "title": "El Gobierno de Ayuso anuncia una rotonda pero omite los 426 millones para Quirón y Ribera Salud: \"A ver ke dise Juan del Val\"",
+          "url": "https://www.publico.es/tremending/gobierno-ayuso-anuncia-rotonda-pero-omite-426-millones-quiron-ribera-salud-ver-ke-dise-juan-val.html",
+          "source": "Diario Público"
+        },
+        {
+          "title": "Ayuso despide el año con nuevos pagos a Quirón y Ribera Salud sin anunciarlo a la prensa: 422'7 millones",
+          "url": "https://www.huffingtonpost.es/politica/ayuso-nuevos-pagos-millonarios-quiron-ribera-salud-sin-informar-rueda-prensa-f202612.html",
+          "source": "El HuffPost"
+        }
+      ],
+      "recurrente": false
+    },
+    {
+      "title": "dustin poirier",
+      "traffic": "100+",
+      "trafficNumber": 100,
+      "pubDate": "Thu, 24 Dec 2026 05:40:00 -0800",
+      "news": [
+        {
+          "title": "Ex-UFC fighter Poirier says he has brain damage",
+          "url": "https://www.bbc.com/sport/mixed-martial-arts/articles/cw8ddm600evno",
+          "source": "BBC"
+        },
+        {
+          "title": "Dustin Poirier admits to having ‘irreversible damage to my brain’ from fighting",
+          "url": "https://www.mmafighting.com/ufc/527789/dustin-poirier-admits-to-having-irreversible-damage-to-my-brain-from-fighting",
+          "source": "MMA Fighting"
+        },
+        {
+          "title": "Dustin Poirier opens up on brain damage, mood swings, and the cost of a 20 year MMA career",
+          "url": "https://www.mmamania.com/ufc-news/493653/dustin-poirier-opens-up-on-brain-damage-mood-swings-and-the-cost-of-a-20-year-mma-career",
+          "source": "MMA Mania"
+        }
+      ],
+      "recurrente": false
+    },
+    {
+      "title": "zaragoza",
+      "traffic": "1000+",
+      "trafficNumber": 1000,
+      "pubDate": "Thu, 24 Dec 2026 05:30:00 -0800",
+      "news": [
+        {
+          "title": "Los vecinos de la calle de Zaragoza donde una sima ha engullido un coche compran agua y el dueño del vehículo consigue arrancarlo: \"Justo en Nochebuena\"",
+          "url": "https://www.heraldo.es/noticias/aragon/zaragoza/2026/12/24/vecinos-zaragoza-sima-socavon-tuberia-agua-coche-nochebuena-2079826.html",
+          "source": "Heraldo de Aragón"
+        },
+        {
+          "title": "El reventón de una tubería en Delicias provoca un socavón que ha engullido a un coche",
+          "url": "https://www.aragonplay.es/aragonnoticias/zaragoza/reventon-tuberia-delicias-provoca-socavon-engullido-coche.html",
+          "source": "Aragón Play"
+        },
+        {
+          "title": "Un gran socavón por un suceso \"extremadamente extraordinario\" termina engullendo un coche en Zaragoza",
+          "url": "https://www.20minutos.es/aragon/zaragoza/un-gran-socavon-por-un-suceso-extremadamente-extraordinario-termina-engullendo-un-coche-zaragoza_7077535_0.html",
+          "source": "20 Minutos"
+        }
+      ],
+      "recurrente": false
+    },
+    {
+      "title": "accidente ferroviario",
+      "traffic": "100+",
+      "trafficNumber": 100,
+      "pubDate": "Thu, 24 Dec 2026 05:30:00 -0800",
+      "news": [
+        {
+          "title": "CGT denuncia el despido de un maquinista por expresar su miedo tras el accidente de tren de Adamuz",
+          "url": "https://www.elmundo.es/economia/2026/12/24/6b2d0a01e9cf4a75798b457f.html",
+          "source": "El Mundo"
+        },
+        {
+          "title": "Renfe despide a un maquinista del AVE tras expresar su miedo por el accidente de Adamuz: CGT denuncia un intento de silenciarlo",
+          "url": "https://www.telecinco.es/noticias/andalucia/20261224/renfe-despide-maquinista-ave-expresar-miedo-accidente-adamuz-cgt-intento-silenciarlo_18_021049577.html",
+          "source": "Telecinco"
+        },
+        {
+          "title": "Un maquinista de Renfe, despedido por expresar su temor tras el accidente de Adamuz",
+          "url": "https://www.tribunasalamanca.com/noticias/471635/un-maquinista-de-renfe-despedido-por-expresar-su-temor-tras-el-accidente-de-adamuz",
+          "source": "Tribuna de Salamanca."
+        }
+      ],
+      "recurrente": false
+    },
+    {
+      "title": "tribunal constitucional de españa",
+      "traffic": "1000+",
+      "trafficNumber": 1000,
+      "pubDate": "Thu, 24 Dec 2026 05:20:00 -0800",
+      "news": [
+        {
+          "title": "PP y Vox abren su primer frente en el Congreso: el uso de las lenguas cooficiales",
+          "url": "https://elpais.com/espana/2026-12-24/pp-y-vox-abren-su-primer-frente-en-el-congreso-el-uso-de-las-lenguas-cooficiales.html",
+          "source": "EL PAÍS"
+        },
+        {
+          "title": "El PSOE estudiará acudir al Tribunal Constitucional si se prohíben las lenguas cooficiales en el Congreso",
+          "url": "https://www.elmundo.es/espana/2026/12/24/6b2cee01fdddff941d8b457f.html",
+          "source": "El Mundo"
+        },
+        {
+          "title": "Escándalo en el Congreso: el español es la lengua común de España",
+          "url": "https://www.20minutos.es/nacional/escandalo-congreso-espanol-es-lengua-comun-espana_7077266_0.html",
+          "source": "20 Minutos"
+        }
+      ],
+      "recurrente": false
+    },
+    {
+      "title": "india vs sri lanka",
+      "traffic": "1000+",
+      "trafficNumber": 1000,
+      "pubDate": "Thu, 24 Dec 2026 05:20:00 -0800",
+      "news": [
+        {
+          "title": "India look for more of the same in Cuttack, Sri Lanka need much more",
+          "url": "https://www.cricinfo.com/series/sri-lanka-in-india-2026-27-1529220/india-vs-sri-lanka-2nd-t20i-1529239/match-preview",
+          "source": "Cricinfo"
+        },
+        {
+          "title": "India vs Sri Lanka LIVE: Second T20 cricket international",
+          "url": "https://www.aljazeera.com/sports/liveblog/2026/12/24/india-vs-sri-lanka-live-second-t20-international",
+          "source": "Al Jazeera"
+        },
+        {
+          "title": "Chance for India to seal series with Axar Patel threat on sluggish Cuttack surface",
+          "url": "https://www.telegraphindia.com/sports/india-look-to-clinch-t20i-series-against-sri-lanka-after-five-wicket-win-in-rajkot-prnt/cid/2195869",
+          "source": "Telegraph India"
+        }
+      ],
+      "recurrente": true
+    },
+    {
+      "title": "mercado de invierno",
+      "traffic": "1000+",
+      "trafficNumber": 1000,
+      "pubDate": "Thu, 24 Dec 2026 05:20:00 -0800",
+      "news": [
+        {
+          "title": "Mercado de fichajes, en directo: rumores, altas y bajas de LaLiga, Premier, Serie A...",
+          "url": "https://as.com/futbol/internacional/mercado-de-fichajes-en-directo-rumores-altas-y-bajas-de-laliga-premier-serie-a-f202612-d-24/",
+          "source": "Diario AS"
+        },
+        {
+          "title": "Mercado de fichajes de invierno, en directo | Altas, bajas y última hora hoy en vivo",
+          "url": "https://www.marca.com/futbol/mercado-fichajes/2026/12/24/6b2cfaa706320bee02413514-directo.html",
+          "source": "MARCA"
+        },
+        {
+          "title": "Mercado de fichajes de fútbol, en directo hoy: rumores, altas y bajas",
+          "url": "https://www.mundodeportivo.com/futbol/fichajes/20261221/1004265441/mercado-fichajes-futbol-directo-hoy-rumores-altas-bajas.html",
+          "source": "Mundo Deportivo"
+        }
+      ],
+      "recurrente": false
+    },
+    {
+      "title": "carlos mazón guixot",
+      "traffic": "100+",
+      "trafficNumber": 100,
+      "pubDate": "Thu, 24 Dec 2026 05:20:00 -0800",
+      "news": [
+        {
+          "title": "¿Carlos Mazón volverá a la Cámara de Comercio de Alicante?",
+          "url": "https://es.ara.cat/opinion/volvera-carlos-mazon-camara-comercio-alicante_129_5949648.html",
+          "source": "Diari ARA"
+        },
+        {
+          "title": "A qué se dedica Carlos Mazón un año después de dimitir como presidente de la Generalitat",
+          "url": "https://www.democrata.es/politica/carlos-mazon-actualidad-cargo-despues-dimision-generalitat/",
+          "source": "Demócrata"
+        },
+        {
+          "title": "La trayectoria de Carlos Mazón antes de ser presidente: de la Cámara de Comercio a la Diputación de Alicante",
+          "url": "https://www.democrata.es/politica/carlos-mazon-biografia-estudios-trayectoria-politica-cargos/",
+          "source": "Demócrata"
+        }
+      ],
+      "recurrente": false
+    }
+  ]
+}
